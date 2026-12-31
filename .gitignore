@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/
+.idea/
+# Local reference/prototype files (excluded from public repository)
+미국 자본시장 구조_20261223_3.pdf
+MarketAtlas.html

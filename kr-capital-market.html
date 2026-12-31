@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23087b6b'/%3E%3Cpath d='M8 25V12l7 6v7H8zm7-7l7-7 6 6v8h-6v-5l-4 4-3-6z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>한국 자본시장 구조 (2026.12.31) · Market Atlas</title>
+  <meta name="description" content="2026년 12월 31일 현재 기준 한국 자본시장 구조 전권 해설 — 자본시장법·KRX·넥스트레이드(NXT)·시세/정보이용사/Non-Display·청산(KRX CCP)·예탁(KSD)·증권금융(KSFC)·Order Flow·K-SOR·매매규칙">
+  <style>
+    :root {
+      --ink:#13223c; --navy:#0e1e38; --muted:#56677f; --body-ink:#2f4059;
+      --soft:#f5f8fc; --surface:#ffffff; --page-bg:#ffffff; --line:#dfe6ef;
+      --blue:#2459de; --kr:#087b6b; --kr-soft:#edf9f6; --kr-border:#99e0d2;
+      --tint:#eaf2ff; --header-bg:rgba(255,255,255,.96);
+      --note-bg:#edf4ff; --note-ink:#1e3a8a; --note-border:#93c5fd;
+      --tip-bg:#ecfaf4; --tip-ink:#065f46; --tip-border:#6ee7b7;
+      --code-bg:#eef3fa; --code-ink:#183d8f;
+      --header:70px;
+      font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+      color:var(--ink); line-height:1.68; letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere; font-size:16px;
+    }
+    [data-theme="dark"] {
+      --ink:#e4edf9; --navy:#f8fbff; --muted:#93a7c4; --body-ink:#c8d6ea;
+      --soft:#152137; --surface:#0f182a; --page-bg:#0a101d; --line:#23334f;
+      --blue:#5e94ff; --kr:#2dd4bf; --kr-soft:#102b29; --kr-border:#1f5e57;
+      --tint:#182b50; --header-bg:rgba(10,16,29,.95);
+      --note-bg:#142544; --note-ink:#a8c7ff; --note-border:#2b4c8c;
+      --tip-bg:#102a25; --tip-ink:#5eead4; --tip-border:#1d6b5e;
+      --code-bg:#1a2a47; --code-ink:#9fc0ff;
+    }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--page-bg); color:var(--ink); }
+    a { color:inherit; text-decoration:none; }
+    button,input { font:inherit; color:inherit; }
+    header {
+      position:sticky; top:0; z-index:20; height:var(--header);
+      background:var(--header-bg); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .shell { width:min(92%,1280px); margin:0 auto; }
+    .top { height:100%; display:flex; align-items:center; gap:24px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--navy); white-space:nowrap; }
+    .brand small { font-size:12px; font-weight:600; color:var(--kr); background:var(--kr-soft); border:1px solid var(--kr-border); padding:2px 8px; border-radius:99px; }
+    nav { display:flex; align-items:center; gap:20px; height:100%; overflow-x:auto; }
+    nav a { font-size:14.5px; font-weight:600; color:var(--muted); white-space:nowrap; padding:6px 2px; border-bottom:2.5px solid transparent; }
+    nav a:hover { color:var(--kr); }
+    nav a.active { color:var(--kr); font-weight:800; border-bottom-color:var(--kr); }
+    .tools { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .pdf-btn {
+      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px;
+      background:var(--kr); color:#fff; font-size:13.5px; font-weight:700; white-space:nowrap;
+    }
+    .pdf-btn:hover { opacity:.9; color:#fff; }
+    .icon-btn {
+      width:38px; height:38px; border-radius:9px; border:1px solid var(--line); background:var(--surface);
+      display:grid; place-items:center; cursor:pointer;
+    }
+    .icon-btn:hover { border-color:var(--kr); color:var(--kr); }
+
+    .hero {
+      background:linear-gradient(135deg, var(--kr-soft) 0%, var(--soft) 100%);
+      border-bottom:1px solid var(--line); padding:44px 0 38px;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px; padding:5px 12px; border-radius:99px;
+      background:var(--surface); border:1px solid var(--kr-border); color:var(--kr); font-size:13px; font-weight:700; margin-bottom:14px;
+    }
+    .hero h1 { margin:0 0 12px; font-size:clamp(28px,3.6vw,40px); color:var(--navy); letter-spacing:-.04em; line-height:1.25; }
+    .hero p { margin:0 0 22px; max-width:860px; color:var(--body-ink); font-size:16.5px; }
+    .hero-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:20px; }
+    .stat-card {
+      background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+    }
+    .stat-card strong { display:block; font-size:18px; color:var(--kr); margin-bottom:3px; }
+    .stat-card span { font-size:13px; color:var(--muted); }
+
+    .layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:36px; padding:32px 0 80px; align-items:start; }
+    aside {
+      position:sticky; top:calc(var(--header) + 18px);
+      max-height:calc(100vh - var(--header) - 36px); overflow-y:auto;
+      border:1px solid var(--line); border-radius:14px; padding:16px 14px; background:var(--surface);
+    }
+    .search-box { margin-bottom:12px; }
+    .search-box input {
+      width:100%; padding:9px 12px; border-radius:9px; border:1px solid var(--line);
+      background:var(--soft); font-size:13.5px;
+    }
+    .search-meta { font-size:12px; color:var(--muted); margin:6px 2px 0; min-height:16px; }
+    details { border-top:1px solid var(--line); padding:6px 0; }
+    details:first-of-type { border-top:none; }
+    summary { cursor:pointer; font-size:13.5px; font-weight:800; color:var(--navy); padding:8px 4px; }
+    .toc-group { display:flex; flex-direction:column; gap:2px; padding-bottom:6px; }
+    .toc-link {
+      display:flex; gap:8px; padding:7px 9px; border-radius:8px; font-size:13.5px; color:var(--body-ink); line-height:1.4;
+    }
+    .toc-link:hover, .toc-link.active { background:var(--kr-soft); color:var(--kr); font-weight:700; }
+    .toc-num { font-weight:800; color:var(--kr); flex:none; }
+
+    article { min-width:0; }
+    .part-banner {
+      margin:44px 0 26px; padding:28px 30px; border-radius:16px;
+      background:linear-gradient(135deg, var(--navy) 0%, #0a4942 100%); color:#fff;
+    }
+    .part-banner:first-child { margin-top:0; }
+    .part-kicker { display:inline-block; font-size:13px; font-weight:800; letter-spacing:.05em; color:#5eead4; margin-bottom:6px; }
+    .part-banner h1 { margin:0 0 8px; font-size:28px; color:#fff; letter-spacing:-.03em; }
+    .part-banner p { margin:0; font-size:15px; color:#d1fae5; line-height:1.65; }
+
+    .chapter { margin-bottom:46px; padding-bottom:34px; border-bottom:1px solid var(--line); scroll-margin-top:88px; }
+    .chapter-head { display:flex; align-items:baseline; gap:12px; margin-bottom:18px; border-bottom:2px solid var(--kr); padding-bottom:10px; }
+    .ch-num { font-size:24px; font-weight:900; color:var(--kr); }
+    .chapter h2 { margin:0; font-size:24px; color:var(--navy); letter-spacing:-.035em; }
+    .chapter h3 { margin:28px 0 12px; font-size:18.5px; color:var(--navy); padding-left:11px; border-left:3.5px solid var(--kr); }
+    .chapter h4 { margin:22px 0 10px; font-size:16.5px; color:var(--kr); }
+    .chapter p { margin:12px 0; color:var(--body-ink); font-size:15.8px; line-height:1.82; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.87em; background:var(--code-bg); color:var(--code-ink); padding:2px 6px; border-radius:5px; }
+    .rich-list { margin:14px 0; padding-left:20px; display:flex; flex-direction:column; gap:10px; }
+    .rich-list li { color:var(--body-ink); font-size:15.5px; line-height:1.78; }
+
+    .tbl-wrap { margin:20px 0; overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .tbl-caption { padding:11px 16px; font-size:13.5px; font-weight:800; color:var(--navy); background:var(--soft); border-bottom:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:14.2px; }
+    th { text-align:left; padding:11px 14px; background:var(--soft); color:var(--navy); font-weight:800; border-bottom:1.5px solid var(--line); white-space:nowrap; }
+    td { padding:11px 14px; border-bottom:1px solid var(--line); color:var(--body-ink); vertical-align:top; line-height:1.65; }
+    tbody tr:last-child td { border-bottom:none; }
+
+    .callout { margin:22px 0; border-radius:12px; padding:16px 20px; border:1px solid; }
+    .callout-note { background:var(--note-bg); border-color:var(--note-border); }
+    .callout-tip { background:var(--tip-bg); border-color:var(--tip-border); }
+    .callout-head { display:flex; align-items:center; gap:9px; margin-bottom:10px; }
+    .callout-badge { font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:99px; color:#fff; }
+    .callout-note .callout-badge { background:var(--blue); }
+    .callout-tip .callout-badge { background:var(--kr); }
+    .callout-title { font-size:15px; font-weight:800; }
+    .callout-note .callout-title { color:var(--note-ink); }
+    .callout-tip .callout-title { color:var(--tip-ink); }
+    .callout-body p { margin:7px 0; font-size:14.8px; line-height:1.75; }
+
+    .diagram-box { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:#ffffff; }
+    .diagram-box svg { width:100%; height:auto; display:block; }
+    .diagram-box figcaption { margin-top:10px; text-align:center; font-size:13px; font-weight:700; color:#475569; }
+
+    mark.hl { background:#fde047; color:#0f172a; padding:0 2px; border-radius:3px; }
+    footer { border-top:1px solid var(--line); padding:26px 0 40px; font-size:13.5px; color:var(--muted); background:var(--soft); }
+    .foot-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; align-items:center; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns:1fr; }
+      aside { position:static; max-height:none; }
+      .pdf-btn span { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <a class="brand" href="index.html">
+        <span>Market Atlas</span>
+        <small>한국 자본시장</small>
+      </a>
+      <nav aria-label="포털 내비게이션">
+        <a href="index.html#overview">포털 홈</a>
+        <a href="index.html#guide/p1-legal-system">미국 자본시장</a>
+        <a href="kr-capital-market.html" class="active">한국 자본시장</a>
+        <a href="us-kr-comparison.html">한·미 제도 비교</a>
+        <a href="index.html#labs/lab-orderbook">매칭 랩(12)</a>
+        <a href="index.html#glossary">용어집</a>
+      </nav>
+      <div class="tools">
+        <a class="pdf-btn" href="한국 자본시장 구조_20261231.pdf" download>PDF 받기 <span>(전권)</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" title="라이트/다크 전환" aria-label="테마 전환">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell">
+      <div class="hero-badge">2026년 12월 31일 현행 · 공개 법령·KRX/NXT 규정·공시 기반</div>
+      <h1>한국 자본시장 구조</h1>
+      <p>자본시장법 통합 규율 체계부터 KRX·넥스트레이드(NXT) 12시간 복수시장, 시세(마켓데이터)·정보이용사·Non-Display 과금, KRX 중앙청산(CCP), 한국예탁결제원(KSD) 전자증권·DVP·2028 T+1 로드맵, 한국증권금융(KSFC) 예탁금 별도예치, Order Flow·K-SOR 및 2026년 9월 신설 KRX 애프터마켓까지 대한민국 자본시장의 전체 미시구조를 체계적으로 집대성했습니다.</p>
+      <div class="hero-stats">
+        <div class="stat-card"><strong>4개 파트 + 부록 · 19개 장</strong><span>법규·인프라·Order Flow·Trading Rule·용어집</span></div>
+        <div class="stat-card"><strong>12시간 복수주식시장</strong><span>NXT(08~20시) × KRX 애프터(16~20시)</span></div>
+        <div class="stat-card"><strong>Post-Trade 3축</strong><span>KRX CCP · KSD CSD · KSFC 증권금융</span></div>
+        <div class="stat-card"><strong>시세 · Non-Display</strong><span>KRX 정보이용규정 · 코스콤 통합시세</span></div>
+        <div class="stat-card"><strong>2026 최신 현행화</strong><span>증권거래세 0.20% · NSDS · T+1 로드맵</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell layout">
+    <aside aria-label="목차 및 본문 검색">
+      <div class="search-box">
+        <input type="search" id="doc-search" placeholder="본문 키워드 검색 (예: NXT, Non-Display, KSFC, VI)...">
+        <div class="search-meta" id="search-meta">전체 19개 장 표시 중</div>
+      </div>
+      <details open><summary>파트 I. 자본시장 관련 법규</summary><div class="toc-group"><a class="toc-link" href="#kr-p1-c1" data-target="kr-p1-c1"><span class="toc-num">1.</span><span>법규 체계</span></a><a class="toc-link" href="#kr-p1-c2" data-target="kr-p1-c2"><span class="toc-num">2.</span><span>자본시장과 금융투자업에 관한 법률 (자본시장법)</span></a><a class="toc-link" href="#kr-p1-c3" data-target="kr-p1-c3"><span class="toc-num">3.</span><span>핵심 특별법·세제 및 외국인 투자 법규</span></a></div></details><details open><summary>파트 II. 시장참여자 및 핵심 자본시장 인프라</summary><div class="toc-group"><a class="toc-link" href="#kr-p2-c1" data-target="kr-p2-c1"><span class="toc-num">1.</span><span>규제기관 및 자율규제기구(SRO)</span></a><a class="toc-link" href="#kr-p2-c2" data-target="kr-p2-c2"><span class="toc-num">2.</span><span>거래소 및 대체거래소 (복수시장 체제)</span></a><a class="toc-link" href="#kr-p2-c3" data-target="kr-p2-c3"><span class="toc-num">3.</span><span>시세(마켓데이터) 유통 체계 및 정보이용사</span></a><a class="toc-link" href="#kr-p2-c4" data-target="kr-p2-c4"><span class="toc-num">4.</span><span>청산 기관 (CCP — 한국거래소 KRX)</span></a><a class="toc-link" href="#kr-p2-c5" data-target="kr-p2-c5"><span class="toc-num">5.</span><span>예탁·결제 기관 (CSD — 한국예탁결제원 KSD)</span></a><a class="toc-link" href="#kr-p2-c6" data-target="kr-p2-c6"><span class="toc-num">6.</span><span>증권금융 (한국증권금융 KSFC)</span></a><a class="toc-link" href="#kr-p2-c7" data-target="kr-p2-c7"><span class="toc-num">7.</span><span>거래소 회원·결제회원 및 금융투자회사</span></a></div></details><details open><summary>파트 III. Order Flow (한국형 주문 흐름 및 미시구조)</summary><div class="toc-group"><a class="toc-link" href="#kr-p3-c1" data-target="kr-p3-c1"><span class="toc-num">1.</span><span>개인 투자자 주문 흐름 (Retail Flow)</span></a><a class="toc-link" href="#kr-p3-c2" data-target="kr-p3-c2"><span class="toc-num">2.</span><span>기관 및 외국인 투자자 주문 흐름 (Institutional &amp; Foreign Flow)</span></a><a class="toc-link" href="#kr-p3-c3" data-target="kr-p3-c3"><span class="toc-num">3.</span><span>시장조성자(MM)·유동성공급자(LP) 및 알고리즘·공매도 흐름</span></a><a class="toc-link" href="#kr-p3-c4" data-target="kr-p3-c4"><span class="toc-num">4.</span><span>복수시장 통합시세·최선집행의무 및 K-SOR</span></a></div></details><details open><summary>파트 IV. 주요 Trading Rule</summary><div class="toc-group"><a class="toc-link" href="#kr-p4-c1" data-target="kr-p4-c1"><span class="toc-num">1.</span><span>거래시간 및 복수시장 세션 구조 (12시간 체제)</span></a><a class="toc-link" href="#kr-p4-c2" data-target="kr-p4-c2"><span class="toc-num">2.</span><span>호가단위·호가유형 및 매매체결 원칙</span></a><a class="toc-link" href="#kr-p4-c3" data-target="kr-p4-c3"><span class="toc-num">3.</span><span>가격안정화 장치 (다층 안전망)</span></a><a class="toc-link" href="#kr-p4-c4" data-target="kr-p4-c4"><span class="toc-num">4.</span><span>시가·종가 단일가 경매 (Opening &amp; Closing Auction)</span></a></div></details><details open><summary>부록. 한국 자본시장 핵심 용어 및 규정 참조 색인</summary><div class="toc-group"><a class="toc-link" href="#kr-app-c1" data-target="kr-app-c1"><span class="toc-num">A.</span><span>핵심 실무 용어집 (가나다 · 영문 통합)</span></a></div></details>
+    </aside>
+
+    <article id="doc-body">
+      <div class="part-banner" id="kr-part1"><span class="part-kicker">파트 I.</span><h1>자본시장 관련 법규</h1><p>한국 자본시장 법령의 4계층 위임 구조, 자본시장법의 포괄주의와 공시·복수시장·최선집행·공매도 규제, 전자증권법 및 2026년 증권거래세 체계</p></div><section class="chapter" id="kr-p1-c1" data-search-section="true"><div class="chapter-head"><span class="ch-num">1.</span><h2>법규 체계</h2></div><p>대한민국 자본시장의 법규 체계는 2009년 2월 시행된 <strong>「자본시장과 금융투자업에 관한 법률」(이하 &#x27;자본시장법&#x27;)</strong>을 정점으로 하여, 하위 대통령령(시행령), 금융위원회 행정규칙(고시), 그리고 거래소·대체거래소·예탁결제원·금융투자협회가 제정하는 자율규제 규정으로 수직 위임되는 <strong>4계층 통합 규율 구조</strong>를 취하고 있습니다.</p>
+<p>과거에는 증권거래법, 선물거래법, 간접투자자산운용업법, 신탁업법, 종합금융회사에 관한 법률 등 6개 법률이 업권별로 분절되어 있었으나, 자본시장법 제정을 통해 이를 단일 통합법으로 합치면서 <strong>기능별 규율(Functional Regulation)</strong>, <strong>금융투자상품의 포괄주의(Negative System)</strong>, <strong>업무영역 확대 및 투자자 보호 강화</strong>라는 현대적 프레임워크를 확립하였습니다. 그 결과 미국이 1933년 증권법·1934년 증권거래소법·1940년 투자회사법·상품거래소법(CEA) 등으로 분법화하고 감독당국(SEC·CFTC)까지 이원화한 것과 달리, 한국은 주식·채권·파생상품·집합투자(펀드)·신탁·투자자문·투자일임을 하나의 법률 체계와 통합 감독 체계 아래에서 일관되게 규율합니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국 자본시장 법규 4계층 위임 구조">
+  <defs>
+    <linearGradient id="kr-g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f3d3e"/><stop offset="100%" stop-color="#087b6b"/></linearGradient>
+    <linearGradient id="kr-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#174c8f"/><stop offset="100%" stop-color="#2459de"/></linearGradient>
+    <marker id="kr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="14" font-weight="800" fill="#0e1e38">한국 자본시장 4계층 수직 위임 법규 체계 (포괄주의 · 통합법)</text>
+  <text x="794" y="34" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">law.go.kr · rule.krx.co.kr</text>
+
+  <!-- Tier 1 -->
+  <rect x="26" y="50" width="160" height="50" rx="9" fill="url(#kr-g1)"/>
+  <text x="106" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">1계층 · 법률 (국회)</text>
+  <text x="106" y="89" text-anchor="middle" font-size="10.5" fill="#d1fae5">Statutes</text>
+  <rect x="200" y="50" width="594" height="50" rx="9" fill="#ffffff" stroke="#087b6b" stroke-width="1.2"/>
+  <text x="216" y="71" font-size="12" font-weight="700" fill="#0e1e38">자본시장법 (단일 통합법) · 전자증권법 · 외부감사법 · 금융소비자보호법 · 증권거래세법 · 예금자보호법</text>
+  <text x="216" y="89" font-size="10.5" fill="#475569">금융투자상품 포괄주의, 6대 업종 인가/등록, 발행·유통공시, ATS(제8조의2), 최선집행(제68조), 공매도·불공정거래 제재</text>
+
+  <line x1="106" y1="100" x2="106" y2="114" stroke="#64748b" stroke-width="1.6" marker-end="url(#kr-arr)"/>
+
+  <!-- Tier 2 -->
+  <rect x="26" y="116" width="160" height="50" rx="9" fill="#0e6655"/>
+  <text x="106" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">2계층 · 시행령/규칙</text>
+  <text x="106" y="155" text-anchor="middle" font-size="10.5" fill="#d1fae5">대통령령 · 총리령</text>
+  <rect x="200" y="116" width="594" height="50" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="216" y="137" font-size="12" font-weight="700" fill="#0e1e38">자본시장법 시행령 · 시행규칙 (국무회의 의결 / 금융위 소관)</text>
+  <text x="216" y="155" font-size="10.5" fill="#475569">ATS 거래량 한도(제7조의3: 전체 15% · 종목별 30%), 공매도 상환(90일/12개월)·담보(105%), 부당이득 산정·거래제한 기준</text>
+
+  <line x1="106" y1="166" x2="106" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#kr-arr)"/>
+
+  <!-- Tier 3 -->
+  <rect x="26" y="182" width="160" height="50" rx="9" fill="url(#kr-g2)"/>
+  <text x="106" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">3계층 · 금융위 고시</text>
+  <text x="106" y="221" text-anchor="middle" font-size="10.5" fill="#dbeafe">행정규칙 · 가이드라인</text>
+  <rect x="200" y="182" width="594" height="50" rx="9" fill="#ffffff" stroke="#2459de" stroke-width="1.2"/>
+  <text x="216" y="203" font-size="12" font-weight="700" fill="#0e1e38">금융투자업규정 · 증권발행공시규정 · 최선집행 가이드라인 · 비조치의견서(No-Action)</text>
+  <text x="216" y="221" font-size="10.5" fill="#475569">NCR 건전성, 영업행위 세칙, 2025.9→2026.8~9 NXT 30%룰 유예 비조치의견서, Taker/Maker 최선집행 3개월 점검 기준</text>
+
+  <line x1="106" y1="232" x2="106" y2="246" stroke="#64748b" stroke-width="1.6" marker-end="url(#kr-arr)"/>
+
+  <!-- Tier 4 -->
+  <rect x="26" y="248" width="160" height="52" rx="9" fill="#334155"/>
+  <text x="106" y="270" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">4계층 · 자율규제 규정</text>
+  <text x="106" y="287" text-anchor="middle" font-size="10.5" fill="#e2e8f0">업무규정 · 시행세칙</text>
+  <rect x="200" y="248" width="594" height="52" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="216" y="269" font-size="12" font-weight="700" fill="#1e3a8a">KRX 업무·상장·청산결제·시장감시·정보이용규정(rule.krx.co.kr) / NXT·KSD·KOFIA 규정</text>
+  <text x="216" y="288" font-size="10.5" fill="#334155">호가단위(7구간), 중간가·스톱지정가, KRX 애프터마켓(16~20시), VI(±3/6/10%), 임의종료, 결제이행재원, Non-Display 시세</text>
+</svg>
+<figcaption>그림 1-1 한국 자본시장 법규 4계층 위임 구조</figcaption></figure>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-1 한국 자본시장 법규 4계층 체계 및 대표 규정</div><table><thead><tr><th>계층</th><th>법규 유형</th><th>제정·승인 주체</th><th>주요 법규 예시 및 규율 범위</th></tr></thead><tbody><tr><td>1계층<br>(법률)</td><td>국회 제정 법률<br>(Statutes)</td><td>대한민국 국회</td><td>• 자본시장과 금융투자업에 관한 법률(자본시장법)<br>• 주식·사채 등의 전자등록에 관한 법률(전자증권법)<br>• 주식회사 등의 외부감사에 관한 법률(외부감사법)<br>• 금융소비자 보호에 관한 법률(금소법), 예금자보호법, 증권거래세법</td></tr><tr><td>2계층<br>(하위법령)</td><td>대통령령(시행령)<br>총리령(시행규칙)</td><td>국무회의 의결<br>(금융위 소관)</td><td>• 자본시장법 시행령 (대체거래소 15%·30% 거래량 한도 제7조의3, 최선집행의무 세부기준, 공매도 규제, 불공정거래 과징금 산정 등)<br>• 자본시장법 시행규칙 (각종 인가·보고 서식 등)</td></tr><tr><td>3계층<br>(행정규칙)</td><td>금융위원회 고시<br>및 감독규정</td><td>금융위원회(FSC)<br>(집행: 금감원)</td><td>• 금융투자업규정 및 시행세칙 (인가·재무건전성 NCR·영업행위·최선집행·ATS 운영 세부기준)<br>• 증권의 발행 및 공시 등에 관한 규정<br>• 단기금융업무·자본시장조사 업무규정</td></tr><tr><td>4계층<br>(자율규제)</td><td>인프라 기관<br>업무규정·시행세칙</td><td>KRX·NXT·KSD·KOFIA<br>(주요 규정 금융위 승인)</td><td>• KRX 유가증권/코스닥/코넥스/파생상품시장 업무규정·상장규정·공시규정·시장감시규정·청산결제업무규정·정보이용규정 (rule.krx.co.kr)<br>• 넥스트레이드(NXT) 다자간매매체결회사 업무규정·시행세칙<br>• KSD 전자등록·예탁결제업무규정 / KOFIA 금융투자회사 영업·업무규정</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">한국 자본시장 법규 쓰기·읽기 및 실무 조회 요령</span></div><div class="callout-body"><p><strong>1. 조·항·호·목의 4단 계층 표기법</strong></p><p>• 한국 법령은 <code>제O조(條)</code> → <code>제O항(項, ①②③)</code> → <code>제O호(號, 1. 2. 3.)</code> → <code>O목(目, 가. 나. 다.)</code> 순으로 세분화됩니다.</p><p>• 기존 조항 사이에 새 규정을 삽입할 때는 전체 조문 번호를 밀지 않고 <code>제8조의2</code>, <code>제178조의2</code>와 같이 <strong>가지번호(&#x27;의2&#x27;, &#x27;의3&#x27;)</strong>를 부여합니다. 예를 들어 다자간매매체결회사(ATS)의 정의는 <code>자본시장법 제8조의2 제5항</code>, 시장질서 교란행위 금지는 <code>자본시장법 제178조의2</code>에 위치합니다.</p><p>• 실무 인용 예: <code>자본시장법 제68조 제1항</code>, <code>자본시장법 시행령 제7조의3 제2항 제1호</code>, <code>유가증권시장 업무규정 제24조 및 같은 규정 시행세칙 제34조</code>.</p><p><strong>2. 법규의 실무적 위임 추적 방법</strong></p><p>• 한국 자본시장 규정은 법률에 대원칙을 두고, 정량적 수치(비율·금액·기한)는 시행령 → 금융위 고시 → 거래소 시행세칙으로 순차 위임하는 구조가 매우 뚜렷합니다. 예컨대 &#x27;변동성완화장치(VI)의 구체적 발동비율(±3%, ±6%, ±10%)&#x27;이나 &#x27;호가 가격단위표&#x27;는 법률이 아니라 <code>KRX 유가증권시장 업무규정 시행세칙</code>에서 확정됩니다.</p><p><strong>3. 공개 원문 조회 경로</strong></p><p>• 법률·시행령·금융위 고시: 법제처 국가법령정보센터(<code>law.go.kr</code>) 및 금융위원회 법령정보(<code>fsc.go.kr</code>)</p><p>• 한국거래소 규정 및 시행세칙: KRX 법규포털(<code>rule.krx.co.kr</code>)에서 현행 규정·개정 이력·신구조문대비표 열람 가능</p><p>• 대체거래소(NXT) 규정: 넥스트레이드 공식 홈페이지 공시 규정집 / 예탁결제원(<code>ksd.or.kr</code>)·금융투자협회(<code>kofia.or.kr</code>) 규정집 공개 열람 가능</p></div></div>
+<h3>포괄주의(Negative System)와 금융투자상품의 분류</h3>
+<p>자본시장법 제3조는 금융투자상품을 <strong>&#x27;이익을 얻거나 손실을 회피할 목적으로 현재 또는 장래의 특정 시점에 금전, 그 밖의 재산적 가치가 있는 것을 지급하기로 약정함으로써 취득하는 권리로서 투자성(원본손실 가능성)이 있는 것&#x27;</strong>으로 포괄 정의합니다. 과거 열거주의(법에 적힌 상품만 취급 가능)에서 벗어나 새로운 구조화 상품이나 신종 파생상품이 등장하더라도 즉시 법의 규율 범위 안으로 포섭할 수 있게 한 설계입니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-2 자본시장법상 금융투자상품 분류 체계</div><table><thead><tr><th>구분</th><th>핵심 법적 요건</th><th>하위 유형 (자본시장법 제4조·제5조)</th><th>주요 거래 인프라</th></tr></thead><tbody><tr><td>증권<br>(Securities)</td><td>투자자가 취득 시 지급한 금전 외에 <strong>추가 지급의무가 없는</strong> 상품 (최대 손실 = 투자원금)</td><td>• 지분증권 (주식, 신주인수권 등)<br>• 채무증권 (국채·지방채·특수채·회사채·CP)<br>• 수익증권 (펀드·신탁 수익권)<br>• 투자계약증권 (조각투자 등)<br>• 파생결합증권 (ELS·DLS·ELW·ETN)<br>• 증권예탁증권 (DR)</td><td>• KRX (유가증권·코스닥·코넥스·채권)<br>• 넥스트레이드(NXT, 상장주식·DR)<br>• K-OTC·장외채권시장(금투협)</td></tr><tr><td>장내파생상품<br>(Exchange-Traded)</td><td>원본 초과 손실 가능(추가 지급의무 발생 가능) + <strong>파생상품시장</strong>에서 정형화 거래</td><td>• 주가지수 선물·옵션 (KOSPI 200, KOSDAQ 150, 미니, 위클리)<br>• 개별주식 선물·옵션<br>• 금리(국채 3/5/10/30년)·통화(USD)·상품(금·돈육) 선물</td><td>• KRX 파생상품시장<br>  (주간 정규장 + 자체 야간거래 18:00~06:00)<br>• KRX CCP 청산</td></tr><tr><td>장외파생상품<br>(OTC Derivatives)</td><td>원본 초과 손실 가능 + 거래소 밖에서 당사자 간 맞춤형 계약</td><td>• 원화 이자율스왑(KRW IRS), 통화스왑(CRS), NDF, 신용부도스왑(CDS), 장외 옵션·선도</td><td>• 금융기관 간 장외 체결<br>• 표준 원화 IRS 등 KRX CCP 의무청산 및 TR 보고</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">포괄주의와 신종 증권 — 투자계약증권·조각투자·토큰증권(STO)의 규율 경계</span></div><div class="callout-body"><p>자본시장법 제4조의 6대 증권 유형 중 마지막에 자리한 <strong>투자계약증권</strong>은 기존 지분·채무·수익증권에 포섭되지 않는 신종 공동사업 투자상품을 규율하기 위한 포괄적 보충 개념입니다. 미술품·한우·음악저작권 등의 조각투자 상품이 공동사업 수익 배분 구조를 띨 경우 금융당국은 이를 투자계약증권으로 판단해 증권신고서 제출 등 자본시장법상 발행·유통 규제를 적용합니다.</p><p>• 또한 분산원장(블록체인) 기술을 증권 발행·유통 장부로 활용하는 <strong>토큰증권(STO; Security Token Offering)</strong>은 「전자증권법」 및 「자본시장법」 개정을 통해 분산원장 계좌부 인정 및 장외거래중개업 신설 등 제도권 편입 입법이 추진·정비되어 왔으며, 핵심 원칙은 &#x27;기술 형식(블록체인 여부)과 무관하게 <strong>실질이 증권(투자성+공동사업 등)이면 자본시장법으로 동일 규율(Same Risk, Same Regulation)</strong>한다&#x27;는 것입니다.</p></div></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-2B 자본시장법과 주요 금융업법의 기능적 관할 경계</div><table><thead><tr><th>구분</th><th>자본시장법 (금융투자업)</th><th>은행법 / 보험업법</th><th>여신전문금융업법 / 전자금융거래법</th></tr></thead><tbody><tr><td>핵심 기준</td><td><strong>투자성 (원본손실 가능성)</strong> 유무</td><td>원본 보장 예금·대출 / 위험보장 보험계약</td><td>신용카드·리스·할부 / 전자지급결제</td></tr><tr><td>감독 체계</td><td>금융위(FSC) · 증선위(SFC) · 금감원(FSS)</td><td>금융위(FSC) · 금감원(FSS) + 한은(통화신용)</td><td>금융위(FSC) · 금감원(FSS)</td></tr><tr><td>접점 영역</td><td>ELS/DLS·펀드·신탁·CMA·퇴직연금(DC/IRP)·ETF</td><td>은행의 신탁·펀드 판매(겸영 금융투자업 인가 필요), 변액보험(투자성 결합)</td><td>핀테크 증권 연계(간편투자·오픈API) 및 전자금융 보안·장애 보고</td></tr></tbody></table></div></section>
+<section class="chapter" id="kr-p1-c2" data-search-section="true"><div class="chapter-head"><span class="ch-num">2.</span><h2>자본시장과 금융투자업에 관한 법률 (자본시장법)</h2></div><div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">개요 노트: 자본시장법의 구조</span></div><div class="callout-body"><p>• <strong>공식 명칭</strong>: 자본시장과 금융투자업에 관한 법률 (약칭: 자본시장법, 영문: FSCMA; Financial Investment Services and Capital Markets Act)</p><p>• <strong>제정·시행</strong>: 2007년 8월 제정, 2009년 2월 4일 시행 (이후 복수거래소·전자증권·불공정거래 제재·공매도 전산화 등 수차례 개정)</p><p>• <strong>편제 구성</strong>: 제1편 총칙 → 제2편 금융투자업(인가·지배구조·건전성·영업행위·최선집행의무) → 제3편 증권의 발행 및 유통(발행공시·정기공시·5%룰·공개매수) → 제4편 불공정거래의 규제(미공개정보·시세조종·부정거래·시장질서교란·공매도) → 제5편 집합투자기구 → 제6편 금융투자업관계기관(금투협·KSD·KSFC·신용평가 등) → 제7편 거래소(KRX) 및 청산결제 → 제8편~제10편 감독·처분·벌칙</p></div></div>
+<h3>2.1 6대 금융투자업과 영업행위 규율</h3>
+<p>자본시장법 제6조는 금융투자업을 기능에 따라 <strong>6개 업종</strong>으로 분류합니다. 고유재산 위험을 직접 부담하거나 고객 자산을 수탁·운용하는 4개 업종(투자매매업·투자중개업·집합투자업·신탁업)은 금융위원회의 엄격한 <strong>인가제(License)</strong>를 적용하고, 자문·일임 중심의 2개 업종(투자자문업·투자일임업)은 <strong>등록제(Registration)</strong>를 적용합니다. 또한 다수의 대형 증권사는 투자매매업·투자중개업·신탁업 등을 겸영하되, 기업금융(IB)·고유재산 운용(Prop)·고객 중개(Brokerage)·리서치 부서 사이에 법정 <strong>정보교류차단장치(Chinese Wall, 자본시장법 제45조)</strong>를 엄격히 구축하여 이해상충과 선행매매를 차단합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-3 자본시장법상 6대 금융투자업 구분</div><table><thead><tr><th>금융투자업</th><th>진입규제</th><th>핵심 기능 및 수익원</th><th>대표 시장참여자</th></tr></thead><tbody><tr><td>투자매매업<br>(Dealing)</td><td>금융위 인가</td><td>자기의 계산으로 금융투자상품 매매·발행·인수 (매매차익, 인수수수료, ELS·RP 발행)</td><td>증권사(IB·트레이딩·MM/LP 데스크), 종금사</td></tr><tr><td>투자중개업<br>(Brokerage)</td><td>금융위 인가</td><td>타인의 계산으로 금융투자상품 매매 중개·주선·대리 (위탁매매수수료, 최선집행의무 부담)</td><td>증권사(리테일·기관 브로커리지), 다자간매매체결회사(NXT)</td></tr><tr><td>집합투자업<br>(Asset Mgmt)</td><td>금융위 인가</td><td>2인 이상 투자자로부터 모은 금전을 집합운용 (운용보수, ETF·공모/사모펀드)</td><td>자산운용사(삼성·미래에셋·KB·한투 등)</td></tr><tr><td>신탁업<br>(Trust)</td><td>금융위 인가</td><td>위탁자로부터 재산을 이전받아 수익자를 위해 관리·처분 (신탁보수)</td><td>은행·증권사 신탁부, 한국증권금융, 부동산신탁사</td></tr><tr><td>투자자문업<br>(Advisory)</td><td>금융위 등록</td><td>금융투자상품의 가치·투자판단에 관한 자문 제공 (자문보수)</td><td>투자자문사, 로보어드바이저 핀테크</td></tr><tr><td>투자일임업<br>(Discretionary)</td><td>금융위 등록</td><td>투자자로부터 투자판단의 전부 또는 일부를 일임받아 계좌별 운용 (일임·성과보수)</td><td>증권사 랩(Wrap), 자산운용사, 투자일임사</td></tr></tbody></table></div>
+<h3>2.2 발행시장 및 유통시장 공시 규제</h3>
+<p>미국의 1933년 증권법(발행)과 1934년 증권거래소법(유통)의 역할이 한국에서는 자본시장법 제3편에 통합되어 있습니다. 공시 제도는 <strong>금융감독원 전자공시시스템(DART)</strong>을 축으로 하는 법정 공시(발행·정기·주요사항·지분공시)와 <strong>한국거래소 기업공시채널(KIND)</strong>을 축으로 하는 거래소 수시·조회·공정공시의 이원화 체계로 작동합니다.</p>
+<ul class="rich-list"><li><strong>발행공시 (모집·매출 50인 기준, 자본시장법 제119조~제125조)</strong>: 신규 발행 증권의 취득 청약 권유(모집) 또는 기발행 증권의 매도·매수 청약 권유(매출) 대상자가 <strong>50인 이상</strong>이면 공모로 간주되어 금융위원회에 <strong>증권신고서</strong>를 제출하고 수리·효력발생(지분증권 통상 15영업일)을 거쳐야 합니다. 청약권유 대상 50인 미만 또는 전문투자자 한정 사모는 신고서가 면제되나, 1년 이내 전매제한 등 간주모집 방지 조치가 뒤따릅니다. 신고서 거짓 기재·중요사항 누락 시 발행인·이사·인수인(주관 증권사)·회계법인 등은 제125조에 따라 무과실에 준하는 손해배상책임을 부담합니다.</li><li><strong>정기공시 및 주요사항보고서 (제159조~제161조)</strong>: 주권상장법인 등은 사업연도 경과 후 90일 이내 사업보고서, 반기·분기 경과 후 45일 이내 반기·분기보고서를 DART에 제출해야 합니다. 또한 부도·영업정지·합병·분할·중요 영업양수도·전환사채(CB)/신주인수권부사채(BW) 발행 결정 등 중대 이벤트 발생 시 익일까지 주요사항보고서를 제출해야 합니다.</li><li><strong>지분공시 (5% 대량보유 보고 및 임원·주요주주 소유보고)</strong>: 누구든지 주권상장법인의 의결권 있는 주식 등을 <strong>5% 이상</strong> 보유하거나 이후 1% 이상 변동 시 <strong>5영업일 이내</strong>(경영권 영향 목적이 아닌 단순투자·일반투자는 보고기한 및 약식보고 차등 완화)에 금융위와 거래소에 보고해야 합니다(제147조, 5% 룰). 또한 상장법인 임원 및 의결권 10% 이상 주요주주는 소유주식 변동 시 5영업일 이내 보고 의무(제173조) 및 6개월 이내 단기매매차익 반환 의무(제172조)를 부담하며, 2024년 7월부터는 내부자(임원·주요주주)의 대규모 지분 매도(발행주식총수의 1% 또는 50억 원 이상) 시 최소 <strong>30일 전 사전공시 의무</strong>가 시행되어 내부자 대량 매도로 인한 일반투자자 피해를 방지하고 있습니다.</li><li><strong>거래소 수시·조회·공정공시 (KRX 공시규정, KIND)</strong>: 투자판단에 중대한 영향을 미치는 경영사항(대규모 단일판매·공급계약, 소송, 특허, 실적 전망 변경 등)은 사유 발생 당일 또는 익일까지 거래소 KIND에 수시공시해야 하며, 풍문·보도나 주가 급변 시 거래소의 조회공시 요구에 즉각 답변해야 합니다.</li></ul>
+<h3>2.3 복수시장·대체거래소(ATS) 법규 및 최선집행의무(제68조)</h3>
+<p>2025년 3월 4일 국내 최초의 대체거래소(ATS)인 <strong>넥스트레이드(Nextrade, NXT)</strong>가 정식 출범하면서, 한국 주식시장은 1956년 대한증권거래소 개장 이래 약 70년 만에 한국거래소(KRX) 독점 체제에서 <strong>KRX–NXT 복수시장 경쟁 체제</strong>로 전환되었습니다. 이를 규율하는 핵심 법규는 ① 다자간매매체결회사 진입·운영 규제와 ② 거래량 한도 규제(15%·30% 룰), 그리고 ③ 증권사의 최선집행의무(자본시장법 제68조)입니다.</p>
+<ul class="rich-list"><li><strong>다자간매매체결회사(ATS) 법적 지위 (자본시장법 제8조의2 제5항)</strong>: 미국 Reg ATS가 브로커-딜러 등록제 + Form ATS-N 사후공시 방식을 취하며 비공개 다크풀(Dark Pool)과 주문 세그멘테이션을 폭넓게 허용하는 것과 달리, 한국은 금융위원회의 엄격한 <strong>투자중개업(다자간매매체결업무) 인가제</strong>를 적용합니다. 또한 거래 대상은 KRX에 이미 상장된 주권·DR 등(상장 심사·폐지 기능 불가)으로 한정되며, 호가와 체결 가격을 투명하게 공개하는 <strong>Lit 시장</strong>으로만 운영해야 합니다(비공개 다크풀·특정 참가자 차별 매칭 불허).</li><li><strong>거래량 한도 규제(시행령 제7조의3: 15%·30% 룰) 및 2025~2026년 비조치의견서 유예</strong>: 자본시장법 시행령은 대체거래소가 정규거래소의 가격발견 기능을 대체·잠식하지 않도록 매월 말 기준 직전 6개월 일평균 거래량이 <strong>시장 전체 KRX 거래량의 15%</strong>, <strong>개별 종목별 KRX 거래량의 30%</strong>를 초과하지 못하도록 제한했습니다. 그러나 2025년 3월 출범 이후 넥스트레이드가 프리·애프터마켓과 저수수료를 앞세워 급성장하면서 개별 종목 30% 한도 초과로 수십~수백 개 종목을 잇달아 거래 정지해야 하는 시장 혼란이 발생했습니다. 이에 금융위원회는 <strong>2025년 9월</strong> 비조치의견서를 발급하여 ① 개별 종목 30% 룰은 <strong>KRX 거래량의 100% 미만</strong> 유지 조건으로 1년간 한시 유예하고, ② 시장 전체 15% 룰은 원칙을 유지하되 예측 불가한 일시 초과 시 <strong>2개월 이내 해소</strong>하면 제재하지 않도록 보완했습니다. 이후 근본 입법 정비가 이어지는 가운데 <strong>2026년 8~9월 비조치의견서 기한이 1년 추가 연장</strong>되었으며, 넥스트레이드는 전체 매매체결 종목 수를 일정 규모(700개 이하 등)로 관리하고 매월 거래량 현황을 금감원에 보고하는 자구 조건을 이행 중입니다.</li><li><strong>최선집행의무 (자본시장법 제68조 및 금융감독원 가이드라인)</strong>: 미국처럼 기계적 Trade-through 금지(Rule 611)·ISO·Price Display Sliding 체계를 도입하지 않는 대신, 한국은 <strong>증권사(투자중개업자)</strong>에게 고객의 청약 또는 주문을 최선의 거래조건으로 집행할 법적 의무(최선집행의무)를 부여했습니다. (법령 정비로 ATS 자체는 의무 대상에서 제외되고 중개 증권사가 부담합니다.)</li></ul>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">자본시장법 제68조 최선집행의무의 4대 핵심 원칙</span></div><div class="callout-body"><p><strong>1. 투자자 별도 지시 우선 원칙</strong>: 투자자가 특정 시장(예: &#x27;KRX 전용&#x27; 또는 &#x27;NXT 전용&#x27;)이나 특정 집행 조건을 직접 지정한 경우, 증권사의 최선집행기준이나 SOR 자동배분보다 투자자의 지시가 최우선 적용됩니다.</p><p><strong>2. 주문 유형별 이원 배분 기준 (Taker vs. Maker)</strong>:</p><p>• <strong>Taker 주문</strong> (통합호가창 기존 잔량과 즉시 체결되는 시장가·시장성 지정가): <strong>총비용(매수)</strong> 또는 <strong>총대가(매도)</strong>가 가장 유리한 시장을 최우선 선택하며 필요 시 KRX·NXT로 분할(Split) 전송합니다. <code>매수 총비용 = (가격×수량) + 수수료·제비용</code>, <code>매도 총대가 = (가격×수량) - 수수료·제비용</code>.</p><p>• <strong>Maker 주문</strong> (즉시 체결되지 않고 호가창에 대기하는 지정가): 체결 가격 조건이 확정되어 있으므로 수수료 차이보다 <strong>매매체결 가능성</strong>(호가 잔량, 유동성, 스프레드, 시장별 체결 비중 등)을 우선 고려하여 시장을 선정합니다.</p><p><strong>3. 3개월 주기 정기 점검 및 재공표</strong>: 증권사는 수립·공표한 최선집행기준과 SOR 로직의 적정성을 <strong>3개월마다 정기 점검</strong>해야 하며, 시장 구조 변화(예: KRX 애프터마켓 신설, 수수료 변경 등)로 기준이 부적합해진 경우 지체 없이 변경·재공표해야 합니다.</p><p><strong>4. 설명서 교부 및 사후 증빙 제공</strong>: 계좌 개설 시 최선집행기준 설명서를 교부하고, 투자자가 요청하면 자신의 주문이 최선집행기준에 따라 적정하게 집행되었음을 증명하는 내역을 서면·전자문서로 제공해야 합니다.</p></div></div>
+<h3>2.4 불공정거래 제재 체계와 공매도 전산화(NSDS) 규제</h3>
+<p>2024~2026년 한국 자본시장 법규에서 가장 획기적인 변화 중 하나는 <strong>불공정거래 제재의 실효성 강화</strong>와 <strong>공매도 전산 통제 인프라(NSDS)의 완성</strong>입니다. 단순 사후 형사처벌에 의존하던 과거 구조에서 벗어나, 행정 과징금·비금전적 시장퇴출 제재·전산 기반 무차입 공매도 상시 적발이라는 다층 방어선을 법제화하였습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-4 한국 자본시장 4대 불공정거래 유형 및 2024~2025년 강화 제재 체계</div><table><thead><tr><th>유형 및 근거 조항</th><th>규제 대상 행위</th><th>제재 수단 (2024~2025년 개편 현행)</th></tr></thead><tbody><tr><td>미공개중요정보 이용<br>(자본시장법 제174조)</td><td>상장법인 내부자(임직원·주요주주·자문사 등) 및 1차 정보수령자가 미공개 중요정보를 매매에 이용하거나 타인에게 이용하게 하는 행위</td><td>• 형사처벌: 1년 이상 유기징역 또는 부당이득의 3~5배(불법공매도 포함 중대위반 최대 6배) 벌금, 부당이득 50억 원 이상 시 무기 또는 5년 이상 징역<br>• 행정 과징금: 2024년 1월 시행 — 부당이득 산정방식 법제화(실현·미실현이익+회피손실), <strong>부당이득의 최대 2배</strong> 과징금 부과 (부당이득 산정 곤란 시 최대 40억 원)<br>• 비금전 제재 (2025년 4월 23일 시행):<br>  ① <strong>금융투자상품 거래제한 명령</strong> (최대 5년)<br>  ② <strong>상장사·금융사 임원선임·재임 제한</strong> (최대 5년)<br>  ③ <strong>불공정거래 의심계좌 지급정지</strong> (최대 1년)</td></tr><tr><td>시세조종<br>(자본시장법 제176조)</td><td>통정매매·가장매매, 매매유인 목적의 고가매수·허수호가·종가관여, 시세고정·안정조작 위반</td><td>상동 (형사처벌 + 부당이득 최대 2배 과징금 + 2025.4 비금전 제재 3종)</td></tr><tr><td>부정거래<br>(자본시장법 제178조)</td><td>부정한 수단·계획·기교 사용, 중요사항 거짓 기재·누락을 통한 금전·재산상 이익 취득, 허위 풍문 유포</td><td>상동 (형사처벌 + 과징금 + 비금전 제재; 미국의 Exchange Act Section 10(b)/Rule 10b-5에 대응하는 포괄 금지 조항)</td></tr><tr><td>시장질서 교란행위<br>(자본시장법 제178조의2)</td><td>2차·3차 정보수령자의 미공개정보 이용, 매매유인 목적 입증이 어려운 단기 시세관여·대량 허수호가·알고리즘 교란 등</td><td>• 형사처벌 대상은 아니나 금융위 행정 <strong>과징금</strong>(최대 5억 원 또는 부당이득의 1.5배) 부과로 규제 사각지대 해소</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">2025년 3월 31일 공매도 전면 재개와 5대 제도 개혁</span></div><div class="callout-body"><p>한국은 글로벌 투자은행의 대규모 무차입 공매도 적발을 계기로 2023년 11월 공매도를 전면 금지한 뒤, 자본시장법 개정과 전산시스템 구축을 완료하여 <strong>2025년 3월 31일 전 종목 공매도를 재개</strong>하였습니다. 현행 공매도 법규의 5대 기둥은 다음과 같습니다.</p><p>1. <strong>무차입 공매도 방지 전산화 (기관 잔고관리 + KRX NSDS)</strong>: 공매도 잔고가 일정 규모 이상(순보유잔고 0.01%·10억 원 이상 등)인 기관·외국인 법인은 자체 <strong>기관 내 잔고관리시스템</strong>을 의무 구축하여 종목별 매도가능 잔고를 실시간 산출·차단해야 하며, 거래소가 구축한 <strong>공매도 중앙점검시스템(NSDS; Naked Short-Selling Detecting System)</strong>이 모든 기관의 매매 내역과 잔고 변동을 T+2일 전수 대조하여 무차입 공매도를 상시 적발합니다.</p><p>2. <strong>상환기간 일원화</strong>: 과거 무기한에 가까웠던 기관·외국인 대차거래 상환기간을 개인 대주와 동일하게 <strong>기본 90일, 연장 포함 최장 12개월</strong>로 통일했습니다.</p><p>3. <strong>담보비율 일원화</strong>: 개인 대주(신용공매도) 현금 담보비율을 기존 120%에서 기관·외국인과 동일한 <strong>105% 이상</strong>으로 인하하여 &#x27;기울어진 운동장&#x27; 논란을 해소했습니다.</p><p>4. <strong>업틱룰(Uptick Rule) 및 공매도 과열종목 지정제</strong>: 직전 체결가 이하로 공매도 호가를 제출하는 행위를 원칙적으로 금지(단, 직전가가 그 직전가보다 높은 경우 직전가 호가 허용)하며, 공매도 비중과 주가 하락률이 일정 요건을 넘으면 익일 공매도 거래를 금지하는 과열종목 지정제를 상시 운영합니다.</p><p>5. <strong>처벌·제재 대폭 강화</strong>: 불법 공매도 벌금을 부당이득의 3~5배에서 <strong>4~6배</strong>로 상향하고, 부당이득 규모에 따른 징역 가중처벌 및 금융투자상품 거래제한·임원선임제한(최대 5년)·계좌 지급정지 등 비금전 제재를 동일하게 적용합니다.</p></div></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-3B 발행시장 공모·소액공모·사모 및 일괄신고서 실무 비교</div><table><thead><tr><th>구분</th><th>일반 공모 (증권신고서)</th><th>소액공모 (제130조)</th><th>사모 (Private Placement)</th><th>일괄신고서 (Shelf Registration)</th></tr></thead><tbody><tr><td>청약권유 대상</td><td>50인 이상 (전문투자자 제외 산정)</td><td>50인 이상이되 발행금액 소규모</td><td>50인 미만 또는 전문투자자 한정</td><td>우량 상장법인의 반복적 채권·주식 발행</td></tr><tr><td>금액 기준</td><td>최근 1년 합산 10억 원 초과</td><td>최근 1년 합산 <strong>10억 원 이하</strong> (제도 개선 확대 논의 포함)</td><td>금액 제한 없음 (단, <strong>1년 전매제한</strong> 등 간주모집 차단 필수)</td><td>최대 1년(채무증권 2년) 이내 예정 발행총액 일괄 신고</td></tr><tr><td>공시 의무</td><td>증권신고서 제출 → 금감원 심사 → 효력발생(주식 15영업일) → 투자설명서 교부</td><td>증권신고서 면제, 간소화된 <strong>소액공모공시서류</strong> 제출</td><td>증권신고서 면제 (단, 주요사항보고서·이사회 결의 공시 대상)</td><td>개별 발행 시 <strong>일괄신고추가서류</strong>만 제출하여 기동적 자금조달 가능</td></tr></tbody></table></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-3C 5% 대량보유 보고(자본시장법 제147조) 보유목적별 차등 공시 체계</div><table><thead><tr><th>보유 목적 단계</th><th>해당 행위 범위</th><th>보고 기한 (변동일 기준)</th><th>주요 특징 및 냉각기간</th></tr></thead><tbody><tr><td>① 단순투자<br>(가장 완화)</td><td>의결권·신주인수권 등 법령상 기본적 주주권 행사만 (경영 개입 없음)</td><td>변동일이 속하는 <strong>분기의 다음 달 10일</strong>까지 (약식 보고)</td><td>패시브 펀드·일반 재무적 투자자 대상; 보고 부담 최소화</td></tr><tr><td>② 일반투자<br>(중간 단계)</td><td>배당 확대 요구, 보수 산정 기준 개선, 위법행위 임원 해임 청구 등 적극적 주주활동 (경영권 직접 장악 제외)</td><td>변동일로부터 <strong>10일 이내</strong> (기관투자자 등 차등)</td><td>2020년 도입된 스튜어드십 코드(국민연금·행동주의 펀드) 활성화 중간 트랙</td></tr><tr><td>③ 경영권 영향<br>(가장 엄격)</td><td>임원 선임·해임, 정관 변경, 합병·분할, 영업양수도 등 회사 지배권에 직접 영향 행사</td><td>변동일로부터 <strong>5영업일 이내</strong> (상세 보고서 제출)</td><td>최초 보고·목적 변경 시 <strong>5일간 추가 취득 및 의결권 행사 금지(냉각기간, Cooling-off)</strong> 적용</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">시장질서 교란행위(제178조의2)가 알고리즘·복수시장 감시에서 갖는 실무적 중요성</span></div><div class="callout-body"><p>전통적 형사처벌 대상인 시세조종(제176조)은 &#x27;매매거래를 유인할 목적&#x27;이라는 주관적 고의를 검찰이 엄격히 입증해야 하므로, 초고속 알고리즘을 이용해 0.1초 만에 수천 건의 허수 주문을 냈다가 취소하는 행위(Spoofing/Layering)나 2차·3차 정보수령자의 미공개정보 활용을 형사 기소하기가 쉽지 않았습니다.</p><p>• 이를 메우기 위해 도입된 <strong>제178조의2(시장질서 교란행위)</strong>는 형사처벌 대신 금융위원회 행정 <strong>과징금</strong>을 부과함으로써, ① &#x27;매매유인 목적&#x27; 입증이 불완전해도 <strong>시세에 부당한 영향을 주거나 오해를 유발할 우려</strong>가 있는 허수호가·가장매매·종가관여를 폭넓게 제재하고, ② 내부자로부터 직접 전달받지 않은 2차·3차 수령자 및 해킹·절취 정보 이용자까지 규율 범위에 포섭합니다.</p></div></div></section>
+<section class="chapter" id="kr-p1-c3" data-search-section="true"><div class="chapter-head"><span class="ch-num">3.</span><h2>핵심 특별법·세제 및 외국인 투자 법규</h2></div><p>자본시장법 외에도 한국 자본시장의 인프라·결제·과세·외국인 접근성을 지탱하는 핵심 특별법들이 유기적으로 맞물려 작동합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-5 한국 자본시장 핵심 특별법 및 연계 법규</div><table><thead><tr><th>법률명</th><th>핵심 규율 내용 및 2025~2026년 주요 현행 사항</th></tr></thead><tbody><tr><td>주식·사채 등의 전자등록에 관한 법률<br>(전자증권법, 2019.9 시행)</td><td>• 상장주식·사채·ETF·파생결합증권 등의 <strong>실물 발행 전면 폐지</strong> 및 전자등록 의무화<br>• 한국예탁결제원(KSD)을 유일한 전자등록기관으로 지정하고, 발행인·계좌관리기관(증권사·은행)·투자자 간 2계층 계좌부 체계 구축<br>• 전자등록계좌부 기재에 소유권 추정력 및 선의취득 효력 부여 → 권리행사·결제·대차의 완전 디지털화</td></tr><tr><td>예금자보호법<br>(2025.9.1 한도 1억 원 상향)</td><td>• <strong>2025년 9월 1일부터</strong> 24년 만에 예금자보호한도를 기존 5천만 원에서 <strong>1억 원</strong>(원금+이자 합산)으로 상향 시행 (퇴직연금 DC·IRP, 연금저축 등 별도 1억 원 보호)<br>• 증권사 고객 투자자예탁금 역시 예금자보호 대상에 포함되지만, 실무상 더 강력한 1차 보호막은 <strong>자본시장법 제74조에 따른 한국증권금융(KSFC) 전액 별도예치</strong> 제도임</td></tr><tr><td>외부감사법 &amp; 금융소비자보호법</td><td>• <strong>외부감사법</strong>: 상장법인 주기적 감사인 지정제(6+3), 내부회계관리제도 감사, 회계부정 과징금 및 증선위 감리<br>• <strong>금소법(2021.3 시행)</strong>: 적합성·적정성·설명의무·불공정영업금지·부당권유금지·허위과장광고금지 6대 판매원칙, 위법계약해지권, 징벌적 과징금(수입 등의 최대 50%)</td></tr><tr><td>외국환거래법 &amp; 외국인 투자규정</td><td>• <strong>외국인 투자등록제(IRC) 폐지(2023.12)</strong>: 30년 넘게 유지되던 사전 등록 의무 폐지 → 법인은 LEI(법인식별기호), 개인은 여권번호만으로 즉시 국내 증권사 계좌 개설 가능<br>• <strong>외국인 통합계좌(Omnibus Account)</strong> 규제 완화 및 <strong>원/달러 외환시장 새벽 2시 연장 개장(2024.7~)</strong>: 해외 금융기관·투자자의 야간 환전 및 2028년 T+1 결제 단축 기반 마련</td></tr></tbody></table></div>
+<h3>증권거래세 및 자본시장 세제 (2026년 1월 1일 개편 현행)</h3>
+<p>한국 주식시장은 미국의 SEC Section 31 Fee(극소액 규제 수수료)와 달리, 매도 시 거래대금에 비례하여 부과되는 <strong>증권거래세(및 농어촌특별세)</strong>가 거래 비용 구조에서 매우 큰 비중을 차지합니다. 이는 초단타 매매(HFT) 및 시장조성자(MM)의 손익분기 스프레드와 한국 자본시장의 Order Flow 특성을 결정짓는 핵심 변수입니다. 특히 금융투자소득세(금투세) 폐지 이후 세수 보완 및 과세 형평성 정비에 따라 <strong>2026년 1월 1일 양도(매도)분부터 코스피·코스닥·K-OTC의 증권거래세율이 0.05%p 인상(환원)</strong>되어 현행 0.20% 체계가 적용되고 있습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-6 2026년 한국 주식시장 증권거래세율 현황 (매도 시 부과)</div><table><thead><tr><th>시장 구분</th><th>증권거래세</th><th>농어촌특별세</th><th>총 적용 세율 (2026년~)</th><th>비고 (2025년 대비 변화)</th></tr></thead><tbody><tr><td>유가증권시장 (KOSPI)</td><td>0.05%</td><td>0.15%</td><td><strong>0.20%</strong></td><td>2025년 0.15%(거래세 0%+농특세 0.15%)에서 0.05%p 인상</td></tr><tr><td>코스닥시장 (KOSDAQ)</td><td>0.20%</td><td>없음</td><td><strong>0.20%</strong></td><td>2025년 0.15%에서 0.05%p 인상 (코스피와 총 세율 동일)</td></tr><tr><td>코넥스시장 (KONEX)</td><td>0.10%</td><td>없음</td><td><strong>0.10%</strong></td><td>동결 (중소·벤처기업 지원 유지)</td></tr><tr><td>K-OTC (장외주식)</td><td>0.20%</td><td>없음</td><td><strong>0.20%</strong></td><td>2025년 0.15%에서 0.05%p 인상</td></tr><tr><td>비상장 장외거래</td><td>0.35%</td><td>없음</td><td><strong>0.35%</strong></td><td>동결</td></tr><tr><td>ETF·ETN·ELW</td><td>비과세</td><td>비과세</td><td><strong>0.00%</strong></td><td>증권거래세 비과세 (매매차익 배당소득세 과세 여부 별도)</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">증권거래세(0.20%)가 한국 시장 미시구조에 미치는 구조적 영향</span></div><div class="callout-body"><p>한국 주식시장의 매도 거래세 <strong>0.20%(20bp)</strong>는 거래소 매매수수료(KRX 0.0023%, NXT 0.00134~0.00182%)의 약 <strong>85~150배</strong>에 달하는 압도적인 고정 마찰비용입니다.</p><p>• 미국 주식시장에서는 거래세가 없어 HFT와 마켓메이커가 1센트(1~2bp) 미만의 초박형 스프레드에서 하루 수만 번 회전하며 Maker 리베이트를 챙길 수 있습니다.</p><p>• 반면 한국에서는 일반 투자자나 비면제 자기매매 계좌가 1~2틱 차익을 노리고 초단타 회전을 하면 매도 때마다 20bp의 거래세가 누적되어 전략 자체가 성립하기 어렵습니다. 따라서 한국 주식시장의 초단기 유동성 공급은 <strong>거래세 면제 특례를 부여받는 공식 시장조성자(MM)·유동성공급자(LP)</strong>(단, 일정 시가총액·거래규모 한도 등 조세특례제한법 요건 범위 내) 또는 <strong>거래세가 면제되는 ETF·선물·옵션</strong> 시장을 중심으로 발달하는 구조적 특징을 보입니다.</p><p>• 복수시장(KRX vs NXT) 최선집행 비교에서도 KRX와 NXT 모두 동일한 증권거래세(0.20%)가 적용되므로, 두 시장 간 거래비용 차이는 순수하게 매매체결 수수료(및 증권사별 유관기관 제비용 반영 정책)와 호가 가격 차이에서 결정됩니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">외국인 투자 접근성 개편(IRC 폐지 · 통합계좌 · 외환시장 연장)과 MSCI 선진국 지수 과제</span></div><div class="callout-body"><p>한국 자본시장은 글로벌 지수(MSCI 선진국 지수 등) 편입과 외국인 자금 유입 확대를 위해 2023~2026년에 걸쳐 외환·투자 인프라 규제를 대폭 완화했습니다.</p><p>1. <strong>외국인 투자등록제(IRC) 전면 폐지(2023.12)</strong>: 과거 외국인은 한국 주식에 투자하기 위해 금융감독원에 사전 투자등록증(IRC)을 발급받아야 했으나, 이를 폐지해 법인은 국제표준 식별코드인 <strong>LEI(Legal Entity Identifier)</strong>, 개인은 여권번호만으로 국내 증권사 계좌를 즉시 개설할 수 있게 되었습니다.</p><p>2. <strong>외국인 통합계좌(Omnibus Account) 활성화</strong>: 글로벌 자산운용사나 해외 증권사가 최종 투자자별 개별 계좌를 일일이 열지 않고 단일 통합계좌로 일괄 주문·결제한 뒤 사후 보고하는 방식의 진입 요건을 완화했습니다.</p><p>3. <strong>원/달러 외환시장 거래시간 연장(2024.7~)</strong>: 서울 외환시장 마감 시각을 기존 오후 3시 30분에서 <strong>익일 새벽 2시(런던 금융시장 마감 시각)</strong>까지 연장하고 해외 외국환업무취급기관(RFI)의 국내 은행간 시장 직접 참여를 허용했습니다. 이는 2028년 하반기 <strong>T+1 결제주기 단축</strong> 시 해외 기관투자자가 시차 장벽을 넘어 원화를 적시에 환전·결제할 수 있게 하는 필수 전제 인프라입니다.</p></div></div></section><div class="part-banner" id="kr-part2"><span class="part-kicker">파트 II.</span><h1>시장참여자 및 핵심 자본시장 인프라</h1><p>금융위·금감원·KRX·KOFIA 감독체계, KRX vs. 넥스트레이드(NXT) 복수시장, 시세(마켓데이터)·정보이용사·Non-Display, 청산(KRX CCP), 예탁·결제(KSD), 증권금융(KSFC) 및 회원 구조</p></div><section class="chapter" id="kr-p2-c1" data-search-section="true"><div class="chapter-head"><span class="ch-num">1.</span><h2>규제기관 및 자율규제기구(SRO)</h2></div><p>한국 자본시장의 감독·규제 거버넌스는 <strong>공적 감독기구(금융위원회·증권선물위원회·금융감독원)</strong>와 <strong>자율규제기구(한국거래소·금융투자협회)</strong>가 기능을 분담하는 2중 구조로 작동합니다. 미국이 증권(SEC)과 파생상품(CFTC)의 연방 감독기관을 분리하고 비거래소 브로커 감독을 FINRA에 별도 위임한 반면, 한국은 <strong>증권과 파생상품을 동일한 감독기구(금융위·금감원) 아래 통합 감독</strong>하므로 현·선물 연계 시세조종 감시와 금융복합그룹 감독의 일관성이 높다는 특징을 가집니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국 자본시장 전체 인프라 및 참여자 아키텍처">
+  <defs>
+    <marker id="eco-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="382" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">한국 자본시장 통합 인프라 및 참여자 생태계 (2026.12 기준)</text>
+
+  <!-- Layer 1: Regulators -->
+  <rect x="24" y="46" width="772" height="58" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="38" y="66" font-size="11" font-weight="800" fill="#3730a3">감독 · 자율규제 계층 (증권·파생 통합 감독)</text>
+  <rect x="38" y="73" width="210" height="24" rx="6" fill="#3730a3"/><text x="143" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">금융위원회 (FSC) · 증선위 (SFC)</text>
+  <rect x="260" y="73" width="165" height="24" rx="6" fill="#4f46e5"/><text x="342" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">금융감독원 (FSS · DART)</text>
+  <rect x="437" y="73" width="180" height="24" rx="6" fill="#0f766e"/><text x="527" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KRX 시장감시위원회 (교차감시)</text>
+  <rect x="629" y="73" width="155" height="24" rx="6" fill="#0d9488"/><text x="706" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">금융투자협회 (KOFIA)</text>
+
+  <!-- Layer 2: Investors & Brokers -->
+  <rect x="24" y="118" width="215" height="122" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="38" y="139" font-size="11.5" font-weight="800" fill="#0e1e38">투자자 (100% Lit 경합)</text>
+  <rect x="36" y="148" width="191" height="24" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/><text x="131" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">개인 (코스피 ~50% · 코스닥 ~75%)</text>
+  <rect x="36" y="178" width="191" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="131" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">국내 기관 (연기금·운용·보험·금투)</text>
+  <rect x="36" y="208" width="191" height="24" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/><text x="131" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">외국인 (패시브·액티브·HFT · LEI)</text>
+
+  <line x1="239" y1="179" x2="262" y2="179" stroke="#475569" stroke-width="1.8" marker-end="url(#eco-arr)"/>
+
+  <!-- Brokers & SOR -->
+  <rect x="266" y="118" width="205" height="122" rx="10" fill="#ffffff" stroke="#2459de" stroke-width="1.5"/>
+  <text x="280" y="139" font-size="11.5" font-weight="800" fill="#1e3a8a">증권사 (회원 · K-SOR)</text>
+  <text x="280" y="157" font-size="10.5" fill="#334155">• 자본시장법 제68조 최선집행</text>
+  <text x="280" y="174" font-size="10.5" fill="#334155">• PFOF · 장외 내부화 금지</text>
+  <text x="280" y="191" font-size="10.5" fill="#334155">• OMS / DMA / 사전리스크 검증</text>
+  <text x="280" y="208" font-size="10.5" fill="#334155">• 대부분 KRX 직접 결제회원</text>
+  <rect x="278" y="216" width="181" height="18" rx="4" fill="#dbeafe"/><text x="368" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">코스콤(Koscom) 통합시세 · K-SOR</text>
+
+  <line x1="471" y1="154" x2="500" y2="154" stroke="#475569" stroke-width="1.8" marker-end="url(#eco-arr)"/>
+  <line x1="471" y1="208" x2="500" y2="208" stroke="#475569" stroke-width="1.8" marker-end="url(#eco-arr)"/>
+
+  <!-- Trading Venues -->
+  <rect x="504" y="118" width="292" height="60" rx="10" fill="#ecfdf5" stroke="#087b6b" stroke-width="1.5"/>
+  <text x="518" y="138" font-size="12" font-weight="800" fill="#065f46">한국거래소 (KRX · 정규거래소)</text>
+  <text x="518" y="155" font-size="10" fill="#064e3b">KOSPI · KOSDAQ · KONEX · 파생(주간+자체야간) · KTS</text>
+  <text x="518" y="170" font-size="10" font-weight="700" fill="#047857">상장·공식 시/종가 독점 · 애프터마켓(16~20시) · NSDS</text>
+
+  <rect x="504" y="186" width="292" height="54" rx="10" fill="#eff6ff" stroke="#2459de" stroke-width="1.5"/>
+  <text x="518" y="205" font-size="12" font-weight="800" fill="#1e40af">넥스트레이드 (NXT · 대체거래소 ATS)</text>
+  <text x="518" y="221" font-size="10" fill="#1e3a8a">프리(08:00~)·메인·종가·애프터(~20:00) · 100% Lit</text>
+  <text x="518" y="234" font-size="9.5" font-weight="700" fill="#2563eb">Maker 0.00134% / Taker 0.00182% · 거래량 15%룰(비조치 연장)</text>
+
+  <!-- Layer 3: Post-Trade & Data 4-Pillar -->
+  <line x1="650" y1="240" x2="650" y2="262" stroke="#475569" stroke-width="1.8" marker-end="url(#eco-arr)"/>
+  <rect x="24" y="266" width="772" height="106" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="38" y="286" font-size="11.5" font-weight="800" fill="#0e1e38">핵심 자본시장 사후처리(Post-Trade) · 증권금융 · 시세 인프라 4대 축</text>
+
+  <rect x="38" y="296" width="178" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="127" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">청산 (KRX CCP)</text>
+  <text x="127" y="330" text-anchor="middle" font-size="9.8" fill="#78350f">KRX·NXT 통합 채무인수</text>
+  <text x="127" y="344" text-anchor="middle" font-size="9.8" fill="#78350f">다자간 차감 · 공동기금 · IRS</text>
+
+  <rect x="226" y="296" width="178" height="64" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="315" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">예탁·결제 (KSD)</text>
+  <text x="315" y="330" text-anchor="middle" font-size="9.8" fill="#14532d">전자증권 · DVP(한은망 연동)</text>
+  <text x="315" y="344" text-anchor="middle" font-size="9.8" fill="#14532d">T+2(2028 T+1) · 외화·대차</text>
+
+  <rect x="414" y="296" width="182" height="64" rx="8" fill="#fce7f3" stroke="#db2777"/>
+  <text x="505" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">증권금융 (KSFC)</text>
+  <text x="505" y="330" text-anchor="middle" font-size="9.8" fill="#831843">예탁금 100% 별도예치(제74조)</text>
+  <text x="505" y="344" text-anchor="middle" font-size="9.8" fill="#831843">유통금융·대주·RP·우리사주</text>
+
+  <rect x="606" y="296" width="178" height="64" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="695" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">시세·IT (코스콤)</text>
+  <text x="695" y="330" text-anchor="middle" font-size="9.8" fill="#0c4a6e">KRX 시세분배 · 통합시세</text>
+  <text x="695" y="344" text-anchor="middle" font-size="9.8" fill="#0c4a6e">정보사업자·Non-Display 계약</text>
+</svg>
+<figcaption>그림 2-1 한국 자본시장 전체 인프라 및 참여자 아키텍처 (2026년 12월 기준)</figcaption></figure>
+<h3>1.1 공적 감독기구: 금융위원회(FSC)·증권선물위원회(SFC) vs. 금융감독원(FSS)</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-1 한국 자본시장 공적 감독기구 비교</div><table><thead><tr><th>구분</th><th>금융위원회 (FSC)</th><th>증권선물위원회 (SFC)</th><th>금융감독원 (FSS)</th></tr></thead><tbody><tr><td>법적 성격</td><td>국무총리 소속 중앙행정기관<br>(합의제 행정관청)</td><td>금융위원회 소속 합의제 의결기구<br>(위원장: 금융위 부위원장 겸임)</td><td>무자본 특수법인<br>(금융위 지도·감독 하의 검사·집행 기구)</td></tr><tr><td>설립 근거</td><td>금융위원회의 설치 등에 관한 법률</td><td>금융위원회 설치법 제19조</td><td>금융위원회 설치법 제24조</td></tr><tr><td>핵심 권한 및 역할</td><td>• 자본시장 정책 수립 및 법령 제·개정안 발의<br>• 금융투자업·거래소·ATS 인가·허가 및 취소<br>• 금융투자업규정 등 행정규칙(고시) 제정<br>• KRX·NXT·KSD 주요 업무규정 승인<br>• 비조치의견서(No-Action Letter) 발급</td><td>• 자본시장 불공정거래 조사 및 검찰 고발·통보·과징금·비금전 제재(거래제한 등) 의결<br>• 기업 회계처리기준 제정·감리 및 외부감사인 제재<br>• 증권·파생상품시장 관리·감독 주요 사항 사전 심의</td><td>• 금융투자회사(증권·운용·신탁) 및 인프라 기관(KRX·NXT·KSD·KSFC) 상시 검사·감독<br>• 발행공시(증권신고서)·정기공시(DART) 심사<br>• 불공정거래 기획조사 및 특별사법경찰(특사경) 수사<br>• 최선집행의무·공매도 전산화 실태 점검</td></tr><tr><td>제재 수단</td><td>영업정지, 인가취소, 과징금·과태료 부과, 임원 해임권고</td><td>검찰 고발·수사기관 통보, 과징금 의결, 거래제한·임원선임제한·지급정지 의결</td><td>검사 결과 조치(기관주의·경고 등), 제재안 금융위/증선위 상정, 분쟁조정</td></tr></tbody></table></div>
+<h3>1.2 자율규제기구 (SRO: Self-Regulatory Organization)</h3>
+<p>자본시장법은 공공 행정기구만으로 포착하기 어려운 실시간 시장 이상징후 감시와 업계 영업관행 규율을 위해 <strong>한국거래소(KRX)</strong>와 <strong>금융투자협회(KOFIA)</strong>에 법정 자율규제 권한을 부여하고 있습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-2 한국 자본시장 양대 자율규제기구(SRO) 비교</div><table><thead><tr><th>구분</th><th>한국거래소 (KRX) — 시장감시위원회</th><th>금융투자협회 (KOFIA)</th></tr></thead><tbody><tr><td>법적 성격</td><td>자본시장법상 거래소 주식회사 내 독립 합의제 기구<br>(자본시장법 제402조~제406조)</td><td>금융투자업자를 회원으로 하는 비영리 사단법인<br>(자본시장법 제283조)</td></tr><tr><td>주요 관할</td><td>• KRX 시장 및 <strong>복수시장 연계 이상거래 실시간 시장감시</strong><br>• 불공정거래 의심 계좌 심리(분석 후 금융위·금감원 통보)<br>• 회원사(증권사) 감리 및 규정 위반 징계<br>• 투자자-회원사 간 매매 관련 분쟁조정<br>• 공매도 중앙점검시스템(NSDS) 운영</td><td>• 증권사·자산운용사·신탁사·선물사 영업행위 자율규제(약관 심사, 투자광고 심사, 불완전판매 방지)<br>• 투자권유자문인력·운용전문인력 자격시험 및 등록 관리<br>• <strong>K-OTC</strong>(비상장주식 호가중개) 및 <strong>채권장외시장 호가집중·최종호가수익률 공시</strong><br>• 금융투자교육원 운영 및 업계 공통 정책 건의</td></tr><tr><td>징계 권한</td><td>회원 제재금(최대 10억 원), 회원자격 정지·제명, 관련 임직원 징계 요구</td><td>회원 주의·경고·제재금 부과, 자격 정지·취소, 자율규제위원회 의결</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">복수시장 시대의 시장감시 구조 (KRX 시장감시위원회 × NXT)</span></div><div class="callout-body"><p>미국에서는 비거래소(ATS·Wholesaler)를 FINRA가 감시하고 각 정규거래소가 자사 오더북을 감시한 뒤 CAT(Rule 613)로 교차 감시합니다. 반면 한국에서는 <strong>넥스트레이드(NXT)가 SRO 지위를 갖지 않으며</strong>, 자본시장법상 시장감시 전담 기능을 보유한 <strong>한국거래소 시장감시위원회</strong>가 KRX와 NXT 양 시장의 호가·체결 데이터를 연계하여 <strong>교차시장(Cross-Market) 시세조종·통정매매·허수호가</strong>를 통합 감시합니다.</p><p>• 예컨대 한 계좌가 NXT 프리마켓에서 소량 고가 매수로 기준 심리를 자극한 뒤 KRX 정규장에서 대량 매도하거나, KRX와 NXT에 번갈아 허수호가를 제출하는 교차시장 교란 행위를 단일 감시망에서 탐지할 수 있는 구조입니다.</p></div></div></section>
+<section class="chapter" id="kr-p2-c2" data-search-section="true"><div class="chapter-head"><span class="ch-num">2.</span><h2>거래소 및 대체거래소 (복수시장 체제)</h2></div><p>2026년 12월 현재 대한민국 주식 유통시장은 정규거래소인 <strong>한국거래소(KRX)</strong>와 다자간매매체결회사(ATS)인 <strong>넥스트레이드(NXT)</strong>가 경쟁하는 <strong>2원 Lit 복수시장 체제</strong>로 안착했습니다. 여기에 비상장주식을 중개하는 <strong>K-OTC</strong>와 채권 거래의 중심축인 <strong>장외채권시장</strong>이 자본시장 거래 플랫폼 생태계를 완성합니다.</p>
+<h3>2.1 한국거래소 (KRX: Korea Exchange)</h3>
+<p>한국거래소(KRX)는 2005년 한국증권거래소·코스닥증권시장·한국선물거래소·코스닥위원회가 통합 출범한 대한민국 유일의 정규 종합거래소(MIC: <code>XKRX</code> / 코스닥 <code>XKOS</code> / 코넥스 <code>XKON</code>)입니다. 단순한 매매체결 플랫폼을 넘어 <strong>① 상장 심사 및 공시 감독</strong>, <strong>② 현물·파생·채권·일반상품의 통합 매매체결</strong>, <strong>③ 국내 유일의 중앙청산소(CCP)</strong>, <strong>④ 교차시장 통합 시장감시</strong>, <strong>⑤ 시장정보(Market Data) 및 지수(Index) 사업</strong>을 수직 통합하여 수행하는 핵심 자본시장 인프라입니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-3 한국거래소(KRX) 개설 시장 현황 (2026년 12월 기준)</div><table><thead><tr><th>시장 부문</th><th>MIC / 구분</th><th>주력 상장·거래 대상</th><th>핵심 특징 및 2025~2026년 변화</th></tr></thead><tbody><tr><td>유가증권시장<br>(KOSPI)</td><td>XKRX<br>(Main Board)</td><td>대형 우량기업, 금융지주, 글로벌 제조·IT, REITs, ETF·ETN·ELW</td><td>• 대표지수 KOSPI / KOSPI 200 / 코리아 밸류업 지수<br>• 2025.3.4 중간가·스톱지정가 호가 도입<br>• <strong>2026.9.14 KRX 애프터마켓(16:00~20:00) 신설</strong> (ETF·ETN 제외)<br>• ETF·ETN 순자산 300조 원 돌파 및 글로벌 상위권 상품 다양화</td></tr><tr><td>코스닥시장<br>(KOSDAQ)</td><td>XKOS<br>(Growth)</td><td>IT·바이오·2차전지·콘텐츠 등 혁신·중소벤처 성장기업</td><td>• 기술성장특례 상장 활성화, 높은 개인 투자자 거래 비중<br>• 호가단위·가격제한폭(±30%)·애프터마켓 제도 코스피와 일원화</td></tr><tr><td>코넥스시장<br>(KONEX)</td><td>XKON<br>(SME)</td><td>초기 중소·벤처기업 전용 시장 (지정자문인 제도)</td><td>• 기본예탁금 요건 완화(소액투자전용계좌 등), 증권거래세 0.10% 우대<br>• 코스닥 이전상장 사다리 역할 (애프터마켓 제외)</td></tr><tr><td>파생상품시장<br>(Derivatives)</td><td>KRX 파생</td><td>KOSPI 200·미니·KOSDAQ 150 선물/옵션(위클리 포함), 주식선물/옵션, 국채(3/5/10/30년)·USD·금 선물</td><td>• 주간 정규장(<code>08:45~15:45</code>) + <strong>2025년 6월 9일 KRX 자체 야간거래(<code>18:00~익일 06:00</code>) 전면 개장</strong> (기존 Eurex 연계 종료, 10개 대표 상품, 일반 국내 파생계좌로 직거래)</td></tr><tr><td>채권·일반상품<br>·KSM</td><td>KTS / 일반</td><td>국채전문유통시장(KTS), 일반채권·소액채권, KRX 금시장·석유·탄소배출권, 스타트업마켓(KSM)</td><td>• 국채지표물(PD 참여) 장내 가격발견 및 KRX CCP 청산<br>• 금 현물시장(1g 단위, 양도세 비과세) 등 대체자산 플랫폼</td></tr></tbody></table></div>
+<h4>한국거래소의 수익모델 및 공시 영업수익 구조</h4>
+<p>미국 3대 거래소 그룹(ICE/NYSE, Nasdaq, Cboe)이 전사 순영업수익의 50~70% 이상을 비거래 수익(마켓데이터·코로케이션·SaaS·지수)에서 창출하는 것과 달리, 한국거래소(KRX)는 여전히 <strong>거래대금 연동 매매체결 수수료 및 청산결제 수수료 비중이 매우 높은 거래량 민감형 수익구조</strong>를 가집니다. 다만 최근 ETF·밸류업 지수 확산과 퀀트·알고리즘 데이터 수요 증가에 힘입어 정보사업 및 지수 라이선싱 비중이 꾸준히 확대되고 있습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-4 한국거래소(KRX) 주요 수익원 및 과금 구조 (공개 사업보고서·규정 기준)</div><table><thead><tr><th>수익 항목</th><th>과금 방식 및 수수료율 구조</th><th>특징 및 2025~2026년 동향</th></tr></thead><tbody><tr><td>① 매매체결 수수료<br>(Trading Fees)</td><td>• 주식 정규장 기본: <strong>정률제 0.0023%</strong> (매수·매도 양방 징수, 미국식 마이너스 리베이트 없음)<br>• 파생상품: 계약당 또는 거래대금 정률 부과<br>• <em>참고</em>: 2025.12.15~2026.2.13 2개월간 NXT에 대응해 <strong>Maker 0.00134% · Taker 0.00182% · 단일가 0.00158%</strong> 한시 차등수수료 시행 (3개월 초과 상시 개편은 금융위 시장효율화위원회 심의 대상)</td><td>• 별도 기준 KRX 핵심 매출원; 2025~2026년 증시 거래대금 폭증 및 ETF·파생거래 급증으로 연결 영업수익 1조 6천억 원대(별도 약 8천억 원대) 사상 최대 실적 경신<br>• 복수시장 경쟁으로 전통적 단일 정률제 독점이 구조적 압박에 직면</td></tr><tr><td>② 청산결제 수수료<br>(Clearing Fees)</td><td>• 장내 주식·파생 및 장외파생(KRW IRS) 중앙청산(CCP)에 대한 거래대금/계약 비례 수수료<br>• <strong>NXT 체결 물량의 KRX 통합 청산분</strong>에서도 청산결제 수수료 발생</td><td>• 국내 유일 CCP 지위에 기반한 안정적 인프라 수익<br>• NXT 거래량 증가 시 매매수수료는 분산되나 청산수수료는 KRX로 집중되는 완충 효과 존재</td></tr><tr><td>③ 상장 수수료<br>(Listing Fees)</td><td>• 신규 상장(IPO) 심사·상장수수료 + 상장주식수·자본금 기반 연부과금(Annual Fee) + 신주 추가상장 수수료</td><td>• 상장 독점 권한(NXT는 상장 불가)에 기반한 안정적 고정 수익이나, 미국 NYSE/Nasdaq 대비 단가는 상대적으로 낮은 공공인프라 성격</td></tr><tr><td>④ 정보사업 및 지수 라이선싱<br>(Market Data &amp; Index)</td><td>• 코스콤 위탁 분배를 통한 정보사업자·정보이용사 실시간 시세 이용료(Display + Non-Display)<br>• KOSPI 200·KRX 300·코리아 밸류업 지수 등 ETF AUM 연동 지수 사용료<br>• KRX Data Marketplace 데이터 판매</td><td>• ETF/ETN 시장 300조 원 돌파 및 AI·퀀트 데이터 수요 확대로 가장 높은 성장률을 기록하는 핵심 비거래 수익원</td></tr><tr><td>⑤ 자회사(연결) IT·인프라 수익</td><td>• 연결 자회사 <strong>코스콤(Koscom)</strong>의 증권전산원장(PowerBase), 금융망, 통합시세·K-SOR, 클라우드·인증 사업 수익</td><td>• KRX 연결 영업수익(1.6조 원대)과 별도 영업수익(약 8천억 원대) 격차의 상당 부분을 코스콤 등 자회사 실적이 구성</td></tr></tbody></table></div>
+<h3>2.2 대체거래소 넥스트레이드 (NXT: Nextrade)</h3>
+<p><strong>넥스트레이드(Nextrade, NXT)</strong>는 금융투자협회와 국내 주요 증권사·유관기관이 공동 출자해 설립하고 2025년 2월 금융위원회 본인가를 거쳐 <strong>2025년 3월 4일</strong> 거래를 개시한 대한민국 최초의 다자간매매체결회사(ATS)입니다. 출범 초기 10개 종목으로 시작해 단계적으로 거래대상 종목을 확대(코스피·코스닥 주요 유동성 종목 약 600~700여 개 중심 관리)하며, <strong>08:00~20:00 12시간 거래</strong>, <strong>낮은 차등 수수료</strong>, <strong>중간가·스톱지정가 호가</strong>를 무기로 한국 주식시장의 70년 독점 구조를 근본적으로 재편했습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-5 한국거래소(KRX) vs. 넥스트레이드(NXT) 법적 지위 및 운영 구조 비교 (2026년 12월 기준)</div><table><thead><tr><th>비교 항목</th><th>한국거래소 (KRX · 정규거래소)</th><th>넥스트레이드 (NXT · 대체거래소 ATS)</th></tr></thead><tbody><tr><td>법적 근거 및 진입</td><td>자본시장법 제373조의2 (거래소 허가제)</td><td>자본시장법 제8조의2 제5항 (다자간매매체결업무 인가제)</td></tr><tr><td>자율규제(SRO) 권한</td><td>보유 (상장심사, 공시감독, 시장감시위원회, 회원 징계)</td><td>없음 (KRX 시장감시위원회가 교차시장 통합 감시)</td></tr><tr><td>상장 및 공식 가격</td><td>상장 심사·승인·폐지 독점 / 공식 시가·종가(기준가격) 결정 독점</td><td>상장 기능 불가 (KRX 상장 주권·DR 중 선정 종목만 유통 / KRX 공식 시가·종가 참조)</td></tr><tr><td>호가 투명성</td><td>Lit Market (10단계 호가 공개)</td><td>Lit Market 의무 (10단계 호가 공개; <strong>미국식 다크풀·주문 세그멘테이션 불허</strong>)</td></tr><tr><td>거래량 점유율 규제</td><td>제한 없음</td><td>법령상 직전 6개월 일평균 <strong>거래량</strong> KRX 대비 전체 <strong>15%</strong>·종목별 <strong>30%</strong> 한도<br><em>(2025.9 → 2026.8~9 비조치의견서 연장으로 종목별 KRX 100% 미만 유예, 전체 15% 일시 초과 시 2개월 해소 유예)</em></td></tr><tr><td>거래 대상 종목</td><td>코스피·코스닥·코넥스 전 상장종목 + ETF·ETN·ELW<br><em>(단, KRX 애프터마켓은 약 2,800여 일반주 대상, ETF·ETN 제외)</em></td><td>코스피·코스닥 주요 종목 약 600~700여 개 중심<br><em>(15% 룰 관리를 위해 분기/수시 종목 조정, ETF·ETN 제외)</em></td></tr><tr><td>매매체결 수수료</td><td>기본 정률 <strong>0.0023%</strong> (양방 징수)<br><em>(2025.12~2026.2 한시 Maker/Taker 차등 실험 후 상시 개편 논의)</em></td><td>양(+) 요율 내 <strong>Maker 0.00134% · Taker 0.00182% · 단일가/종가 0.00158%</strong> (KRX 기본 대비 20~40% 절감)</td></tr><tr><td>거래 시간</td><td>정규장 <code>09:00~15:30</code> + 장전/장후 종가 + <strong>애프터마켓 <code>16:00~20:00</code></strong> (2026.9.14 신설, 시간외단일가 폐지)</td><td>프리 <code>08:00~08:50</code> + 메인 <code>09:00:30~15:20</code> + 종가매매 <code>15:30~16:00</code> + <strong>애프터 <code>15:40~20:00</code></strong> (12시간)</td></tr><tr><td>청산·결제</td><td>KRX 자체 CCP 직접 청산 → KSD 최종 결제</td><td>독자 CCP 없음 → <strong>KRX CCP 위탁 통합 청산·차감</strong> → KSD 최종 결제</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">2026년 KRX vs. NXT 시장 점유율 역학 — &#x27;거래량 15% 룰&#x27;과 &#x27;거래대금 35% 점유율&#x27;의 괴리</span></div><div class="callout-body"><p>2026년 연중 한국 주식시장의 합산(KRX+NXT) 누적 거래대금 기준 <strong>넥스트레이드(NXT)의 일평균 거래대금 비중은 약 34~35% 수준</strong>에 달했습니다(상반기에는 프리·애프터마켓 독주에 힘입어 월간 거래대금 비중이 한때 40%에 육박했다가, 하반기 KRX 애프터마켓 개장 및 시장 변동 속에 30% 안팎에서 치열한 경쟁 구도 형성).</p><p><strong>어떻게 15% 한도 규제 아래에서 거래대금 점유율이 34~35%를 기록할 수 있는가?</strong></p><p>• 자본시장법 시행령 제7조의3의 15% 한도는 거래대금(원화 금액)이 아니라 <strong>거래량(주식 수)</strong>을 기준으로 산정합니다.</p><p>• KRX에는 수백 원~수천 원대 저가주·동전주·테마주와 ETF/ETN(거래량이 막대함)까지 2,800여 개 이상 전 종목이 상장되어 거래되는 반면, NXT는 삼성전자·SK하이닉스·현대차·바이오/방산 대형주 등 <strong>단가가 높고 거래대금이 큰 600~700여 개 우량주</strong> 위주로 종목을 엄선하여 거래합니다.</p><p>• 그 결과 NXT는 전체 시장 <strong>거래량 비중은 법정 15% 상한 안쪽</strong>으로 통제하면서도, <strong>거래대금 기준으로는 한국 주식 유통시장의 3분의 1 이상</strong>을 소화하는 고밀도 유동성 풀로 급부상하였습니다. 이는 향후 &#x27;거래량 기준&#x27; 점유율 상한 규제의 합리성과 거래소-ATS 간 규제 형평성(KRX 프리마켓 도입, 상시 차등수수료 개편 등)을 둘러싼 핵심 정책 쟁점이 되고 있습니다.</p></div></div>
+<h3>2.3 KRX의 복수시장 대응 전략 및 장외시장 (K-OTC · 장외채권)</h3>
+<p>미국의 NYSE·Nasdaq이 2000년대 중반 ECN 인수(Arca·INET)와 멀티 세그먼트(BX·PSX)로 ATS에 대응했다면, 한국거래소(KRX)는 2025~2026년에 걸쳐 <strong>① 호가 유형 고도화(2025.3.4 중간가·스톱지정가 동시 도입)</strong>, <strong>② 한시적 Maker-Taker 차등 수수료 실험(2025.12~2026.2)</strong>, <strong>③ 2026년 9월 14일 KRX 애프터마켓(<code>16:00~20:00</code>) 신설 및 시간외단일가 폐지</strong>라는 3단계 정면 대응을 단행했습니다. 특히 KRX 애프터마켓은 2,800여 개 전 일반 상장주식(ETF/ETN·관리/경고/위험종목 제외)을 실시간 접속매매·±30% 가격제한폭·VI 적용으로 개방함으로써, NXT가 독점하던 퇴근길 야간 거래 수요를 양강 경쟁 구도로 전환시켰습니다. (아침 프리마켓은 전산 안정성 및 업계 협의 끝에 2027년 말 도입 목표로 추진 중입니다.)</p>
+<p>한편 정규 주식거래소와 NXT 바깥에는 두 개의 주요 장외시장이 존재합니다. 첫째, <strong>K-OTC</strong>는 금융투자협회가 운영하는 제도권 비상장주식 호가중개시장(09:00~15:30, 가격제한폭 ±30%, 2026년 증권거래세 0.20%, 소액주주 양도세 비과세 혜택 등)으로, 비상장 중견·벤처기업의 환금성을 제공합니다. 둘째, <strong>채권 장외시장</strong>은 한국 채권 거래량의 절대 다수(약 80~90% 이상)가 체결되는 핵심 기관시장으로, 증권사·은행·운용사 간 메신저·전화 및 금융투자협회 <strong>B-SMART(채권 호가집중시스템)</strong>를 통해 협상 체결되고 체결 내역은 15분 이내 금융투자협회 채권정보센터에 보고·공시됩니다. 반면 KRX 장내 <strong>국채전문유통시장(KTS)</strong>은 국고채 전문딜러(PD)가 호가 의무를 부담하며 지표 국고채의 투명한 기준 수익률을 형성하는 도매 가격발견 시장 역할을 분담합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-3B KRX 유가증권시장(KOSPI) vs. 코스닥시장(KOSDAQ) 상장 및 기업 밸류업 체계</div><table><thead><tr><th>구분</th><th>유가증권시장 (KOSPI)</th><th>코스닥시장 (KOSDAQ)</th></tr></thead><tbody><tr><td>신규상장 기본 외형 요건<br>(대표 트랙 예시)</td><td>• 자기자본 300억 원 이상 &amp; 상장예정주식수 100만 주 이상<br>• 매출액·이익·시가총액 등 복수 트랙 중 택1 (예: 최근 매출 1,000억+이익 30억 / 시총 1조 단독 등)</td><td>• 일반기업: 법인세차감전계속사업이익 20억 + 시총 90억 등 복수 요건<br>• <strong>기술성장특례(기술특례)</strong>: 전문평가기관 기술성 평가(A·BBB 이상) 통과 시 수익성 요건 면제 (바이오·AI·딥테크 상장 핵심 통로)</td></tr><tr><td>상장유지·상장폐지 개혁<br>(2025~2026 강화)</td><td>• 시가총액·매출액 미달 상장폐지 기준 단계적 상향 및 감사의견 거절·부적정 시 즉시 상장폐지 요건 엄격화<br>• 실질심사 부여 개선기간 단축으로 &#x27;좀비 기업&#x27; 신속 퇴출 추진</td><td>• 코스닥 역시 시총·매출 하한선 단계적 상향 및 3심제 → 2심제 심사 절차 효율화 추진 (퇴출 지연에 따른 시장 신뢰 저하 해소)</td></tr><tr><td>기업 밸류업 프로그램<br>(Value-up)</td><td>• 상장법인 자율 <strong>기업가치 제고 계획</strong> 공시(KIND) 및 <strong>코리아 밸류업 지수</strong>·연계 ETF/선물 상장<br>• PBR·ROE·주주환원(배당·자사주 소각) 우수 기업 중심 지수 편입 및 세제·스튜어드십 연계</td><td>코스닥 우량 수익성·주주환원 기업도 밸류업 지수 및 공시 참여 대상에 포함</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">왜 KRX는 2026년 9월 &#x27;애프터마켓&#x27;을 먼저 열고 &#x27;프리마켓&#x27;은 2027년 말로 미뤘는가?</span></div><div class="callout-body"><p>2025년 3월 NXT 출범 이후 넥스트레이드는 아침 프리마켓(<code>08:00~08:50</code>)과 저녁 애프터마켓(<code>15:40~20:00</code>)에서 폭발적인 직장인·개인 거래 수요를 흡수했습니다. 이에 KRX는 12시간 거래 체제 구축에 착수했으나 두 시간대의 기술적·제도적 난이도는 크게 달랐습니다.</p><p>• <strong>애프터마켓(2026.9.14 우선 신설)</strong>: 기존에 운영하던 <code>16:00~18:00</code> 시간외단일가를 폐지하고 실시간 접속매매(<code>16:00~20:00</code>)로 전환하면서, 정규장 종가 확정(<code>15:30</code>) 이후 독립 세션으로 분리 운영할 수 있어 전산·결제·기준가 영향이 통제 가능했습니다. 다만 ETF·ETN은 야간 기초자산 헤지 및 LP 호가 공백 위험 때문에 거래 대상에서 제외했습니다.</p><p>• <strong>프리마켓(2027년 말 목표)</strong>: 아침 시간대는 전일 야간 결제 배치 작업, 권리락·배당락·액면분할 등 기준가격 확정, 미수 반대매매 주문 접수, <code>08:30</code> 시가단일가 호가창 개시, 증권사 원장 개시 배치와 정면으로 맞물려 있습니다. 이에 증권업계 전산 부담과 안정성 검증 기간을 충분히 확보하기 위해 KRX 프리마켓 도입은 2027년 말로 순차 추진하게 되었습니다.</p></div></div></section>
+<section class="chapter" id="kr-p2-c3" data-search-section="true"><div class="chapter-head"><span class="ch-num">3.</span><h2>시세(마켓데이터) 유통 체계 및 정보이용사</h2></div><p>현대 자본시장에서 <strong>시세 데이터(Market Data)</strong>는 단순한 가격 조회 화면을 넘어, 스마트 오더 라우터(SOR), 알고리즘 트레이딩, 리스크 관리, 파생상품 프라이싱, ETF 순자산가치(iNAV) 산출, AI 퀀트 모델의 핵심 원재료입니다. 미국이 Reg NMS Rule 603에 따라 법정 공적 통합 시세망(SIP)과 거래소 독자 피드(Proprietary Direct Feed)를 이원 운영하는 반면, 한국은 <strong>원천 거래소(KRX·NXT)의 정보 소유권</strong>, <strong>코스콤(Koscom) 중심의 시세분배 및 통합시세 인프라</strong>, 그리고 <strong>정보사업자(Vendor)·정보이용사(Subscriber)·비표시(Non-Display) 라이선스 계약 체계</strong>로 정교하게 조직되어 있습니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국 자본시장 시세 분배 및 정보이용사 Non-Display 구조">
+  <defs>
+    <marker id="md-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="322" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">한국 마켓데이터(시세) 생성 · 분배 · 정보이용사 라이선스 구조</text>
+
+  <!-- Col 1: Origin -->
+  <rect x="22" y="54" width="165" height="96" rx="10" fill="#ecfdf5" stroke="#087b6b" stroke-width="1.5"/>
+  <text x="104" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">KRX (원천 생산)</text>
+  <text x="104" y="95" text-anchor="middle" font-size="10" fill="#064e3b">EXTURE 3.0 시세</text>
+  <text x="104" y="111" text-anchor="middle" font-size="10" fill="#064e3b">10단계 호가 · 체결 · VI</text>
+  <text x="104" y="127" text-anchor="middle" font-size="10" fill="#064e3b">지수 · Data Marketplace</text>
+  <text x="104" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">KRX 정보이용규정</text>
+
+  <rect x="22" y="166" width="165" height="82" rx="10" fill="#eff6ff" stroke="#2459de" stroke-width="1.5"/>
+  <text x="104" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">NXT (ATS 원천)</text>
+  <text x="104" y="207" text-anchor="middle" font-size="10" fill="#1e3a8a">프리·메인·애프터</text>
+  <text x="104" y="223" text-anchor="middle" font-size="10" fill="#1e3a8a">10단계 호가 · 체결 피드</text>
+  <text x="104" y="239" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">NXT 시세분배 규정</text>
+
+  <rect x="22" y="260" width="165" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="104" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">금투협 (K-OTC · 채권)</text>
+  <text x="104" y="296" text-anchor="middle" font-size="9.5" fill="#64748b">B-SMART · 최종호가수익률</text>
+
+  <!-- Arrows to Koscom -->
+  <line x1="187" y1="102" x2="225" y2="145" stroke="#0284c7" stroke-width="1.8" marker-end="url(#md-arr)"/>
+  <line x1="187" y1="205" x2="225" y2="180" stroke="#0284c7" stroke-width="1.8" marker-end="url(#md-arr)"/>
+
+  <!-- Col 2: Distributor -->
+  <rect x="230" y="76" width="175" height="176" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="317" y="100" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">코스콤 (Koscom)</text>
+  <text x="317" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">KRX 시세분배·계약 대행</text>
+  <line x1="246" y1="128" x2="389" y2="128" stroke="#7dd3fc"/>
+  <text x="244" y="146" font-size="10" fill="#0c4a6e">• UDP 멀티캐스트 · 전용선</text>
+  <text x="244" y="163" font-size="10" fill="#0c4a6e">• KRX+NXT 통합시세 조립</text>
+  <text x="244" y="180" font-size="10" fill="#0c4a6e">• 정보사업자 분배계약</text>
+  <text x="244" y="197" font-size="10" fill="#0c4a6e">• 정보이용사 라이선스</text>
+  <text x="244" y="214" font-size="10" fill="#0c4a6e">• 월별 사용자 정산·감사</text>
+  <rect x="242" y="224" width="150" height="20" rx="5" fill="#0284c7"/>
+  <text x="317" y="238" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">법정 공적 SIP 부재 → 민간통합</text>
+
+  <!-- Arrows to Col 3 -->
+  <line x1="405" y1="110" x2="444" y2="92" stroke="#0284c7" stroke-width="1.6" marker-end="url(#md-arr)"/>
+  <line x1="405" y1="164" x2="444" y2="174" stroke="#0284c7" stroke-width="1.6" marker-end="url(#md-arr)"/>
+  <line x1="405" y1="220" x2="444" y2="256" stroke="#0284c7" stroke-width="1.6" marker-end="url(#md-arr)"/>
+
+  <!-- Col 3: Consumers & Licenses -->
+  <rect x="448" y="54" width="348" height="74" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="462" y="75" font-size="11.5" font-weight="800" fill="#0e1e38">① 정보사업자 (Vendor) · Display 재배포</text>
+  <text x="462" y="93" font-size="10" fill="#334155">Bloomberg · LSEG · 연합인포맥스 · 에프앤가이드 · 포털(20분 지연)</text>
+  <text x="462" y="111" font-size="9.8" font-weight="700" fill="#0284c7">과금: 기본 분배료 + 단말기/유저당 변동료 (전문가 Pro vs 일반 차등)</text>
+
+  <rect x="448" y="138" width="348" height="74" rx="10" fill="#ffffff" stroke="#2459de" stroke-width="1.2"/>
+  <text x="462" y="159" font-size="11.5" font-weight="800" fill="#1e3a8a">② 회원 증권사 (HTS/MTS + 자체 K-SOR/트레이딩)</text>
+  <text x="462" y="177" font-size="10" fill="#334155">개인 고객 화면(무료 제공) + 자사 SOR·MM/LP·Prop(Non-Display 별도)</text>
+  <text x="462" y="195" font-size="9.8" font-weight="700" fill="#1d4ed8">대형사는 KRX·NXT 직접 피드 수신해 자체 Ticker Plant 조립 병행</text>
+
+  <rect x="448" y="222" width="348" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="462" y="243" font-size="11.5" font-weight="800" fill="#9a3412">③ 정보이용사 · Non-Display (비표시 자동화 이용)</text>
+  <text x="462" y="261" font-size="10" fill="#7c2d12">• 매매용(Trading): 알고리즘 · HFT · SOR · 자동주문 생성</text>
+  <text x="462" y="277" font-size="10" fill="#7c2d12">• 비매매/파생(Non-Trading): 리스크·VaR·백테스팅·AI 학습·지수/프라이싱</text>
+  <text x="462" y="295" font-size="9.8" font-weight="700" fill="#c2410c">과금: 단말기 수 무관 · 목적/시스템 단위 정액 라이선스 + 정기 감사(Audit)</text>
+</svg>
+<figcaption>그림 2-2 한국 자본시장 시세(마켓데이터) 생성·분배·계약 및 Non-Display 이용 구조</figcaption></figure>
+<h3>3.1 원천 시세 소유권과 분배 거버넌스 (KRX · 코스콤 · NXT)</h3>
+<ul class="rich-list"><li><strong>KRX 시장정보 소유권 및 「KRX 정보이용규정」</strong>: 한국거래소 매칭엔진(EXTURE 3.0)에서 생성되는 모든 호가(10단계), 체결, 예상체결, VI 발동, 투자자별·프로그램매매 동향, 종가, 공매도 및 산출 지수 정보는 한국거래소의 독자적인 지식재산권 및 관리 대상입니다. 이를 수신·가공·재배포하거나 내부 시스템에 활용하려는 모든 기관은 「KRX 정보이용규정」 및 표준 정보이용계약(라이선스)을 준수해야 합니다.</li><li><strong>코스콤(Koscom)의 시세분배·영업 대행 및 통합시세 역할</strong>: KRX의 IT 자회사인 <strong>코스콤(구 한국증권전산)</strong>은 KRX 실시간 시장정보의 대외 기술 분배(UDP 멀티캐스트, 전용선, 인터넷 TCP)와 국내외 정보사업자·정보이용사 대상 계약 영업·이용료 정산 대행을 수행하는 핵심 데이터 허브입니다. 특히 2025년 복수시장 체제 출범 이후 코스콤은 KRX와 NXT의 시세를 동시 수신·정규화하여 단일 스트림으로 제공하는 <strong>통합시세 인프라</strong>와 <strong>K-SOR</strong>을 구축·운영함으로써 증권사와 정보이용사의 복수시장 대응 부담을 크게 낮추었습니다.</li><li><strong>넥스트레이드(NXT) 시세분배 체계</strong>: NXT 매칭엔진에서 생성되는 프리·메인·종가·애프터마켓의 실시간 10단계 호가 및 체결 정보는 NXT의 고유 시장데이터로서, 증권사·코스콤·정보사업자에 전용 회선으로 분배됩니다. 개인 투자자가 증권사 HTS/MTS를 통해 조회하는 KRX·NXT 통합 시세는 통상 증권사 비용 부담 하에 무료로 제공되나, 전문 기관·정보사업자·알고리즘 이용사가 NXT 데이터를 API·시스템에 연동하거나 상업적으로 재배포할 때는 NXT 및 분배기관의 정식 이용계약과 요율 체계가 적용됩니다.</li></ul>
+<h3>3.2 참여자 분류: 정보사업자(Vendor) vs. 정보이용사(Subscriber) vs. 회원사</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-6 한국 마켓데이터 유통 참여자별 법적 지위·계약·의무 비교</div><table><thead><tr><th>참여자 구분</th><th>정의 및 역할</th><th>대표 기관 예시</th><th>주요 계약 및 규제 의무</th></tr></thead><tbody><tr><td>원천 데이터 생산자<br>(Exchange / ATS)</td><td>매매체결 과정에서 실시간 호가·체결·지수 데이터를 1차 생성하고 지식재산권 및 요율 정책을 결정</td><td>한국거래소(KRX),<br>넥스트레이드(NXT),<br>금융투자협회(채권·K-OTC)</td><td>• 정보이용규정 제정 및 공정·비차별 분배<br>• 무허가 재배포·스크래핑 단속 및 정기 감사권 보유</td></tr><tr><td>시세분배 대행<br>(Distributor)</td><td>원천 거래소 시세의 고속 네트워크 분배, 통합시세 조립, 라이선스 계약·정산 실무 수행</td><td>코스콤(Koscom)</td><td>• 초저지연 멀티캐스트/전용망 가용성 유지<br>• 정보사업자·정보이용사 온보딩 및 월별 사용자 리포트 집계·정산</td></tr><tr><td>정보사업자<br>(Information Vendor)</td><td>KRX·NXT 시세를 수신·가공하여 제3자(금융기관, 언론, 포털, 일반 대중)에게 <strong>재판매·재배포</strong>하는 사업자</td><td>• 글로벌: Bloomberg, LSEG(Refinitiv), ICE Data, FactSet, S&amp;P Global<br>• 국내: 연합인포맥스, 에프앤가이드, 마켓포인트(이데일리), 네이버·카카오 등 포털/핀테크</td><td>• <strong>정보분배계약(Vendor Agreement)</strong> 체결 필수<br>• 기본 분배 라이선스료 + 최종 단말기/유저 수 비례 변동료 정산<br>• 매월 최종이용자(End-User) 현황 보고(Reporting) 및 권한 통제(Entitlement) 시스템 구축 의무</td></tr><tr><td>회원사 (증권사)<br>(Member Broker)</td><td>거래소 회원·NXT 참가자로서 고객 위탁매매용 HTS/MTS 시세 제공 및 자사 트레이딩·SOR에 시세 활용</td><td>국내외 전 증권사<br>(미래에셋·한투·삼성·NH·KB·키움·토스 등)</td><td>• 고객 화면 제공(Display)과 자사 Prop·알고리즘·SOR·리스크 관리(Non-Display) 용도를 엄격히 구분해 라이선스 적용<br>• 고객용 Open API 제공 시 비인가 재배포·상업적 도용 차단 통제</td></tr><tr><td>정보이용사<br>(Subscriber / End-User)</td><td>정보사업자 또는 직접 회선을 통해 시세를 공급받아 <strong>자사 내부 업무(운용·리서치·리스크·알고리즘) 또는 허가된 내부 서비스</strong>에 최종 소비하는 기관</td><td>자산운용사, 연기금, 보험사, 은행, 헤지펀드, 프랍 트레이딩 펌, 퀀트·핀테크 법인</td><td>• <strong>최종이용사 정보이용계약</strong> 체결 (직접 수신 또는 벤더 경유 신고)<br>• 제3자 무단 재배포·외부 전송 금지<br>• <strong>비표시(Non-Display) 이용 시 별도 고액 라이선스 계약 필수</strong> 및 정기 실사(Audit) 수감 의무</td></tr></tbody></table></div>
+<h3>3.3 시세 등급과 과금 체계: Display vs. Non-Display (비표시 이용)</h3>
+<p>과거 시세 과금의 표준은 모니터 화면을 보는 <strong>&#x27;인간 사용자 수(Display User / Device)&#x27;</strong> 기준이었습니다. 그러나 알고리즘 매매, 스마트 오더 라우팅(SOR), 실시간 ETF iNAV 연산, 퀀트 백테스팅, 리스크 엔진이 시장을 지배하게 되면서, 단 1대의 서버가 화면 출력 없이 수백만 건의 호가 패킷을 밀리초 단위로 소비하여 막대한 경제적 가치를 창출하는 구조로 변모했습니다. 이에 KRX를 비롯한 글로벌 거래소는 <strong>Display(화면표시)</strong>와 <strong>Non-Display(비표시)</strong>를 완전히 분리하여 별도의 라이선스 및 과금 체계를 운영합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-7 시세 등급 및 Display vs. Non-Display 과금 구조</div><table><thead><tr><th>구분</th><th>정의 및 적용 범위</th><th>과금 단위 및 정책 특징</th></tr></thead><tbody><tr><td>실시간 시세<br>(Real-Time)</td><td>매칭엔진 체결·호가 발생 즉시 전송되는 시세 (10단계 호가, 체결, 예상체결, VI, 투자자·프로그램 동향 등)</td><td>• 원칙적 유료 (기본료 + 변동료)<br>• 단, 국내 개인투자자가 증권사 HTS/MTS로 단순 조회하는 경우 증권사 포괄 부담 구조로 실질 무료 제공</td></tr><tr><td>지연 시세<br>(Delayed, 20분)</td><td>원천 발생 시점으로부터 <strong>20분 이상 지연</strong>하여 제공하는 시세</td><td>• 일반 개인 참고용·포털/언론 단순 조회 목적은 원칙적 <strong>무료</strong> 또는 경감 요율 적용 (단, 상업적 가공·재배포 시 계약 필요)</td></tr><tr><td>종가·기준 데이터<br>(EOD / Reference)</td><td>장 마감 후 확정된 당일 종가·거래량·시가총액·배당/권리·종목 마스터 정보</td><td>• KRX Data Marketplace 또는 정보사업자 경유 배치 파일·API 형태 정액 라이선스</td></tr><tr><td>Display 이용<br>(화면표시)</td><td>인간이 HTS·블룸버그·인포맥스 등 모니터/모바일 화면을 육안으로 확인하여 투자판단에 활용</td><td>• <strong>단말기(Device) 또는 고유 사용자 ID(User) 수</strong> 비례 월정액 과금<br>• <strong>전문가(Professional)</strong>(금융회사·법인 임직원) 단말기와 <strong>비전문가(Non-Professional)</strong>(개인투자자) 요율 차등</td></tr><tr><td>Non-Display 이용<br>(비표시 자동처리)</td><td>화면 표시 없이 <strong>전산 시스템·알고리즘·서버 내부로 시세를 직접 입력·연산·처리</strong>하는 모든 행위<br>① <strong>매매·주문생성(Trading)</strong>: 알고리즘 매매, HFT, 자동주문, <strong>SOR(최선집행 라우팅)</strong>, 시장조성(MM/LP) 호가생성<br>② <strong>기타 비표시(Non-Trading)</strong>: 실시간 리스크관리, VaR 산출, 포트폴리오 평가, 퀀트 분석·백테스팅, AI/ML 학습<br>③ <strong>플랫폼/프라이싱(Derived/Platform)</strong>: 타 매매플랫폼 참조, 파생상품·CFD·장외 호가 프라이싱, 지수 산출</td><td>• 단말기 수로 측정 불가하므로 <strong>이용 목적(카테고리)·운영 시스템/서버 단위 또는 법인 단위 정액 라이선스</strong> 부과<br>• Display 라이선스를 이미 보유한 기관이라도 자동매매·SOR·리스크 엔진에 시세를 투입하면 <strong>Non-Display 라이선스를 중복·추가 체결</strong>해야 함<br>• 미계약 비표시 이용 적발 시 소급 이용료 및 위약벌 부과 대상</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">실무에서 가장 빈번한 시세 컴플라이언스 이슈 — &#x27;파생데이터(Derived Data)&#x27;와 &#x27;AI/오픈API&#x27;</span></div><div class="callout-body"><p>1. <strong>파생데이터(Derived Data) 경계</strong>: 원천 시세를 가공해 기술적 지표·시그널·자체 지수를 만들더라도, 역산(Reverse Engineering)을 통해 원천 시세를 복원할 수 있거나 원천 시세의 대체재 역할을 한다면 단순 파생물이 아니라 원천 시세의 <strong>재배포</strong>로 간주되어 정보사업자 계약이 필요합니다.</p><p>2. <strong>증권사 Open API를 이용한 외부 핀테크·알고리즘 서비스</strong>: 개인이 증권사 Open API로 자신의 계좌만 자동매매하는 것과 달리, 제3자 핀테크 법인이 증권사 Open API로 수신한 실시간 시세를 자사 서버에 모아 다수 고객에게 뿌리거나 상업적 AI 추천·알고리즘 서비스의 원천 데이터로 쓰면 KRX 정보이용규정상 무허가 재배포·Non-Display 위반에 해당할 수 있습니다. 반드시 코스콤·KRX(및 NXT)와 정식 정보이용계약을 체결해야 합니다.</p><p>3. <strong>공적 SIP 부재에 따른 통합시세 비용·지연 관리</strong>: 미국은 Reg NMS Rule 603에 따라 법정 공적 SIP가 모든 거래소 BBO를 취합해 NBBO를 공표하지만, 한국은 법정 단일 SIP가 없습니다. 따라서 증권사와 퀀트 기관은 <strong>코스콤 통합시세</strong>를 구독하거나 <strong>KRX EXTURE 3.0 피드와 NXT 피드를 각각 직접 수신</strong>해 로컬 메모리에서 통합호가창을 조립해야 하며, 이 과정에서 양 시장 간 패킷 도착 시차(Latency Skew) 관리가 SOR 및 차익거래 성과의 핵심이 됩니다.</p></div></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-7B 실무 시나리오별 KRX·NXT 시세 라이선스(Display vs. Non-Display) 판정 가이드</div><table><thead><tr><th>실무 시나리오</th><th>이용 성격 판정</th><th>필요 라이선스 및 컴플라이언스 핵심 포인트</th></tr></thead><tbody><tr><td>① 증권사 리테일 고객이<br>HTS/MTS에서 실시간 시세 조회</td><td><strong>Display (비전문가)</strong></td><td>회원 증권사의 고객용 Display 분배 계약 범위 내 포함 (개인 고객은 실질 무료 이용; 단, 무단 크롤링·타인 재전송 금지)</td></tr><tr><td>② 자산운용사 펀드매니저 10명이<br>인포맥스·블룸버그 단말기로 시세 조회</td><td><strong>Display (전문가 Pro)</strong></td><td>정보사업자(Vendor)를 통한 <strong>전문가 단말기 10ID 변동료</strong> 납부 (ID 공유·중복 로그인은 계약 위반)</td></tr><tr><td>③ 증권사·퀀트사가 KRX+NXT 피드를<br><strong>SOR 또는 자동매매 엔진</strong>에 직접 입력</td><td><strong>Non-Display (매매용)</strong></td><td>화면에 띄우지 않고 기계가 주문을 생성·라우팅하므로 <strong>Non-Display 매매(Trading) 라이선스</strong> 별도 필수 (KRX·NXT 각각 적정 계약)</td></tr><tr><td>④ 운용사·은행이 실시간 시세로<br><strong>ETF iNAV·파생 프라이싱·VaR 리스크</strong> 연산</td><td><strong>Non-Display (비매매/평가)</strong></td><td>자동 주문을 내지 않더라도 전산 리스크·가치평가 엔진 입력에 해당 → <strong>Non-Display 비매매(Non-Trading / Risk·Valuation) 라이선스</strong> 필요</td></tr><tr><td>⑤ 핀테크 앱이 실시간 시세를 받아<br><strong>AI 매수신호·자체 지표</strong>를 유료 회원에 제공</td><td><strong>정보사업자(재배포) +<br>Non-Display/파생데이터</strong></td><td>증권사 Open API를 우회해 상업적 재배포·AI 서비스 원천으로 쓰면 중대한 규정 위반 → 코스콤·KRX와 정식 <strong>정보사업자·파생데이터·Non-Display 계약</strong> 선행 필수</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">한국 시세 피드(EXTURE 3.0 / NXT)의 데이터 구성과 미국 SIP·Direct Feed와의 차이</span></div><div class="callout-body"><p>미국은 공적 SIP가 최우선 1단계(Top-of-Book) NBBO만 공표하고 전체 호가 깊이(Depth-of-Book)는 각 거래소 유료 독자 피드(Nasdaq TotalView, NYSE Integrated Feed)로만 판매합니다.</p><p>• 반면 한국거래소(KRX)와 넥스트레이드(NXT)는 표준 실시간 시세 피드 자체에 <strong>매수·매도 10단계 호가와 단계별 잔량</strong>, 체결가·체결량, 시가/종가/VI 예상체결가, VI 발동·해제 정보, <strong>투자자별 매매동향(개인·외국인·기관 세부 9개 주체)</strong>, 프로그램(차익·비차익) 매매 동향까지 매우 풍부한 시장 미시구조 데이터를 기본 포함하여 분배합니다.</p><p>• 특히 한국 개인 투자자조차 HTS/MTS에서 무료로 10단계 호가창과 실시간 투자자·프로그램 수급을 볼 수 있는 높은 정보 투명성은 미국 리테일 환경(일반적으로 1단계 NBBO 위주 제공, Level 2 유료)과 크게 차별화되는 강점입니다.</p></div></div></section>
+<section class="chapter" id="kr-p2-c4" data-search-section="true"><div class="chapter-head"><span class="ch-num">4.</span><h2>청산 기관 (CCP — 한국거래소 KRX)</h2></div><p>한국 자본시장의 매매체결 이후 사후처리(Post-Trade) 인프라는 <strong>청산(Clearing: 한국거래소 KRX)</strong>, <strong>예탁·최종결제(CSD/Settlement: 한국예탁결제원 KSD)</strong>, 그리고 <strong>증권금융·예탁금 보호(Securities Finance: 한국증권금융 KSFC)</strong>가 독립 기관으로 분업하되 실시간 전산망으로 긴밀히 결합된 <strong>3축 전문화 구조</strong>를 취하고 있습니다. 미국이 민간 지주회사 DTCC 산하에 청산(NSCC·FICC)과 예탁(DTC)을 통합 지배하고 증권금융은 프라임브로커·상업은행 시장에 맡긴 것과 뚜렷하게 대비되는 한국 자본시장의 핵심 DNA입니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KRX CCP 청산 결제이행재원 및 KSD DVP 최종결제 흐름">
+  <defs>
+    <marker id="pt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="342" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">한국 Post-Trade 청산(KRX CCP) · 최종결제(KSD DVP) · 결제이행재원(Default Waterfall)</text>
+
+  <!-- Left: Clearing & Settlement Flow -->
+  <rect x="22" y="48" width="420" height="282" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="70" font-size="12" font-weight="800" fill="#0e1e38">A. 복수시장 통합 청산 → DVP 최종결제 파이프라인</text>
+
+  <rect x="38" y="84" width="180" height="40" rx="7" fill="#ecfdf5" stroke="#087b6b"/>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">KRX 매매 체결</text>
+  <text x="128" y="117" text-anchor="middle" font-size="9.5" fill="#047857">주식 · 파생 · 국채(KTS)</text>
+
+  <rect x="242" y="84" width="184" height="40" rx="7" fill="#eff6ff" stroke="#2459de"/>
+  <text x="334" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">NXT(ATS) 매매 체결</text>
+  <text x="334" y="117" text-anchor="middle" font-size="9.5" fill="#2563eb">독자 CCP 없음 → 청산 위탁</text>
+
+  <line x1="128" y1="124" x2="210" y2="146" stroke="#475569" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+  <line x1="334" y1="124" x2="254" y2="146" stroke="#475569" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+
+  <rect x="38" y="148" width="388" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="232" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">한국거래소 중앙청산소 (KRX CCP)</text>
+  <text x="232" y="186" text-anchor="middle" font-size="10" fill="#78350f">① 체결 즉시 채무인수(Novation) → 거래상대방 리스크 흡수</text>
+  <text x="232" y="201" text-anchor="middle" font-size="10" fill="#78350f">② KRX + NXT 체결분 통합 다자간 차감(Multilateral Netting)</text>
+
+  <line x1="232" y1="210" x2="232" y2="230" stroke="#475569" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+
+  <rect x="38" y="232" width="188" height="82" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="132" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">한국예탁결제원 (KSD)</text>
+  <text x="132" y="270" text-anchor="middle" font-size="9.8" fill="#14532d">전자등록계좌부 증권 대체</text>
+  <text x="132" y="286" text-anchor="middle" font-size="9.8" fill="#14532d">장내 DVP3 / 기관·장외 DVP1</text>
+  <text x="132" y="303" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">현행 T+2 → 2028 하반기 T+1</text>
+
+  <rect x="238" y="232" width="188" height="82" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+  <text x="332" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">한국은행 (BOK-Wire+)</text>
+  <text x="332" y="270" text-anchor="middle" font-size="9.8" fill="#334155">한은금융망 중앙은행 화폐</text>
+  <text x="332" y="286" text-anchor="middle" font-size="9.8" fill="#334155">자금 결제 최종 완결</text>
+  <text x="332" y="303" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">증권↔대금 동시결제(DVP)</text>
+  <line x1="226" y1="273" x2="238" y2="273" stroke="#0284c7" stroke-width="2"/>
+
+  <!-- Right: Default Waterfall -->
+  <rect x="456" y="48" width="340" height="282" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="470" y="70" font-size="12" font-weight="800" fill="#0e1e38">B. KRX CCP 결제이행재원 (Default Waterfall)</text>
+
+  <rect x="472" y="84" width="308" height="40" rx="7" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="484" y="101" font-size="11" font-weight="800" fill="#991b1b">1단계 · 불이행 회원 증거금 및 담보</text>
+  <text x="484" y="116" font-size="9.8" fill="#7f1d1d">회원증거금 · 위탁증거금 · 미지급 결제대금 최우선 충당</text>
+
+  <rect x="472" y="132" width="308" height="40" rx="7" fill="#ffedd5" stroke="#f97316"/>
+  <text x="484" y="149" font-size="11" font-weight="800" fill="#9a3412">2단계 · 불이행 회원 공동기금 적립분</text>
+  <text x="484" y="164" font-size="9.8" fill="#7c2d12">불이행 회원이 미리 납부한 손해배상공동기금 지분 소진</text>
+
+  <rect x="472" y="180" width="308" height="42" rx="7" fill="#fef9c3" stroke="#eab308"/>
+  <text x="484" y="198" font-size="11" font-weight="800" fill="#854d0e">3단계 · KRX 자체 결제적립금 (Skin-in-the-Game)</text>
+  <text x="484" y="213" font-size="9.8" fill="#713f12">정상 회원 기금 투입 전 거래소 자체 이익잉여금 우선 부담</text>
+
+  <rect x="472" y="230" width="308" height="42" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="484" y="248" font-size="11" font-weight="800" fill="#1e40af">4단계 · 정상 회원 손해배상공동기금</text>
+  <text x="484" y="263" font-size="9.8" fill="#1e3a8a">KRX + NXT 통합 리스크 반영 공동기금 비례 충당</text>
+
+  <rect x="472" y="280" width="308" height="40" rx="7" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="484" y="297" font-size="11" font-weight="800" fill="#5b21b6">5단계 · 추가분담금 &amp; 유동성공급라인</text>
+  <text x="484" y="312" font-size="9.8" fill="#4c1d95">회원 추가분담 · 은행/증권금융 신용공여로 당일 결제 보증</text>
+</svg>
+<figcaption>그림 2-3 한국 자본시장 Post-Trade 3축 구조(KRX CCP · KSD CSD · KSFC) 및 결제이행재원(Default Waterfall)</figcaption></figure>
+<h3>4.1 한국거래소 청산결제본부(KRX CCP)의 법적 지위와 청산 범위</h3>
+<p>한국거래소(KRX)는 자본시장법상 대한민국 <strong>유일한 중앙청산소(CCP; Central Counterparty)</strong>입니다. 거래소 내부의 매매체결(Trading) 기능과 별개로 <strong>청산결제본부</strong>를 두고, 장내 유가증권·코스닥·코넥스·채권·파생상품시장의 모든 거래는 물론, 2014년 이후에는 글로벌 G20 금융개혁 합의에 따라 <strong>장외파생상품(원화 이자율스왑 KRW IRS 등)</strong>의 의무 중앙청산과 <strong>거래정보저장소(TR; Trade Repository)</strong> 기능까지 수행합니다.</p>
+<p>특히 2025년 3월 대체거래소 <strong>넥스트레이드(NXT)</strong>가 출범하면서도 독자적인 청산소를 신설하지 않고 <strong>KRX CCP에 청산·결제를 위탁</strong>하는 구조를 채택했습니다. 이에 따라 한국거래소는 「청산결제업무규정」 및 회원관리규정을 개정하여 NXT 체결 물량까지 KRX 청산망으로 통합 수용함으로써, 국내 주식시장의 결제 리스크와 차감 효율을 단일 CCP 아래 일원화하여 관리하고 있습니다.</p>
+<h3>4.2 채무인수(Novation), 다자간 차감(Netting) 및 NXT 통합 청산</h3>
+<ul class="rich-list"><li><strong>채무인수 (Novation — 체결 즉시 결제이행 보증)</strong>: KRX(또는 NXT) 매칭엔진에서 매매계약이 체결되어 청산 대상으로 확정되는 즉시, KRX CCP가 매수 회원에 대해서는 매도자가 되고 매도 회원에 대해서는 매수자가 되는 법적 <strong>채무인수(Novation)</strong>가 발동합니다. 따라서 거래 상대방 증권사가 결제일 전에 파산하더라도 KRX CCP가 시장 전체의 결제 이행을 보증하므로 연쇄 부도(Systemic Risk)가 차단됩니다.</li><li><strong>다자간 순액 차감 (Multilateral Netting) 및 복수시장 통합 상계</strong>: 하루 동안 수십 개 증권사 간에 발생한 수천만 건의 매매 체결은 건별로 주고받지 않고, 결제회원별·종목별(증권) 및 결제회원별 전체 합산(자금) 기준으로 <strong>다자간 순액 차감(Multilateral Netting)</strong>됩니다. 특히 동일 종목을 오전에는 KRX에서 매수하고 오후에는 NXT에서 매도한 경우에도 <strong>단일 KRX CCP 아래에서 통합 차감</strong>되어 최종 결제해야 할 증권 수량과 자금 규모가 90% 이상 획기적으로 축소됩니다.</li><li><strong>장외파생상품 청산(KRW IRS) 및 거래축약(Compression)</strong>: 은행·증권사 등 금융기관 간 체결되는 표준 원화 이자율스왑(KRW IRS) 거래는 자본시장법상 KRX CCP 의무청산 대상입니다. KRX는 일일 시가평가(Mark-to-Market) 변동증거금 및 개시증거금(VaR 기반)을 징수하고, 다자간 계약 조기종료를 통해 명목원금과 자본규제 부담을 줄이는 거래축약(Compression) 서비스를 제공합니다.</li></ul>
+<h3>4.3 결제이행재원 (Default Waterfall)과 리스크 관리 체계</h3>
+<p>국제결제은행·국제증권감독기구(CPMI-IOSCO)의 금융시장인프라 원칙(PFMI)에 부합하기 위해, KRX 청산결제업무규정은 특정 결제회원의 결제불이행(Default) 발생 시 손실을 흡수하는 다단계 방어벽인 <strong>결제이행재원(Default Waterfall)</strong>의 투입 순서를 법규로 명확히 규정하고 있습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-8 한국거래소(KRX CCP) 결제이행재원(Default Waterfall) 단계별 구조</div><table><thead><tr><th>단계</th><th>투입 재원</th><th>부담 주체 및 성격</th><th>실무적 역할</th></tr></thead><tbody><tr><td>1단계</td><td>결제불이행 회원의<br>증거금·결제대금·담보</td><td>불이행 회원 (Defaulter)</td><td>회원증거금·위탁증거금 및 불이행 회원이 수령할 증권·대금을 최우선 처분·충당 (원인자 부담 원칙)</td></tr><tr><td>2단계</td><td>결제불이행 회원의<br>손해배상공동기금 적립분</td><td>불이행 회원 (Defaulter)</td><td>불이행 회원이 평상시 거래규모·리스크(스트레스 테스트)에 비례해 미리 납부해 둔 공동기금 지분 소진</td></tr><tr><td>3단계</td><td>한국거래소 자체<br>결제적립금 (Skin-in-the-Game)</td><td>KRX 자체 자본<br>(이익잉여금 적립)</td><td>정상 회원의 기금을 건드리기 전에 CCP 스스로 일정 규모의 자체 적립금을 먼저 투입함으로써 CCP의 리스크 관리 도덕적 해이 방지</td></tr><tr><td>4단계</td><td>정상(생존) 회원의<br>손해배상공동기금</td><td>비불이행 결제회원 전체<br>(상호 분담)</td><td>복수시장(KRX + NXT) 통합 리스크를 커버하도록 산정된 공동기금 풀에서 비례 충당 (대형 2개 회원 동시 파산 커버 수준 스트레스 테스트)</td></tr><tr><td>5단계</td><td>추가분담금 징수 &amp;<br>유동성공급라인(신용공여)</td><td>KRX·결제회원·시중은행</td><td>극단적 위기 시 회원 추가분담금 부과, 거래소 기타재원 및 시중은행·증권금융과의 사전 약정 유동성공급라인(Credit Line) 가동하여 당일 결제 완결</td></tr></tbody></table></div>
+<h3>4.4 결제주기: 현행 T+2와 2028년 하반기 T+1 단축 로드맵</h3>
+<p>2026년 12월 현재 대한민국 장내 주식시장의 결제주기는 <strong>T+2일(매매일 포함 3영업일, 매매일+2거래일 16:00 마감)</strong>입니다. (장내 채권시장과 파생상품시장 차금결제는 이미 <strong>T+1일</strong>을 적용 중입니다.) 미국·캐나다·멕시코가 2024년 5월 28일 T+1로 전환하고, EU·영국·스위스(2027년 10월 목표) 및 홍콩 등 주요 시장이 T+1 전환을 가속화함에 따라, 국내에서도 <strong>KRX·KSD·한국증권금융·금융투자협회</strong> 등 유관기관 공동으로 <strong>「증권시장 결제주기 단축(T+1) 로드맵」</strong>을 발표하고 전면 전환을 추진 중입니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-9 대한민국 주식시장 T+1 결제주기 단축 로드맵 (유관기관 공동 추진안)</div><table><thead><tr><th>추진 단계</th><th>목표 일정</th><th>핵심 과업 및 인프라 개편 내용</th></tr></thead><tbody><tr><td>1단계<br>인프라 구축</td><td>~ 2027년 10월</td><td>• KRX 청산·증거금·결제실패(Fail) 관리 시스템 개편<br>• KSD 전자증권·기관결제 STP(매매확인·배분·결제지시 자동화) 고도화 및 <strong>KSD–DTCC CTM(Central Trade Manager) 글로벌 연계</strong><br>• 증권거래세 징수·대차거래 상환·미수/반대매매 전산 일정 재설계</td></tr><tr><td>2단계<br>통합 테스트</td><td>2027년 10월 ~<br>(최소 6개월+)</td><td>• KRX·KSD·증권금융·국내외 증권사·자산운용사·수탁은행·외국인 보관은행(Global Custodian) 전 참가자 합동 시뮬레이션 및 병행 검증</td></tr><tr><td>3단계<br>전면 시행</td><td><strong>2028년 하반기</strong><br>(목표)</td><td>• 장내 주식시장 T+1 결제 전면 전환 (매도 대금 회수 1영업일 단축, 미결제 위험·증거금 부담 축소)<br>• 연착륙 보완: 저금리 매도대금담보대출, 외국인 야간 환전(원/달러 새벽 2시 연장·추가 연장 논의) 연계 정착</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[수치 시뮬레이션] KRX–NXT 복수시장 체결분의 KRX CCP 통합 다자간 차감(Netting)</span></div><div class="callout-body"><p>A증권사가 특정 영업일(T일)에 삼성전자(단일 종목)에 대해 KRX와 NXT 양 시장에서 아래와 같이 매매를 체결했다고 가정합니다.</p><p>• <code>10:15</code> <strong>KRX 정규장</strong>: 10,000주 매수 @ 70,000원 (매수대금 7억 원)</p><p>• <code>13:40</code> <strong>NXT 메인마켓</strong>: 8,000주 매도 @ 70,500원 (매도대금 5억 6,400만 원)</p><p>• <code>17:20</code> <strong>KRX 애프터마켓</strong>: 1,000주 매도 @ 70,200원 (매도대금 7,020만 원)</p><p><strong>1. 총체결 규모 (차감 전)</strong>: 거래 3건, 총 거래수량 19,000주, 총 거래대금 13억 3,420만 원.</p><p><strong>2. KRX CCP 통합 다자간 차감 결과 (T일 장 마감 후 확정)</strong>:</p><p>• 증권 순결제: <code>+10,000 - 8,000 - 1,000</code> = <strong>+1,000주 수령</strong> (총 수량의 94.7% 상계 차감!)</p><p>• 자금 순결제: <code>-700,000,000 + 564,000,000 + 70,200,000</code> = <strong>-65,800,000원 지급</strong> (총 대금의 95.1% 상계 차감!)</p><p><strong>3. T+2일 최종 결제(KSD DVP Model 3)</strong>: A증권사는 KRX CCP를 단일 상대방으로 하여 한은금융망으로 <strong>6,580만 원</strong>만 납입하고, 동시에 KSD 전자등록계좌부로 <strong>삼성전자 1,000주</strong>만 인도받으면 KRX와 NXT에서 발생한 3건의 거래가 일괄 완결됩니다. (※ 실제 실무에서는 증권사 전체 종목의 매매대금을 단일 원화 금액으로 한 번 더 합산 차감합니다.)</p></div></div></section>
+<section class="chapter" id="kr-p2-c5" data-search-section="true"><div class="chapter-head"><span class="ch-num">5.</span><h2>예탁·결제 기관 (CSD — 한국예탁결제원 KSD)</h2></div><p><strong>한국예탁결제원(KSD; Korea Securities Depository)</strong>은 자본시장법 제294조에 따라 설립된 국내 유일의 <strong>중앙예탁결제기관(CSD; Central Securities Depository)</strong>이자, 2019년 9월 시행된 전자증권법상 국내 유일의 <strong>전자등록기관</strong>입니다. KRX가 매매계약의 채무를 인수·차감(청산)하여 &#x27;누가 누구에게 얼마의 증권과 대금을 넘겨야 하는지&#x27;를 확정하면, KSD가 전자등록계좌부 상의 증권 소유권을 실제로 이전하고 한국은행 거액결제망(한은금융망, BOK-Wire+)과 연동하여 자금과 증권을 동시에 넘기는 <strong>최종 결제(Final Settlement)</strong>를 완결합니다.</p>
+<h3>5.1 전자증권제도와 2계층 계좌부 구조</h3>
+<p>과거 종이 실물증권을 금고에 집중 보관(예탁)하고 장부상 대체하던 구조에서 나아가, 2019년 9월 「전자증권법」 전면 시행으로 상장주식·채권·ETF·ELW·파생결합증권 등은 실물 발행 자체가 법적으로 금지되고 <strong>완전 비물질화(Dematerialization)</strong>되었습니다.</p>
+<ul class="rich-list"><li><strong>상위 계층 — 전자등록기관 계좌부 (KSD 관리)</strong>: 발행회사별 총 전자등록 수량과 각 계좌관리기관(증권사·은행 등)의 자기분 계좌 및 고객총괄계좌 잔액을 관리합니다. KSD 장부 총합은 발행회사의 총 발행주식수와 항상 1원·1주 오차 없이 일치해야 합니다.</li><li><strong>하위 계층 — 고객계좌부 (증권사 등 계좌관리기관 관리)</strong>: 개별 개인·기관 투자자별 보유 수량, 질권 설정, 신탁 재산 표시 등을 기록합니다. 고객계좌부에 적법하게 전자등록된 자는 해당 증권의 적법한 권리자로 <strong>법적 추정(소유권 추정력)</strong>을 받으며, 제3자 대항력과 선의취득이 보장됩니다.</li></ul>
+<h3>5.2 증권-대금 동시결제 (DVP: Delivery Versus Payment) 모델</h3>
+<p>결제 과정에서 가장 치명적인 위험은 &#x27;증권은 넘겼는데 대금을 못 받거나(또는 대금을 보냈는데 증권을 못 받는) 원금 손실 위험(Principal Risk)&#x27;입니다. KSD와 한국은행은 이를 원천 봉쇄하기 위해 <strong>DVP(증권-대금 동시결제)</strong>를 결제 유형에 따라 차별화해 적용합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-10 한국예탁결제원(KSD) 결제 유형별 DVP 모델 및 운영 구조</div><table><thead><tr><th>결제 시장/유형</th><th>적용 DVP 모델</th><th>결제주기</th><th>결제 메커니즘 (KSD ↔ 한국은행 BOK-Wire+)</th></tr></thead><tbody><tr><td>장내 주식시장 결제<br>(KRX + NXT 통합)</td><td><strong>DVP Model 3</strong><br>(증권 다자간 차감 +<br>자금 다자간 차감)</td><td>T+2<br>(2028 하반기<br>T+1 목표)</td><td>• KRX CCP로부터 차감 결제지시 수신 → 결제일(T+2) 09:00~16:00 중<br>• 매도 증권사 증권 인도(KSD 계좌)와 매수 증권사 자금 납입(한은금융망)이 모두 충족되는 시점에 최종 동시 완료<br>• 증권 부족 시 결제지연 손해금·대차 보완 및 결제불이행 워터폴 연계</td></tr><tr><td>기관투자자 결제<br>(운용사·수탁은행·증권사)</td><td><strong>DVP Model 1</strong><br>(증권 건별 총액 +<br>자금 건별 총액)</td><td>T+2<br>(주식)<br>T+1 (채권)</td><td>• 펀드·연기금 등은 증권사를 통해 장내 매매 후, 별도로 <strong>수탁은행(Custodian)과 증권사 간</strong> 2차 결제(기관결제) 수행<br>• KSD 기관결제시스템(Safe+)에서 매매확인·결제지시 매칭 후 건별 실시간 DVP1 완료</td></tr><tr><td>장외채권·기관간 RP 결제</td><td><strong>DVP Model 1</strong><br>(건별 실시간 총액)</td><td>T+0 ~ T+1<br>(당일·익일)</td><td>• 한국 채권시장 거래의 대부분을 차지하는 장외채권 및 기관간 환매조건부매매(RP)의 결제 리스크를 한은금융망 연동 실시간 DVP1으로 차단</td></tr></tbody></table></div>
+<h3>5.3 KSD의 핵심 부가 자본시장 인프라</h3>
+<ul class="rich-list"><li><strong>권리행사·명의개서대행 및 전자투표(K-VOTE)</strong>: 배당금 지급, 유·무상증자 신주 배정, 액면분할, 합병·주식매수청구권 행사, 주주명부 폐쇄(실질주주명부 작성)를 자동 처리하며, 상장법인 주주총회 전자투표·전자위임장 플랫폼(K-VOTE)을 운영합니다.</li><li><strong>증권대차중개 (Securities Lending &amp; Borrowing)</strong>: 연기금·운용사·보험사 등 장기 보유 대여자(Lender)와 공매도·결제부족 보완·차익거래 수요자인 차입자(Borrower)를 중개하고 담보가치를 일일 정산(Mark-to-Market)합니다. 2025.3.31 공매도 제도 개편 이후 대차 상환기간(기본 90일·최장 12개월) 및 NSDS 잔고 연계의 핵심 축을 담당합니다.</li><li><strong>펀드넷(FundNet) 및 기관간 RP 관리</strong>: 자산운용사·판매사(은행·증권사)·수탁회사·일반사무관리회사 간 펀드 설정·환매·기준가격·운용지시를 표준화한 펀드넷(FundNet)을 운영하여 한국 펀드·ETF 산업의 백오피스 표준을 제공합니다.</li><li><strong>외화증권 예탁결제 (해외주식 인프라)</strong>: 국내 투자자(이른바 &#x27;서학개미&#x27; 및 기관)의 미국·일본·유럽·홍콩 등 해외주식·외화채권 투자가 폭증함에 따라, KSD는 글로벌 보관기관(Citibank, Euroclear, Clearstream 등) 및 미 DTCC/DTC 망과 연계하여 외화증권의 집중 보관·권리행사·배당·결제를 수행합니다. 특히 2024년 5월 미국 T+1 전환 이후, 한국–미국 간 13~14시간 시차 속에서 결제 지연 없이 외화증권 결제를 완결하는 백오피스 중추 역할을 맡고 있습니다.</li></ul>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">기관투자자(펀드·외국인)의 2단계 결제 구조와 2028년 T+1 전환의 핵심 병목</span></div><div class="callout-body"><p>개인 투자자는 증권사가 계좌관리기관이자 결제회원이므로 KRX→KSD DVP3 장내결제 한 번으로 끝나지만, 자산운용사·연기금·외국인 펀드는 법적으로 자산 운용(운용사)과 자산 보관(수탁은행/보관은행)이 분리되어 있어 <strong>2단계 결제</strong>가 발생합니다.</p><p>• <strong>1단계 (장내결제, DVP Model 3)</strong>: 주문을 집행한 <strong>증권사</strong>가 KRX CCP를 상대로 T+2일(2028년 T+1) 16:00까지 증권·자금을 차감 결제합니다.</p><p>• <strong>2단계 (기관결제, DVP Model 1)</strong>: 주문 집행 증권사와 펀드의 자산을 보관하는 <strong>수탁은행(국내 은행 또는 외국인 상임대리인·글로벌 커스터디언)</strong> 사이에서 KSD 기관결제시스템(Safe+)을 통해 매매확인(Confirmation) → 펀드별 배분(Allocation) → 결제지시 매칭 → 건별 총액 동시결제(DVP1)가 완료되어야 합니다.</p><p><strong>왜 2028년 T+1 전환에서 KSD–DTCC CTM 연계와 외환시장 연장이 필수적인가?</strong></p><p>• 미국·유럽의 글로벌 운용사가 한국 주식을 매매하면 시차 때문에 T일 밤~T+1일 새벽에야 펀드별 배분과 확인이 완료됩니다. 기존 T+2 체제에서는 T+1일 하루의 완충 시간 동안 환전(USD→KRW)과 보관은행 확인을 끝낼 수 있었지만, <strong>T+1 체제에서는 매매일(T일) 야간에 즉시 매매확인·배분(STP 자동화, DTCC CTM 연계)과 야간 원/달러 환전(새벽 2시 연장 외환시장)을 완료</strong>해야 결제 실패(Fail)를 막을 수 있습니다.</p></div></div></section>
+<section class="chapter" id="kr-p2-c6" data-search-section="true"><div class="chapter-head"><span class="ch-num">6.</span><h2>증권금융 (한국증권금융 KSFC)</h2></div><p><strong>한국증권금융(KSFC; Korea Securities Finance Corporation)</strong>은 자본시장법 제324조~제335조에 따라 설립된 대한민국 <strong>유일한 증권금융 전담기관</strong>입니다. 미국 자본시장에는 한국증권금융과 1:1로 대응하는 단일 전담기관이 존재하지 않으며(미국에서는 SIPC·SEC Rule 15c3-3 분리보관, 대형 은행·프라임브로커의 증권담보금융, FICC RP 청산, 연준 유동성 창구로 기능이 분산), 바로 이 점이 한국 자본시장 인프라가 지닌 가장 독창적이고 강력한 제도적 안전판입니다.</p>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">왜 한국증권금융을 &#x27;증권업계의 중앙은행&#x27;이자 &#x27;투자자 자산 보호 보루&#x27;라 부르는가?</span></div><div class="callout-body"><p>은행업계에는 한국은행이 최종 대부자(Lender of Last Resort) 역할을 하지만, 증권사는 예금 수신 기능이 없어 단기 자금시장 경색 시 유동성 위기에 취약합니다. 한국증권금융은 평상시 증권사·투자자의 자금과 증권을 중개하는 <strong>자본시장 전용 자금·증권 공급 파이프라인</strong>이자, 위기 시에는 조 단위 유동성을 신속히 투입해 증권업계의 연쇄 도산을 막는 <strong>시스템 안전판</strong> 역할을 수행합니다.</p></div></div>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국증권금융 투자자예탁금 별도예치 격리 및 5대 기능">
+  <defs>
+    <marker id="ks-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="267" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">한국증권금융(KSFC) 투자자예탁금 별도예치(자본시장법 제74조) 및 자본시장 안전판 구조</text>
+
+  <!-- Left: Investor -> Broker -> KSFC isolation -->
+  <rect x="24" y="54" width="135" height="72" rx="9" fill="#ecfdf5" stroke="#087b6b" stroke-width="1.4"/>
+  <text x="91" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">투자자</text>
+  <text x="91" y="97" text-anchor="middle" font-size="10" fill="#047857">주식 매수 대기</text>
+  <text x="91" y="112" text-anchor="middle" font-size="10" fill="#047857">현금 예탁금 입금</text>
+
+  <line x1="159" y1="90" x2="196" y2="90" stroke="#be185d" stroke-width="1.8" marker-end="url(#ks-arr)"/>
+
+  <rect x="200" y="54" width="160" height="72" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="280" y="77" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0e1e38">증권사 (수탁)</text>
+  <text x="280" y="95" text-anchor="middle" font-size="9.8" fill="#475569">고유재산과 엄격 분리</text>
+  <text x="280" y="111" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be185d">전액(100%) 의무 예치</text>
+
+  <line x1="360" y1="90" x2="404" y2="90" stroke="#be185d" stroke-width="2" marker-end="url(#ks-arr)"/>
+
+  <rect x="408" y="48" width="388" height="84" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8"/>
+  <text x="424" y="70" font-size="12.5" font-weight="800" fill="#9d174d">한국증권금융 (KSFC · 국내 유일 증권금융 전담기관)</text>
+  <text x="424" y="90" font-size="10.2" fill="#831843">• 상계·압류 금지 / 증권사 파산 시 파산재단 제외 → 투자자 직접 반환</text>
+  <text x="424" y="106" font-size="10.2" fill="#831843">• 국공채·RP·유통금융 등 초우량 안전운용 → 수익을 증권사 경유 예탁금 이용료 지급</text>
+  <text x="424" y="122" font-size="9.8" font-weight="700" fill="#be185d">• 2중 보호: 1차 100% 별도예치(금액 무제한) + 2차 예금자보호법 1억 원(2025.9 상향)</text>
+
+  <!-- Direct refund dashed arrow -->
+  <path d="M 480 132 L 480 154 L 91 154 L 91 128" fill="none" stroke="#be185d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ks-arr)"/>
+  <rect x="195" y="143" width="210" height="20" rx="5" fill="#fce7f3"/>
+  <text x="300" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#9d174d">증권사 파산 시 KSFC → 투자자 직접 지급</text>
+
+  <!-- Bottom 4 functions -->
+  <rect x="24" y="180" width="184" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="116" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1e38">유통금융 (신용·대주)</text>
+  <text x="116" y="218" text-anchor="middle" font-size="9.8" fill="#475569">증권사 신용융자 재원 공급</text>
+  <text x="116" y="233" text-anchor="middle" font-size="9.8" fill="#475569">개인 공매도 통합 대주 풀</text>
+  <text x="116" y="246" text-anchor="middle" font-size="9.2" font-weight="700" fill="#087b6b">(담보 105% · 90일/12개월)</text>
+
+  <rect x="218" y="180" width="186" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="311" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1e38">유동성 공급 (RP·콜)</text>
+  <text x="311" y="218" text-anchor="middle" font-size="9.8" fill="#475569">증권사 단기자금·증권담보</text>
+  <text x="311" y="233" text-anchor="middle" font-size="9.8" fill="#475569">자금경색 시 조 단위 RP 지원</text>
+  <text x="311" y="246" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2459de">(증권업계의 중앙은행)</text>
+
+  <rect x="414" y="180" width="186" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="507" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1e38">우리사주 (ESOP)</text>
+  <text x="507" y="218" text-anchor="middle" font-size="9.8" fill="#475569">국내 유일 전담 수탁기관</text>
+  <text x="507" y="233" text-anchor="middle" font-size="9.8" fill="#475569">취득자금·담보대출 지원</text>
+  <text x="507" y="246" text-anchor="middle" font-size="9.2" font-weight="700" fill="#7c3aed">(근로자 재산형성 인프라)</text>
+
+  <rect x="610" y="180" width="186" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="703" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1e38">공모주 · 대차 · 신탁</text>
+  <text x="703" y="218" text-anchor="middle" font-size="9.8" fill="#475569">IPO 청약증거금 집중 예치</text>
+  <text x="703" y="233" text-anchor="middle" font-size="9.8" fill="#475569">기관 증권대차중개</text>
+  <text x="703" y="246" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45309">(집합투자재산 수탁)</text>
+</svg>
+<figcaption>그림 2-4 한국증권금융(KSFC) 투자자예탁금 별도예치 격리 및 5대 핵심 증권금융 기능</figcaption></figure>
+<h3>6.1 투자자예탁금 별도예치제도 (자본시장법 제74조)</h3>
+<p>국내 증권사 계좌에 입금된 고객의 주식 매수 대기 자금(투자자예탁금)은 증권사 금고에 머무르지 않습니다. <strong>자본시장법 제74조</strong>는 투자매매업자·투자중개업자(증권사)가 투자자로부터 예탁받은 금전을 고유재산과 엄격히 구분하여 <strong>전액(100%) 한국증권금융에 별도 예치 또는 신탁</strong>하도록 강제하고 있습니다.</p>
+<ul class="rich-list"><li><strong>파산 격리(Bankruptcy Remoteness) 및 직접 반환권</strong>: 한국증권금융에 별도 예치된 투자자예탁금은 누구든지 상계·압류(가압류 포함)할 수 없으며, 증권사가 영업정지·인가취소·파산 절차를 밟더라도 파산재단에 편입되지 않습니다. 이 경우 한국증권금융이 해당 예탁금을 <strong>투자자에게 직접 우선 지급</strong>하므로, 증권사 파산 시에도 투자자의 현금 예탁금 원금은 법적으로 안전하게 격리·보호됩니다.</li><li><strong>예금자보호법 1억 원 한도(2025.9 상향)와의 관계</strong>: 2025년 9월 1일부터 예금자보호한도가 1억 원으로 상향되었으나, 증권사 고객 투자자예탁금은 1차적으로 <strong>자본시장법 제74조의 100% 별도예치</strong>로 금액 한도 없이 법적 격리 보호를 받으며, 혹여 횡령·전산오류 등 예외적 사유로 별도예치 부족분이 발생할 경우 2차적으로 예금보험공사의 1억 원 보호한도가 작동하는 2중 안전망 구조를 이룹니다.</li><li><strong>예탁금 운용수익과 투자자예탁금 이용료</strong>: 한국증권금융은 별도 예치된 막대한 예탁금을 국공채·통안증권·우량 금융채·RP·콜·유통금융 등 초우량 안전자산으로만 운용하고 그 수익을 증권사에 지급하며, 증권사는 조달비용 등을 제외한 이자를 고객에게 <strong>예탁금 이용료</strong>로 지급합니다(2024년 이후 산정 기준 투명화 및 금투협 비교공시 강화).</li></ul>
+<h3>6.2 한국증권금융의 5대 핵심 업무 영역</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-11 한국증권금융(KSFC) 주요 업무 및 자본시장 내 기능</div><table><thead><tr><th>업무 영역</th><th>주요 내용 및 메커니즘</th><th>자본시장 내 의의</th></tr></thead><tbody><tr><td>① 투자자예탁금<br>별도예치·신탁</td><td>증권사 수탁 고객예탁금 100% 별도예치·안전운용, 파산 시 투자자 직접 반환</td><td>국내 증권사 신용위험으로부터 개인·기관 예탁금을 원천 격리하는 핵심 신뢰 기반</td></tr><tr><td>② 증권유통금융<br>(신용융자·대주)</td><td>• 증권사에 고객 신용거래용 자금(신용융자) 공급<br>• <strong>개인 공매도(대주) 물량 조달·통합 풀 운영</strong> (2025.3.31 담보비율 105%·상환기간 90일/최장 12개월 일원화 연계)</td><td>증권사의 자기신용 여력을 보완하고, 개인투자자가 공매도 대주 물량에 공정하게 접근할 수 있는 공적 파이프라인 제공</td></tr><tr><td>③ 증권사 유동성 공급<br>(RP·증권담보·콜)</td><td>• 평상시: 국공채·우량 채권·주식 담보 단기자금 대출, RP 매수, 증권사 환전·외화 유동성 지원<br>• 위기시: 레고랜드 사태 등 자금시장 경색 국면에서 <strong>조 단위 유동성 지원 프로그램</strong> 가동(우량 회사채·CP RP 매입 확대), 증권시장안정펀드 인프라 지원</td><td>단기 자금조달에 취약한 중소형 증권사를 포함해 금융투자업권 전반의 시스템 리스크를 차단하는 최종 안전판</td></tr><tr><td>④ 우리사주(ESOP)<br>전담 수탁·대출</td><td>근로복지기본법상 국내 유일의 <strong>우리사주조합 전담 수탁기관</strong>: 우리사주 보관·권리관리, 우리사주 취득자금대출 및 담보대출</td><td>상장·비상장 기업 근로자의 재산 형성 및 장기 안정주주 기반 구축</td></tr><tr><td>⑤ 공모주 청약증거금<br>·대차·신탁업</td><td>• IPO 공모주 청약 시 증권사 접수 청약증거금 집중 예치·환불 관리<br>• 기관 간 증권대차중개, 집합투자재산(펀드)·특정금전신탁 수탁업무</td><td>대규모 IPO 청약 자금 이동 시 결제 혼란 방지 및 자본시장 수탁·대차 경쟁력 강화</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">한국증권금융(KSFC)을 통한 투자자예탁금 자금 순환과 금융안정 메커니즘</span></div><div class="callout-body"><p>투자자가 증권사 계좌에 넣어둔 현금(투자자예탁금, 국내 시장 전체 수십조 원 규모)은 단순 사장(死藏) 자금이 아니라 한국증권금융을 통해 자본시장 전체로 안전하게 순환합니다.</p><p>• <strong>자금 유입</strong>: 전 증권사가 매일 마감 후 고객 예탁금 변동분을 정산해 한국증권금융에 100% 별도예치·신탁합니다.</p><p>• <strong>안전 운용</strong>: KSFC는 이 자금을 국공채·통안증권·우량 금융채 매입, 증권사 대상 환매조건부매매(RP)·증권담보대출, 신용거래 유통금융 재원 등으로 엄격한 리스크 한도 내에서 운용합니다.</p><p>• <strong>수익 환원 &amp; 위기 완충</strong>: 운용수익은 증권사를 거쳐 투자자의 예탁금 이용료로 돌아가며, 금융시장 경색 시에는 KSFC가 고유자금·예탁금 유동성 여력 및 한은·정책금융 연계를 바탕으로 우량 회사채·CP RP 매입 등 긴급 유동성을 증권업계에 신속 공급하여 증권사의 단기 유동성 경색이 투자자 인출 사태로 번지는 것을 사전에 차단합니다.</p></div></div></section>
+<section class="chapter" id="kr-p2-c7" data-search-section="true"><div class="chapter-head"><span class="ch-num">7.</span><h2>거래소 회원·결제회원 및 금융투자회사</h2></div><p>한국 주식·파생상품시장에서는 일반 개인이나 일반 법인이 KRX나 NXT 매칭엔진에 직접 주문을 제출할 수 없으며, 반드시 <strong>회원 자격을 보유한 금융투자회사(증권사)</strong>를 경유해야 합니다. 한국은 미국과 달리 대형·중소형 증권사 대부분이 거래소 매매회원과 청산결제회원 자격을 <strong>동시에 직접 보유</strong>하는 구조가 일반적입니다.</p>
+<h3>7.1 거래소 시장회원(KRX) 및 거래참가자(NXT)</h3>
+<ul class="rich-list"><li><strong>KRX 시장회원 (유가증권·코스닥·파생상품시장 회원)</strong>: 자본시장법상 투자매매업·투자중개업 인가를 받고 KRX 회원관리규정이 정한 자기자본·순자본비율(NCR)·전산설비 요건을 충족한 증권사가 가입합니다. 회원사는 매매체결 전산망(EXTURE 3.0)에 직접 접속해 위탁(Agency) 및 자기(Principal) 호가를 제출하며, KRX 시장감시위원회의 감리·징계 권한에 복종합니다.</li><li><strong>NXT 거래참가자</strong>: 넥스트레이드 업무규정에 따라 참가 계약을 체결한 증권사(2026년 기준 국내외 주요 리테일·기관 증권사 대다수 참여)입니다. NXT 체결 물량이 KRX CCP에서 통합 청산되므로, NXT 거래참가자는 반드시 <strong>KRX 결제회원 자격을 보유하거나 KRX 일반결제회원에게 청산을 위탁</strong>해야 합니다.</li></ul>
+<h3>7.2 청산결제회원 체계: 일반결제회원(GCM) vs. 자기결제회원(SCM) vs. 비결제회원</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 2-12 한국거래소(KRX CCP) 청산결제회원 유형 비교</div><table><thead><tr><th>구분</th><th>일반결제회원<br>(General Clearing Member)</th><th>자기결제회원<br>(Self-Clearing Member)</th><th>비결제회원 / 청산위탁자<br>(Non-Clearing Member)</th></tr></thead><tbody><tr><td>KRX CCP 직결 여부</td><td>직접 결제 참가 (Direct)</td><td>직접 결제 참가 (Direct)</td><td>간접 참가 (일반결제회원 경유)</td></tr><tr><td>청산 범위</td><td>자기 거래 + 자사 위탁고객 거래 + <strong>타 비결제회원(제3자) 위탁 청산 대행 가능</strong></td><td><strong>자기 거래 및 자사 위탁고객 거래에 한함</strong> (장외파생의 경우 자기분 한정)</td><td>직접 청산 불가 (일반결제회원과 청산위탁계약 체결)</td></tr><tr><td>재무·자본 요건</td><td>가장 엄격 (높은 자기자본·NCR·리스크 관리 체계 요구)</td><td>중간 수준 (자사 거래 리스크 감당 요건)</td><td>매매회원 또는 장외파생 위탁자 요건</td></tr><tr><td>공동기금·증거금</td><td>KRX에 직접 납부 (타사 위탁분 리스크 포함 산정)</td><td>KRX에 자사 거래 규모 비례 직접 납부</td><td>KRX 직접 납부 없음 (수탁 일반결제회원에 증거금 예치)</td></tr><tr><td>한국 시장 실무 현황</td><td>대형 종합금융투자사업자(미래에셋·한투·NH·KB·삼성·메리츠·신한·하나·키움 등)</td><td>중소형 증권사, 외국계 증권사 서울지점, 장외파생 자기청산 참가 은행</td><td>일부 소형 전문중개사·해외 장외파생 위탁기관 (미국처럼 Apex/Pershing 같은 대형 제3자 청산전문 분업 시장은 상대적으로 작음)</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">종합금융투자사업자(초대형 IB)와 프라임브로커리지(PBS)</span></div><div class="callout-body"><p>자본시장법은 자기자본 <strong>3조 원 이상</strong> 증권사를 <strong>종합금융투자사업자(종투사)</strong>로 지정해 기업신용공여와 헤지펀드 대상 <strong>전담중개업무(PBS; Prime Brokerage Services)</strong>를 허용하며, <strong>4조 원 이상</strong> 초대형 IB에는 발행어음(단기금융업무), <strong>8조 원 이상</strong>에는 종합투자계좌(IMA) 영위 자격을 부여합니다.</p><p>• PBS 전담 증권사는 사모펀드(헤지펀드)에 대해 ① 증권 대차(공매도 물량 조달), ② 신용공여(레버리지 자금), ③ 기관 주문집행(DMA·알고리즘·SOR), ④ 자산 보관·결제·리스크 리포팅을 원스톱으로 제공하는 한국형 프라임 브로커 역할을 수행합니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">증권사 재무건전성 규제 — 순자본비율(NCR)과 영업 리스크 한도</span></div><div class="callout-body"><p>미국의 SEC Net Capital Rule(Rule 15c3-1)에 대응하는 한국 증권사의 핵심 재무건전성 지표는 <strong>순자본비율(NCR; Net Capital Ratio)</strong>입니다.</p><p>• <strong>산식</strong>: <code>순자본비율(NCR) = (영업용순자본 - 총위험액) ÷ 업무단위별 필요유지자기자본 × 100%</code></p><p>• <strong>적기시정조치 기준</strong>: NCR이 <strong>100% 미만</strong>이면 경영개선권고, <strong>50% 미만</strong>이면 경영개선요구, <strong>0% 미만</strong>이면 경영개선명령 대상이 됩니다.</p><p>• 증권사가 부동산 PF 채무보증, ELS/DLS 자체 헤지, 신용공여(신용융자), 대형 자기매매(Prop) 포지션을 확대할수록 분자의 <strong>총위험액</strong>(시장위험 + 신용위험 + 운영위험)이 커져 NCR이 하락하므로, KRX 결제회원 자격 유지와 초대형 IB 업무 확장의 핵심 제약 조건으로 작동합니다.</p></div></div></section><div class="part-banner" id="kr-part3"><span class="part-kicker">파트 III.</span><h1>Order Flow (한국형 주문 흐름 및 미시구조)</h1><p>100% 공개 호가창(Lit Market) 기반의 개인 주문, 다크풀 없는 기관·외국인 대량집행, MM/LP·NSDS 공매도 흐름, 그리고 복수시장 통합시세·K-SOR 라우팅 메커니즘</p></div><section class="chapter" id="kr-p3-c1" data-search-section="true"><div class="chapter-head"><span class="ch-num">1.</span><h2>개인 투자자 주문 흐름 (Retail Flow)</h2></div><p>한국 주식시장의 미시구조를 미국과 근본적으로 갈라놓는 첫 번째 열쇠는 <strong>개인 투자자 주문(Retail Order Flow)의 압도적 비중과 100% 장내 공개 경합(Lit Market) 원칙</strong>입니다. 미국 주식시장에서는 리테일 브로커가 받은 개인 주문의 대부분이 도매 마켓메이커(Wholesaler: Citadel Securities, Virtu 등)로 넘어가 장외 내부화(Internalization)되며 PFOF(주문흐름대가)를 수취하는 반면, 한국에서는 <strong>PFOF와 도매상 장외 내부화가 법적으로 전면 금지</strong>되어 있습니다.</p>
+<h3>1.1 100% Lit Market 진입 구조와 호가창 생태계</h3>
+<p>한국 개인 투자자가 증권사 MTS·HTS에 매수·매도 주문을 입력하면, 주문은 증권사의 주문관리시스템(OMS)과 <strong>스마트 오더 라우터(SOR)</strong>를 거쳐 투자자 지시 또는 최선집행기준에 따라 <strong>KRX 또는 NXT의 공개 매칭엔진(Lit Order Book)</strong>으로 전량 제출됩니다. 국내 증시 거래대금에서 개인 투자자가 차지하는 비중은 유가증권시장(코스피) 약 45~55%, 코스닥시장 약 70~80%에 달할 정도로 글로벌 주요국 중 최상위권입니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 3-1 한국 리테일 주문 흐름의 구조적 양면성 (100% Lit 경합의 득과 실)</div><table><thead><tr><th>구분</th><th>한국 시장 (100% Lit 장내 경합)의 효과</th><th>미국 시장 (Wholesaler 내부화)과의 대비</th></tr></thead><tbody><tr><td>장점<br>(투명성·가격발견)</td><td>• 비정보성(Uninformed) 개인 주문이 공개 호가창에 그대로 유입되어 <strong>Lit 오더북의 독성(Toxicity)이 희석</strong>되고 10단계 호가창이 매우 두텁게 형성됨<br>• 모든 투자자가 동일한 공개 호가창에서 가격·시간 우선으로 공정 경합 → 이해상충(PFOF 논란) 원천 차단<br>• 개인·기관 구분 없이 실시간 체결 투명성 극대화</td><td>미국 Lit 거래소는 Clean Retail 물량을 도매상에 뺏겨 공개 호가창이 HFT·기관 간 &#x27;독성 오염&#x27; 압력에 노출되는 딜레마를 안고 있음</td></tr><tr><td>구조적 과제<br>(변동성·레버리지)</td><td>• 소형·테마주 중심으로 개인 단기 추격매수·쏠림이 집중되어 회전율과 장중 변동성이 높음<br>• <strong>신용융자·미수거래</strong> 비중이 높은 종목은 주가 급락 시 익일 시가단일가(<code>08:30~09:00</code>)에 <strong>하한가 반대매매 물량</strong>이 기계적으로 쏟아지며 연쇄 하방 충격을 유발<br>• 미국식 서브페니 내부화 가격개선(Price Improvement)은 부재 (단, 2025.3 중간가 호가로 0.5틱 개선 부분 구현)</td><td>미국 개인은 표면 수수료 0원 + NBBO 대비 서브페니 가격개선 혜택을 누리는 대신, 실질 비용 구조가 불투명하다는 비판을 받음</td></tr></tbody></table></div>
+<h3>1.2 국내 리테일 증권사의 수익모델 진화</h3>
+<p>PFOF가 없는 한국에서 증권사의 전통적 리테일 수익원은 <strong>위탁매매수수료(Brokerage Commission)</strong>였습니다. 그러나 비대면 계좌 개설과 모바일 MTS 경쟁 심화로 국내주식 위탁수수료가 유관기관 제비용 수준(0.003~0.015%대)까지 하락함에 따라, 국내 리테일 증권사의 수익 구조는 <strong>① 신용공여(신용융자·증권담보대출) 이자수익</strong>, <strong>② 미국 등 해외주식 위탁수수료 및 환전 스프레드</strong>, <strong>③ 한국증권금융 별도예치 운용수익과 고객 지급 예탁금 이용료 간 스프레드</strong>, <strong>④ 자산관리(WM·연금·ISA·ETF·채권 리테일 판매)</strong>로 급격히 다각화되었습니다.</p>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">신용융자·미수거래 반대매매가 한국 시가단일가(08:30~09:00)에 미치는 미시구조적 충격</span></div><div class="callout-body"><p>한국 주식시장은 개인 투자자의 신용융자 및 위탁증거금 미수거래(현행 T+2 결제일 전까지 결제대금 미납 시) 비중이 높아, 급락장에서는 <strong>기계적 반대매매(Forced Liquidation)</strong>가 독특한 장 초반 수급 패턴을 만듭니다.</p><p>• <strong>작동 흐름</strong>: 주가 하락으로 신용담보유지비율(증권사별 통상 140%)이 깨지거나 미수금이 발생하면, 투자자가 지정 기한 내 추가 증거금을 입금하지 않을 경우 증권사 전산 시스템이 익영업일 <strong><code>08:30~09:00</code> KRX 시가단일가</strong>에 <strong>전일 종가 대비 하한가(-30%) 또는 시장가 매도 주문</strong>을 기계적으로 일괄 제출합니다.</p><p>• <strong>시장 영향</strong>: 반대매매 물량이 집중된 중소형주는 시초가가 과도하게 갭하락(Overshooting)한 뒤 <code>09:00</code> 개장 직후 저가 매수세가 유입되며 반등하는 패턴이 빈번히 관찰됩니다. 향후 <strong>2028년 T+1 결제주기 단축</strong>이 시행되면 미수금 납입 기한과 반대매매 시점 역시 하루 앞당겨지므로, 유관기관은 매도대금담보대출 등 연착륙 보완책을 병행 설계 중입니다.</p></div></div></section>
+<section class="chapter" id="kr-p3-c2" data-search-section="true"><div class="chapter-head"><span class="ch-num">2.</span><h2>기관 및 외국인 투자자 주문 흐름 (Institutional &amp; Foreign Flow)</h2></div><p>한국 주식시장의 가격 추세와 대형주 수급을 주도하는 양대 축은 <strong>국내 기관투자자</strong>(국민연금 등 연기금, 자산운용사[투신·사모], 보험, 은행, 금융투자[증권사])와 <strong>외국인 투자자</strong>(글로벌 패시브 인덱스 펀드, 국부펀드·액티브 롱온리, 글로벌 헤지펀드 및 퀀트·HFT)입니다. 특히 코스피 시가총액의 약 30% 이상을 보유한 외국인 투자자는 글로벌 매크로·환율(원/달러)·반도체 사이클·미국 증시 야간 흐름을 즉각 한국 시장에 전파하는 핵심 가격발견 주체입니다.</p>
+<h3>2.1 다크풀(Dark Pool) 없는 한국에서의 대량주문(Parent Order) 집행 전략</h3>
+<p>미국 기관투자자는 수십만 주 규모의 모주문(Parent Order)을 집행할 때 정보 누출(Information Leakage)을 막기 위해 먼저 기관 전용 다크풀(Liquidnet, BIDS, UBS ATS 등)에서 비공개 중간가 매칭(Dark-First Routing)을 시도합니다. 반면 <strong>한국은 KRX와 NXT 모두 100% Lit 시장이며 비공개 다크풀이 허용되지 않으므로</strong>, 국내외 기관과 글로벌 브로커리지(Sell-Side) 데스크는 다음 4가지 경로를 조합해 시장 충격(Market Impact)과 슬리피지를 통제합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 3-2 다크풀 부재 환경에서 한국 기관·외국인의 대량주문 집행 경로</div><table><thead><tr><th>집행 경로</th><th>작동 메커니즘</th><th>활용 목적 및 특징</th></tr></thead><tbody><tr><td>① 장중 실행 알고리즘<br>(VWAP · TWAP · POV · IS)</td><td>대량 모주문을 수백~수천 개의 소액 자주문(Child Order)으로 분할해 정규장(<code>09:00~15:20</code>) 동안 KRX·NXT 양 시장에 분산 집행</td><td>• 한국 주식시장의 거래량 곡선(개장 30분·종가단일가 집중)에 맞춘 K-VWAP 및 랜덤화 TWAP 활용<br>• 2025년 이후 KRX·NXT 중간가 호가를 활용해 1틱 스프레드 내 비용 절감 병행</td></tr><tr><td>② 시간외 대량매매 &amp;<br>바스켓매매 (KRX · NXT)</td><td>• <strong>KRX 대량매매</strong>: 당사자 간 가격·수량 사전 협의 후 장전(<code>08:00~09:00</code>)·장중(<code>09:00~15:30</code>)·장후(<code>15:40~18:00</code>) 거래소 신고 체결 (가격제한폭 또는 직전가 일정 범위 내)<br>• <strong>KRX 바스켓매매</strong>: 5종목 이상·합계 10억 원 이상 포트폴리오 일괄 체결<br>• <strong>NXT 대량·바스켓매매</strong>: 정규장 시간대(<code>08:00~18:00</code>) 복수시장 대량 협의 체결 제공</td><td>• 장내 공개 오더북을 건드리지 않고 대규모 블록 물량을 소화하는 <strong>한국형 대체 크로싱(Crossing)</strong> 창구<br>• 체결 내역은 거래소 정규 거래로 기록·청산(KRX CCP)되나 사전 호가 노출에 따른 충격 회피 가능</td></tr><tr><td>③ 종가 단일가 집중<br>(Passive &amp; Benchmark)</td><td>KOSPI 200·KOSDAQ 150·MSCI Korea·FTSE 패시브 펀드 및 ETF AP가 공식 종가와 추적오차(Tracking Error) 0을 맞추기 위해 <code>15:20~15:30</code> KRX 종가 단일가에 집중 제출</td><td>• 특히 <strong>MSCI 리밸런싱일(2·5·8·11월 말)</strong>과 <strong>선물·옵션 동시만기일(3·6·9·12월 둘째 목요일)</strong> 종가 단일가 10분간 당일 전체 거래대금의 15~30% 이상이 일시에 체결되기도 함</td></tr><tr><td>④ 장외 블록딜<br>(After-Hours Block Deal)</td><td>최대주주·PEF·기관의 대규모 지분 매각 시 글로벌·국내 IB가 장 마감 후 수요예측(Book-building)으로 기관 투자자에 할인 배정 → 익일 개장 전 시간외 대량매매로 신고 체결</td><td>• 발행주식수 수 %에 달하는 초대형 지분 매각 시 장중 폭락을 막기 위한 표준 IB 유통 기법</td></tr></tbody></table></div>
+<h3>2.2 프로그램매매(차익·비차익)와 현·선물 베이시스 흐름</h3>
+<p>한국 자본시장은 <strong>KOSPI 200 선물·옵션</strong>의 유동성이 세계 최상위권이어서 현물 주식시장과 파생상품시장 간의 실시간 연동성이 극도로 높습니다. 거래소 규정상 프로그램매매는 크게 두 가지로 집계·공표됩니다.</p>
+<ul class="rich-list"><li><strong>지수차익거래 (Index Arbitrage)</strong>: KOSPI 200 선물 가격과 이론가격(현물지수 + 이자비용 - 배당) 간의 괴리(<strong>베이시스, Basis</strong>)가 거래비용 이상으로 벌어질 때, 고평가된 쪽을 매도하고 저평가된 쪽을 매수하는 무위험 차익 흐름입니다. (선물 고평가[콘탱고] → 선물 매도 + 현물 바스켓 매수[&#x27;매수차익거래&#x27;]; 선물 저평가[백워데이션] → 선물 매수 + 현물 바스켓 매도[&#x27;매도차익거래&#x27;]). 단, 현물 매도 시 증권거래세(0.20%) 부담 때문에 우정사업본부 등 면제 주체나 ETF·선물 연동 헤지 전략의 비중 변화에 따라 차익거래 강도가 민감하게 달라집니다.</li><li><strong>비차익거래 (Non-Arbitrage Basket Trading)</strong>: 선물 포지션과 무관하게 KOSPI 200 구성종목 중 <strong>15종목 이상</strong>을 하나의 바스켓으로 묶어 일괄 주문하는 흐름입니다. 글로벌 패시브 자금의 한국 증시(MSCI Korea / EWY ETF 등) 순유입·순유출과 국민연금·국내 인덱스 펀드의 자산배분 리밸런싱이 대부분 비차익 프로그램매매 형태로 유입되어 코스피 지수 방향성을 강하게 견인합니다.</li></ul>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">글로벌 24시간 가격 전이 사슬 — 미국 야간시장에서 한국 KRX 시가까지</span></div><div class="callout-body"><p>한국은 수출·반도체 비중이 높고 외국인 지분율이 커서, 밤사이 해외 시장 정보가 24시간 연속적으로 국내 자산 가격에 반영되는 다단계 전이 사슬을 가집니다.</p><p>1. <strong>미국 정규장 (<code>23:30~06:00 KST</code>, 서머타임 <code>22:30~05:00</code>)</strong>: Nasdaq·필라델피아 반도체지수(SOX)·MSCI Korea ETF(<code>EWY</code>)·원/달러 NDF 등락 발생</p><p>2. <strong>KRX 파생 자체 야간시장 (<code>18:00~익일 06:00 KST</code>) &amp; 서울 외환시장 연장(<code>~02:00 KST</code>)</strong>: 밤사이 글로벌 뉴스를 <strong>KOSPI 200 야간선물·옵션·USD 선물</strong>과 원/달러 환율이 실시간 1차 가격발견</p><p>3. <strong>NXT 프리마켓 (<code>08:00~08:50 KST</code>)</strong>: 현물 주식 중 주요 600~700여 대형주가 야간선물과 미 증시 마감 결과를 반영해 국내 현물 최초 실시간 체결 개시</p><p>4. <strong>KRX 시가 단일가 (<code>08:30~09:00 KST</code>)</strong>: 국내외 기관·외국인·개인 수급과 NXT 프리마켓 가격 신호가 총결집하여 <code>09:00</code> 공식 시가 확정 → <code>09:00:30</code> KRX·NXT 동시 메인 경쟁 돌입!</p></div></div></section>
+<section class="chapter" id="kr-p3-c3" data-search-section="true"><div class="chapter-head"><span class="ch-num">3.</span><h2>시장조성자(MM)·유동성공급자(LP) 및 알고리즘·공매도 흐름</h2></div><h3>3.1 KRX 공식 시장조성자(MM) vs. 유동성공급자(LP) 제도</h3>
+<p>미국 정규거래소가 DMM·SLP·QMM에게 최고 등급의 Maker 리베이트(현금 환급)를 지급해 기저 유동성을 확보하는 것과 달리, 리베이트 환급 모델이 없는 한국은 거래소와의 공식 계약과 <strong>수수료 감면·조세특례(일정 요건 증권거래세 면제)</strong>를 인센티브로 제공하는 <strong>시장조성자(MM)</strong> 및 <strong>유동성공급자(LP)</strong> 제도를 운영합니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 3-3 한국거래소(KRX) 시장조성자(MM) vs. 유동성공급자(LP) 제도 비교</div><table><thead><tr><th>구분</th><th>시장조성자 (MM: Market Maker)</th><th>유동성공급자 (LP: Liquidity Provider)</th></tr></thead><tbody><tr><td>계약 당사자</td><td><strong>한국거래소(KRX)</strong> ↔ 회원사(증권사) 직접 계약</td><td><strong>발행인(자산운용사·상장법인 등)</strong> ↔ 회원사(증권사) 계약 (KRX 신고)</td></tr><tr><td>주요 대상 상품</td><td>주식(저유동성 종목 위주), 주가지수·주식·금리·통화 파생상품(주간 및 자체 야간시장 포함)</td><td><strong>ETF · ETN · ELW</strong>(의무 LP 지정), 저유동성 상장주식</td></tr><tr><td>호가 의무</td><td>정규장 동안 규정된 최대 호가스프레드 이내에서 <strong>지속적 양방향(매수·매도) 호가</strong> 제시 (의무이행률 평가)</td><td>ETF/ETN의 실시간 순자산가치(<strong>iNAV</strong>)를 기준으로 규정된 호가스프레드 비율 이내 양방향 호가 의무 공급 (단, 시가·종가 단일가 등 일부 예외 구간 존재)</td></tr><tr><td>인센티브 및 헤지</td><td>• KRX 매매수수료 면제·감면 및 성과평가 대가 지급<br>• 요건 충족 저유동성 주식·파생 헤지 목적 매도 시 조세특례제한법상 증권거래세 면제 특례 (대형주·일정 한도 제외 등 엄격 통제)</td><td>• ETF/ETN은 증권거래세 비과세 → LP가 주식 바스켓·선물로 실시간 델타 헤지하며 설정·환매(AP 기능 겸임) 차익 수취<br>• 발행인으로부터 LP 보수 수취</td></tr></tbody></table></div>
+<h3>3.2 알고리즘·초단타(HFT) 환경 및 사전 리스크 통제</h3>
+<p>한국 주식시장은 0.20%의 증권거래세와 Maker 리베이트 부재로 인해 미국식 현물 주식 초단타 리베이트 채굴(Rebate Farming)은 구조적으로 제한됩니다. 대신 한국에서의 고빈도·알고리즘 트레이딩(HFT/Quant)은 <strong>① 거래세가 없는 KOSPI 200 선물·옵션 및 위클리 옵션</strong>, <strong>② ETF LP·차익거래</strong>, <strong>③ KRX–NXT 복수시장 간 단기 가격 괴리 차익거래</strong>, <strong>④ 기관 실행 알고리즘(DMA)</strong>을 중심으로 고도화되어 있습니다.</p>
+<ul class="rich-list"><li><strong>EXTURE 3.0 매칭엔진과 DMA (Direct Market Access)</strong>: KRX는 차세대 매매체결시스템 <strong>EXTURE 3.0</strong>을 통해 초당 수십만 건 이상의 주문을 마이크로초~밀리초 단위로 처리합니다. 외국계 퀀트·헤지펀드와 국내 기관은 회원 증권사가 제공하는 <strong>DMA(직접시장접속)</strong> 전용 회선을 통해 주문 지연을 최소화하되, 모든 DMA 주문은 반드시 회원 증권사의 <strong>사전 주문 리스크 검증(Pre-Trade Risk Control)</strong> 필터(주문수량·금액 상한, 가격괴리 제한, 신용/증거금 한도, 중복주문 차단)를 통과해야만 거래소로 전송됩니다.</li><li><strong>호가 폭주 방지 및 킬스위치 (Kill Switch)</strong>: 알고리즘 오작동으로 인한 대량 착오주문(Fat Finger)과 시스템 마비를 막기 위해, KRX는 초당 호가건수 제한(Throttle), 단일 주문 최대 수량·금액 제한, 그리고 이상 주문 폭주 시 회원사 또는 거래소가 해당 계좌·회선의 미체결 호가를 일괄 취소하고 신규 호가를 즉각 차단하는 <strong>킬스위치(Kill Switch)</strong> 제도를 운영합니다.</li></ul>
+<h3>3.3 공매도 주문 흐름과 중앙점검시스템(NSDS) 검증 파이프라인</h3>
+<p>2025년 3월 31일 공매도 전면 재개 이후, 한국의 모든 기관·외국인 공매도 주문은 세계에서 가장 정교한 <strong>2단계 전산 통제(기관 자체 잔고관리시스템 + KRX NSDS)</strong>를 거쳐 집행·검증됩니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 3-4 한국 공매도 주문의 4단계 생애주기 및 NSDS 검증 흐름</div><table><thead><tr><th>단계</th><th>처리 주체</th><th>실행 및 통제 내용</th></tr></thead><tbody><tr><td>1단계<br>사전 차입 확보</td><td>기관·외국인(대차)<br>개인(KSFC 대주)</td><td>• KSD·KSFC·증권사 대차중개망을 통해 결제일 인도 가능한 주식을 사전에 확정 차입<br>• 상환기간 기본 <strong>90일(연장 포함 최장 12개월)</strong>, 담보비율 <strong>105% 이상</strong> 통일 적용</td></tr><tr><td>2단계<br>자체 잔고 실시간 차단</td><td>기관 내 잔고관리시스템<br>+ 수탁 증권사 확인</td><td>• 기관은 법인 내 독립 거래단위별로 보유잔고 + 차입잔고 - 매도주문 = <strong>매도가능잔고</strong>를 실시간 산출<br>• 잔고를 초과하는 매도 주문(무차입 공매도)은 거래소로 전송되기 전에 기관 내부 시스템에서 1차 원천 차단</td></tr><tr><td>3단계<br>장내 집행 (업틱룰)</td><td>KRX / NXT 매칭엔진</td><td>• 공매도 표시(Flag)를 부착해 제출; <strong>업틱룰(Uptick Rule)</strong> 적용으로 직전 체결가 이하 매도호가 제출 원칙 금지<br>• 공매도 급증 + 주가 급락 요건 충족 시 익영업일 <strong>공매도 과열종목</strong> 지정(공매도 1일 금지)</td></tr><tr><td>4단계<br>T+2일 전수 대조 검증</td><td><strong>KRX NSDS</strong><br>(중앙점검시스템)</td><td>• 모든 공매도 법인은 매매 후 <strong>T+2일</strong>까지 일별 잔고·대차 변동 내역을 KRX NSDS에 의무 보고<br>• NSDS가 거래소(KRX·NXT) 매매체결 데이터와 기관 잔고 데이터를 시간순으로 전수 대조하여 무차입 공매도 의심 거래를 자동 추출 → 시장감시·금감원 조사 즉시 연계</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">ETF/ETN 유동성공급자(LP)의 역할과 KRX 애프터마켓에서 ETF가 제외된 구조적 이유</span></div><div class="callout-body"><p>ETF는 펀드의 순자산가치(NAV)를 주식처럼 실시간 거래하는 상품이므로, 시장가격이 실시간 추정순자산가치(<strong>iNAV</strong>)에서 크게 벗어나지 않도록 <strong>지정참가회사(AP) 겸 유동성공급자(LP)</strong>가 매수·매도 양방향 호가를 촘촘히 공급해야 합니다.</p><p>• <strong>LP의 헤지 원리</strong>: 투자자가 삼성전자·SK하이닉스 등을 담은 KODEX 200 ETF를 LP의 매도호가로 매수하면, LP는 즉시 KOSPI 200 선물 매수 또는 현물 바스켓 매수로 델타 리스크를 헤지하고, 수량이 쌓이면 자산운용사와 ETF 설정(Creation)·환매(Redemption)를 통해 재고를 정산합니다.</p><p>• <strong>왜 2026년 9월 신설 KRX 애프터마켓(<code>16:00~20:00</code>)에서 ETF·ETN이 제외되었는가?</strong>: 저녁 4시~8시에는 현물 채권·해외 기초지수·파생 주간장(<code>15:45</code> 종료, 야간장 <code>18:00</code> 개장 사이 공백)의 실시간 헤지 수단이 불완전하고 LP의 의무호가 공급이 중단됩니다. LP가 빠진 얇은 야간 호가창에서 ETF 거래를 허용할 경우 iNAV 대비 10~20% 이상 괴리된 비정상 체결(괴리율 폭등)로 개인 투자자 피해가 발생할 우려가 커서 ETF·ETN은 애프터마켓 대상에서 제외되었습니다.</p></div></div></section>
+<section class="chapter" id="kr-p3-c4" data-search-section="true"><div class="chapter-head"><span class="ch-num">4.</span><h2>복수시장 통합시세·최선집행의무 및 K-SOR</h2></div><p>2025년 3월 넥스트레이드(NXT) 개장과 2026년 9월 KRX 애프터마켓 신설로, 한국 주식 투자자의 주문은 정규장(<code>09:00:30~15:20</code>)뿐만 아니라 저녁 애프터마켓(<code>16:00~20:00</code>)에서도 <strong>KRX와 NXT 두 공개 시장이 실시간으로 경합</strong>하는 환경에 놓이게 되었습니다. 미국이 법정 공적 SIP(NBBO)와 기계적 Rule 611(Trade-through 금지·ISO·Price Display Sliding)로 복수시장을 묶었다면, 한국은 <strong>증권사 중심의 통합시세 수신 + 자본시장법 제68조 최선집행의무 + K-SOR(스마트 오더 라우팅)</strong> 조합으로 복수시장의 정합성을 구현합니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국 복수시장 통합시세 및 K-SOR 최선집행 라우팅 흐름">
+  <defs>
+    <marker id="sor-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="292" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">자본시장법 제68조 최선집행의무 기반 K-SOR 주문 라우팅 의사결정 흐름</text>
+
+  <!-- Step 1 -->
+  <rect x="22" y="106" width="126" height="80" rx="10" fill="#0e1e38"/>
+  <text x="85" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">고객 주문 유입</text>
+  <text x="85" y="153" text-anchor="middle" font-size="9.8" fill="#cbd5e1">MTS / HTS / DMA</text>
+  <text x="85" y="170" text-anchor="middle" font-size="9.5" fill="#93c5fd">통합호가창 참조</text>
+
+  <line x1="148" y1="146" x2="178" y2="146" stroke="#334155" stroke-width="1.7" marker-end="url(#sor-arr)"/>
+
+  <!-- Step 2: Check Investor Instruction -->
+  <rect x="182" y="52" width="166" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="265" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">① 투자자 별도 지시?</text>
+  <text x="265" y="90" text-anchor="middle" font-size="9.6" fill="#78350f">KRX 지정 / NXT 지정 시</text>
+  <text x="265" y="103" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45309">→ 지시 시장 최우선 직행</text>
+
+  <rect x="182" y="122" width="166" height="154" rx="9" fill="#ffffff" stroke="#2459de" stroke-width="1.5"/>
+  <text x="265" y="143" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">② K-SOR 자동 판단</text>
+  <text x="265" y="160" text-anchor="middle" font-size="9.5" fill="#475569">KRX·NXT 10단계 통합호가</text>
+  <text x="265" y="174" text-anchor="middle" font-size="9.5" fill="#475569">+ 거래시간/VI 상태 실시간 확인</text>
+  <line x1="194" y1="184" x2="336" y2="184" stroke="#cbd5e1"/>
+  <text x="194" y="201" font-size="9.8" font-weight="700" fill="#065f46">• 시가/종가 단일가 중</text>
+  <text x="202" y="215" font-size="9.4" fill="#475569">→ KRX 단독 전송</text>
+  <text x="194" y="233" font-size="9.8" font-weight="700" fill="#9a3412">• 일방 시장 VI 발동 시</text>
+  <text x="202" y="247" font-size="9.4" fill="#475569">→ 정상 접속시장 자동 우회</text>
+  <text x="194" y="264" font-size="9.5" fill="#2563eb">• 양 시장 VI → 빠른 해제 우선</text>
+
+  <line x1="348" y1="158" x2="386" y2="112" stroke="#334155" stroke-width="1.6" marker-end="url(#sor-arr)"/>
+  <line x1="348" y1="210" x2="386" y2="222" stroke="#334155" stroke-width="1.6" marker-end="url(#sor-arr)"/>
+
+  <!-- Step 3: Taker vs Maker -->
+  <rect x="390" y="54" width="212" height="106" rx="9" fill="#eff6ff" stroke="#2459de" stroke-width="1.4"/>
+  <text x="496" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">Taker 주문 (즉시 체결)</text>
+  <text x="404" y="94" font-size="9.8" font-weight="700" fill="#1e3a8a">• 기준: 총비용(매수) / 총대가(매도)</text>
+  <text x="404" y="110" font-size="9.6" fill="#334155">  (가격×수량 ± 수수료·제비용)</text>
+  <text x="404" y="127" font-size="9.8" fill="#1e3a8a">• 최유리 가격 시장 우선 소진</text>
+  <text x="404" y="144" font-size="9.8" font-weight="700" fill="#2563eb">• 잔량 부족 시 KRX·NXT 분할(Split)</text>
+
+  <rect x="390" y="172" width="212" height="104" rx="9" fill="#ecfdf5" stroke="#087b6b" stroke-width="1.4"/>
+  <text x="496" y="193" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Maker 주문 (호가창 대기)</text>
+  <text x="404" y="212" font-size="9.8" font-weight="700" fill="#064e3b">• 기준: 매매체결 가능성 최우선</text>
+  <text x="404" y="229" font-size="9.6" fill="#334155">  호가 잔량 · 유동성 깊이 · 거래비중</text>
+  <text x="404" y="246" font-size="9.8" fill="#064e3b">• 중간가 호가 시 0.5틱 개선 평가</text>
+  <text x="404" y="263" font-size="9.6" font-weight="700" fill="#047857">• 3개월마다 기준 적정성 정기점검</text>
+
+  <!-- Step 4: Venues -->
+  <line x1="602" y1="106" x2="640" y2="106" stroke="#334155" stroke-width="1.6" marker-end="url(#sor-arr)"/>
+  <line x1="602" y1="224" x2="640" y2="224" stroke="#334155" stroke-width="1.6" marker-end="url(#sor-arr)"/>
+  <line x1="602" y1="130" x2="640" y2="195" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#sor-arr)"/>
+  <line x1="602" y1="198" x2="640" y2="132" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#sor-arr)"/>
+
+  <rect x="644" y="64" width="152" height="90" rx="10" fill="#087b6b"/>
+  <text x="720" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">KRX</text>
+  <text x="720" y="112" text-anchor="middle" font-size="10" fill="#d1fae5">정규장 · 시/종가 단일가</text>
+  <text x="720" y="128" text-anchor="middle" font-size="10" fill="#d1fae5">애프터마켓 (16~20시)</text>
+  <text x="720" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fef08a">전 종목 · 최대 유동성</text>
+
+  <rect x="644" y="176" width="152" height="90" rx="10" fill="#2459de"/>
+  <text x="720" y="204" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">NXT (ATS)</text>
+  <text x="720" y="224" text-anchor="middle" font-size="10" fill="#dbeafe">프리(08:00)·메인·애프터</text>
+  <text x="720" y="240" text-anchor="middle" font-size="10" fill="#dbeafe">600~700여 주요 종목</text>
+  <text x="720" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fef08a">수수료 20~40% 절감</text>
+</svg>
+<figcaption>그림 3-1 한국 복수시장(KRX · NXT) 통합시세 및 K-SOR 최선집행 라우팅 의사결정 흐름</figcaption></figure>
+<h3>4.1 한국형 통합시세의 작동 구조 (법정 SIP 부재와 코스콤/자체 조립)</h3>
+<p>한국에는 미국 Reg NMS Rule 603처럼 법적으로 단일 공식 NBBO를 독점 산출·배포하는 공적 SIP 기구가 없습니다. 대신 <strong>① 코스콤(Koscom)이 KRX와 NXT 시세를 동시 수신·정규화해 분배하는 &#x27;코스콤 통합시세&#x27;</strong>, 또는 <strong>② 대형 증권사가 KRX EXTURE 3.0 피드와 NXT 피드를 각각 전용선으로 직접 수신해 자체 Ticker Plant에서 조립하는 &#x27;자체 통합호가창&#x27;</strong> 방식을 사용합니다.</p>
+<p>통합호가창은 KRX의 10단계 매수·매도 호가와 NXT의 10단계 매수·매도 호가를 가격대별로 실시간 병합하여 표시합니다. 예컨대 특정 종목의 최우선 매도호가가 KRX에서는 70,100원(500주), NXT에서는 70,000원(300주)이라면, 통합호가창 최우선 매도호가는 <strong>70,000원(300주, NXT)</strong>으로 표시되고 차순위 호가로 <strong>70,100원(500주, KRX)</strong>이 정렬됩니다.</p>
+<h3>4.2 K-SOR의 주문 유형별 라우팅 로직 (Taker vs. Maker · 분할·VI 우회)</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 3-5 한국 증권사 SOR(K-SOR 등)의 상황별 주문 배분 로직</div><table><thead><tr><th>주문 상황 / 유형</th><th>최선집행 핵심 판단 기준</th><th>SOR 실제 라우팅 처리 방식</th></tr></thead><tbody><tr><td>투자자 별도 지시<br>(KRX 지정 / NXT 지정)</td><td><strong>투자자 지시 최우선</strong> (자본시장법 제68조)</td><td>최선집행 자동배분을 건너뛰고 투자자가 지정한 거래소(KRX 또는 NXT)로 100% 직행 전송</td></tr><tr><td>Taker 주문<br>(시장가, 상대 최우선호가와 즉시 체결 가능한 지정가)</td><td><strong>총비용(매수) 최소화</strong> /<br><strong>총대가(매도) 최대화</strong><br>(가격 + 거래소 수수료·제비용 합산 비교)</td><td>• KRX·NXT 통합호가창에서 총비용/총대가가 유리한 호가부터 순차 소진<br>• 한 시장 잔량이 부족하면 <strong>KRX와 NXT로 동시 분할(Split) 전송</strong><br>• <em>주의</em>: 두 시장 호가가 동일 가격(예: 70,000원)이면 통상 수수료율이 낮은 NXT(0.00182%)가 KRX 기본요율(0.0023%) 대비 총비용에서 유리하게 평가됨(단, 증권사별 고객 수수료 적용 정책에 따라 상이)</td></tr><tr><td>Maker 주문<br>(즉시 체결 불가, 호가창 대기 지정가)</td><td><strong>매매체결 가능성(Fill Probability)</strong> 최우선</td><td>• 대기 잔량 규모, 직전 체결 빈도·거래대금 비중, 호가 스프레드 등을 반영한 증권사별 최선집행 산식에 따라 체결 확률이 높은 시장으로 전송 (예: 유동성 깊이가 큰 KRX 또는 단기 체결회전이 활발한 NXT 배분)</td></tr><tr><td>중간가 호가 /<br>스톱지정가 호가</td><td>양 시장 동시 지원 (2025.3.4~)</td><td>• 최우선 매수·매도 호가의 산술평균(중간가)이 0.5틱 단위로 유리하게 형성된 시장 및 체결 가능성을 비교해 라우팅</td></tr><tr><td>일방 또는 양 시장<br>VI(변동성완화장치) 발동 시</td><td>연속매매 가능성 및 재개 시점 우선</td><td>• <strong>한 시장(예: KRX)만 VI 발동 시</strong>: 정상 접속매매가 진행 중인 타 시장(NXT)으로 자동 우회 배분<br>• <strong>양 시장 모두 VI 발동 시</strong>: VI 해제 예정 시각이 더 빠른 시장으로 우선 집행<br>• <strong>KRX 시가(<code>08:30~09:00</code>)·종가(<code>15:20~15:30</code>) 단일가 중</strong>: NXT 매매 중단 → KRX로 단일 전송</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">Rule 611(미국)이 없는 한국에서 KRX와 NXT 가격이 왜 크게 벌어지지 않는가?</span></div><div class="callout-body"><p>미국에서는 Rule 611이 거래소 엔진 차원에서 타 시장 보호호가보다 불리한 체결(Trade-through)을 법적으로 금지합니다. 반면 한국에서는 KRX 매칭엔진이 NXT 호가를 강제로 체크하거나 NXT로 주문을 자동 재라우팅하지 않습니다. 그럼에도 정규장 중 KRX와 NXT의 가격이 거의 0~1틱 이내로 밀착 유지되는 이유는 3가지 시장 메커니즘 덕분입니다.</p><p>1. <strong>증권사 SOR의 실시간 가격비교</strong>: 대다수 리테일·기관 주문이 증권사 SOR을 거치므로, 어느 한 시장에 더 싼 매도호가나 더 비싼 매수호가가 뜨는 순간 즉시 그 시장으로 Taker 주문이 쏠려 가격 격차를 소진합니다.</p><p>2. <strong>다중시장 차익거래자 및 MM/LP</strong>: KRX와 NXT 양쪽 시세를 직접 수신하는 증권사 자기매매 데스크와 알고리즘 차익거래자가 양 시장 간 1~2틱 이상 괴리가 발생하면 저가 시장 매수·고가 시장 매도(또는 기존 보유물량 교차 청산)로 즉각 스프레드를 닫습니다.</p><p>3. <strong>단, 야간 애프터마켓(<code>16:00~20:00</code>)과 저유동성 구간 주의</strong>: 정규장 대비 유동성이 얇은 저녁 시간대나 특정 종목에 투자자가 &#x27;단일 시장 지정&#x27; 주문을 대량 제출할 경우 순간적인 KRX–NXT 간 가격 괴리가 발생할 수 있으므로, 투자자는 통합호가창과 SOR 활성화 여부를 반드시 확인해야 합니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[수치 시뮬레이션] K-SOR의 복수시장(KRX · NXT) Taker 분할(Split) 라우팅 예시</span></div><div class="callout-body"><p>정규장 <code>10:30</code> 기준, 특정 종목(호가단위 100원)의 KRX와 NXT 매도 호가창이 아래와 같을 때, 고객이 <strong>70,100원 이하 지정가 매수 1,000주</strong> (Taker 주문, 시장 미지정)를 제출했다고 가정합니다. (수수료율 가정: KRX 기본 0.0023%, NXT Taker 0.00182%, 증권사 유관기관 제비용 실비 반영 기준)</p><p>• <strong>KRX 매도 호가창</strong>: <code>70,000원 (300주)</code> / <code>70,100원 (600주)</code></p><p>• <strong>NXT 매도 호가창</strong>: <code>70,000원 (400주)</code> / <code>70,100원 (500주)</code></p><p><strong>K-SOR 총비용 비교 및 자동 분할 집행 결과</strong>:</p><p>1. <strong>1순위 — <code>70,000원</code> NXT 400주 배분</strong>: 동일 70,000원 중 Taker 수수료가 낮은 NXT(주당 총비용 <code>70,001.27원</code>)가 KRX(<code>70,001.61원</code>)보다 유리하므로 NXT 400주를 최우선 소진합니다.</p><p>2. <strong>2순위 — <code>70,000원</code> KRX 300주 배분</strong>: 70,000원 남은 물량인 KRX 300주를 즉시 소진합니다. (누적 700주 체결, 잔여 300주)</p><p>3. <strong>3순위 — <code>70,100원</code> NXT 300주 배분</strong>: 잔여 300주에 대해 70,100원 호가 중 수수료가 낮은 NXT로 300주를 전송해 총 1,000주 전량 즉시 체결을 완료합니다.</p><p>→ 만약 고객이 KRX 단일 시장만 지정했다면 <code>70,000원 300주 + 70,100원 600주(900주만 체결, 100주 미체결 대기)</code>에 그쳤을 주문이, <strong>K-SOR 복수시장 분할 라우팅</strong>을 통해 <code>70,000원 700주 + 70,100원 300주</code>로 전량 체결되며 가격·수수료 양면에서 실질적 최선집행을 달성하게 됩니다.</p></div></div></section><div class="part-banner" id="kr-part4"><span class="part-kicker">파트 IV.</span><h1>주요 Trading Rule</h1><p>2026년 12월 현행 12시간 복수시장 세션(KRX 애프터마켓·NXT·파생야간), 계단식 호가단위와 중간가·스톱지정가 호가, 다층 가격안정화(±30%·CB·사이드카·VI), 시가·종가 단일가 경매와 임의종료</p></div><section class="chapter" id="kr-p4-c1" data-search-section="true"><div class="chapter-head"><span class="ch-num">1.</span><h2>거래시간 및 복수시장 세션 구조 (12시간 체제)</h2></div><p>2025년 3월 4일 대체거래소 <strong>넥스트레이드(NXT)</strong> 개장과 <strong>2026년 9월 14일 한국거래소(KRX) 애프터마켓 신설</strong>(기존 10분 단위 시간외단일가 폐지)로, 대한민국 주식시장은 평일 <strong>오전 8시부터 오후 8시까지 하루 12시간 실시간 거래 체제</strong>로 완전히 재편되었습니다. 또한 파생상품시장은 <strong>2025년 6월 9일 KRX 자체 야간거래(<code>18:00~익일 06:00</code>)</strong> 개장으로 주간(<code>08:45~15:45</code>)과 합산해 하루 19시간 글로벌 실시간 헤지 인프라를 구축했습니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026년 12월 한국 주식 12시간 복수시장 및 파생 야간시장 타임라인">
+  <rect x="4" y="4" width="812" height="262" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">2026년 12월 현행 한국 자본시장 거래시간 타임라인 (KST · 12시간 주식 + 19시간 파생)</text>
+
+  <!-- Time axis labels (08:00 to 20:00 -> x=110 to x=770, 55px per hour) -->
+  <line x1="110" y1="54" x2="770" y2="54" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="110" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">08:00</text>
+  <text x="165" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">09:00</text>
+  <text x="275" y="49" text-anchor="middle" font-size="10" fill="#64748b">11:00</text>
+  <text x="385" y="49" text-anchor="middle" font-size="10" fill="#64748b">13:00</text>
+  <text x="495" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">15:00</text>
+  <text x="522" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">15:30</text>
+  <text x="550" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#087b6b">16:00</text>
+  <text x="660" y="49" text-anchor="middle" font-size="10" fill="#64748b">18:00</text>
+  <text x="770" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">20:00</text>
+
+  <!-- Row 1: KRX Equities -->
+  <text x="22" y="88" font-size="11.5" font-weight="800" fill="#065f46">KRX 주식</text>
+  <text x="22" y="102" font-size="9.5" fill="#64748b">정규+애프터</text>
+  <!-- 08:30-09:00 시가단일가 (x=137.5 to 165) -->
+  <rect x="137" y="68" width="28" height="38" rx="4" fill="#f59e0b"/>
+  <text x="151" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">시가</text>
+  <!-- 09:00-15:20 정규접속 (x=165 to 513) -->
+  <rect x="166" y="68" width="347" height="38" rx="5" fill="#087b6b"/>
+  <text x="339" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">정규 접속매매 (09:00 ~ 15:20)</text>
+  <text x="339" y="100" text-anchor="middle" font-size="9.2" fill="#d1fae5">±30% · 동적/정적 VI · CB(14:50까지)</text>
+  <!-- 15:20-15:30 종가단일가 (x=513 to 523) -->
+  <rect x="514" y="68" width="14" height="38" rx="3" fill="#dc2626"/>
+  <text x="521" y="90" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">종</text>
+  <!-- 15:40-16:00 장후종가 (x=532 to 550) -->
+  <rect x="532" y="68" width="18" height="38" rx="3" fill="#64748b"/>
+  <!-- 16:00-20:00 KRX 애프터마켓 (x=550 to 770) -->
+  <rect x="551" y="68" width="219" height="38" rx="5" fill="#0d9488"/>
+  <text x="660" y="85" text-anchor="middle" font-size="10.8" font-weight="800" fill="#fff">KRX 애프터마켓 (16:00~20:00)</text>
+  <text x="660" y="99" text-anchor="middle" font-size="9" fill="#ccfbf1">2026.9.14 신설 · ±30% · VI · 일반주 2,800종목</text>
+
+  <!-- Row 2: NXT ATS -->
+  <text x="22" y="148" font-size="11.5" font-weight="800" fill="#1e40af">NXT (ATS)</text>
+  <text x="22" y="162" font-size="9.5" fill="#64748b">12시간 체제</text>
+  <!-- 08:00-08:50 프리마켓 (x=110 to 156) -->
+  <rect x="110" y="128" width="46" height="38" rx="5" fill="#3b82f6"/>
+  <text x="133" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">프리</text>
+  <text x="133" y="159" text-anchor="middle" font-size="8" fill="#dbeafe">08~08:50</text>
+  <!-- 08:50-09:00 중단 -->
+  <rect x="157" y="128" width="9" height="38" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <!-- 09:00:30-15:20 메인마켓 -->
+  <rect x="167" y="128" width="346" height="38" rx="5" fill="#2459de"/>
+  <text x="340" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">NXT 메인마켓 (09:00:30 ~ 15:20)</text>
+  <text x="340" y="160" text-anchor="middle" font-size="9.2" fill="#dbeafe">KRX와 동시 Lit 경쟁 · Maker 0.00134% / Taker 0.00182%</text>
+  <!-- 15:20-15:30 중단 -->
+  <rect x="514" y="128" width="14" height="38" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <!-- 15:30-15:40 종가매매 표시 + 15:40-20:00 애프터 -->
+  <rect x="529" y="128" width="241" height="38" rx="5" fill="#1d4ed8"/>
+  <text x="649" y="146" text-anchor="middle" font-size="10.8" font-weight="800" fill="#fff">NXT 종가(15:30~16:00) · 애프터(15:40~20:00)</text>
+  <text x="649" y="160" text-anchor="middle" font-size="9" fill="#dbeafe">600~700여 주요 종목 · ±30% · 정적/동적 VI</text>
+
+  <!-- Row 3: KRX Derivatives -->
+  <text x="22" y="206" font-size="11.5" font-weight="800" fill="#5b21b6">KRX 파생</text>
+  <text x="22" y="220" font-size="9.5" fill="#64748b">주간+자체야간</text>
+  <!-- 08:45-15:45 주간 -->
+  <rect x="151" y="186" width="385" height="34" rx="5" fill="#7c3aed"/>
+  <text x="343" y="207" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">파생 정규장 (08:45 ~ 15:45) · KOSPI200 / 국채 / USD</text>
+  <!-- 18:00-익일 06:00 자체 야간 -->
+  <rect x="660" y="186" width="136" height="34" rx="5" fill="#4c1d95"/>
+  <text x="728" y="201" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">자체 야간 (18:00~06:00→)</text>
+  <text x="728" y="214" text-anchor="middle" font-size="8.5" fill="#ddd6fe">2025.6.9 개장 · 10개 상품</text>
+
+  <!-- Legend footer -->
+  <text x="24" y="250" font-size="10" font-weight="700" fill="#475569">※ 회색 공백(08:50~09:00:30, 15:20~15:30): KRX 시가·종가 단일가 경매 집중 보호를 위해 NXT 매매 전면 중단 | 애프터마켓 체결가는 익일 기준가 미반영</text>
+</svg>
+<figcaption>그림 4-1 2026년 12월 현행 한국 자본시장 12시간 복수주식시장(KRX × NXT) 및 파생상품 야간시장 타임라인</figcaption></figure>
+<h3>1.1 주식시장 시간대별 KRX vs. NXT 세션 매트릭스</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-1 한국 주식시장 복수거래소 시간대별 운영 세션 및 체결 방식 (2026년 12월 기준)</div><table><thead><tr><th>시간대 (KST)</th><th>한국거래소 (KRX)</th><th>넥스트레이드 (NXT)</th><th>경쟁·연동 핵심 규칙</th></tr></thead><tbody><tr><td>08:00 ~ 08:30</td><td>미개장<br><em>(KRX 프리마켓은 2027년 말 목표 추진 중)</em></td><td><strong>프리마켓 (Pre-Market)</strong><br>실시간 접속매매 (±30%, VI 적용)</td><td>• NXT 단독 개장 구간 (미국 증시 마감·야간 뉴스 1차 반영)<br>• 지정가 계열 허용, 시장가 불가</td></tr><tr><td>08:30 ~ 08:40</td><td>• <strong>장전 시간외종가</strong> (전일 종가)<br>• <strong>시가 단일가 호가 접수 개시</strong></td><td><strong>프리마켓 지속</strong> (접속매매)</td><td>• KRX 시가단일가 예상체결가 산출 개시 + NXT 실시간 접속매매 공존</td></tr><tr><td>08:40 ~ 08:50</td><td><strong>시가 단일가 호가 접수</strong> (미체결)</td><td><strong>프리마켓 지속</strong> (<code>08:50</code> 종료)</td><td>• <code>08:50</code> NXT 프리마켓 마감 (미체결 호가는 NXT 메인마켓으로 이관 옵션 또는 소멸)</td></tr><tr><td>08:50 ~ 09:00</td><td><strong>시가 단일가 호가 접수</strong> →<br><strong><code>09:00:00</code> 공식 시가 결정</strong><br>(임의종료 최대 30초 가능)</td><td><strong>거래 전면 중단</strong><br>(KRX 시가 결정 보호)</td><td>• 미국과 달리 시가 단일가 마감 직전 10분간 NXT 매매 완전 중단<br>• KRX 공식 시가 확정 후 NXT 메인마켓 <code>09:00:30</code> 개시</td></tr><tr><td>09:00:30 ~ 15:20</td><td><strong>정규 접속매매</strong> (09:00~15:20)<br>실시간 복수가격 개별경쟁매매</td><td><strong>메인마켓 (Main Market)</strong><br>실시간 접속매매</td><td>• <strong>양 시장 핵심 경쟁 구간</strong> (K-SOR 실시간 통합호가 배분)<br>• 전 호가유형(중간가·스톱지정가 포함) 및 정적·동적 VI 가동</td></tr><tr><td>15:20 ~ 15:30</td><td><strong>종가 단일가 호가 접수</strong> →<br><strong><code>15:30:00</code> 공식 종가 결정</strong><br>(임의종료 최대 30초 가능)</td><td><strong>거래 전면 중단</strong><br>(KRX 종가 결정 보호)</td><td>• <code>15:20</code> 정각 KRX 접속매매·NXT 메인마켓 동시 종료<br>• 10분간 KRX 단독 종가 단일가 수행 → 공식 종가(익일 기준가) 확정</td></tr><tr><td>15:30 ~ 15:40</td><td>장후 시간외종가 준비<br>(매매 휴지)</td><td>• <strong>종가매매 개시</strong> (<code>15:30~16:00</code>, KRX 당일 종가 체결)<br>• 애프터마켓 호가 접수 (<code>15:30~</code>)</td><td>• 확정된 KRX 공식 종가로 매수·매도 수량만 매칭하는 종가매매 세션</td></tr><tr><td>15:40 ~ 16:00</td><td><strong>장후 시간외종가</strong> (당일 종가 체결)<br>+ 대량·바스켓매매 (<code>~18:00</code>)</td><td>• <strong>종가매매 지속</strong> (<code>~16:00</code>)<br>• <strong>애프터마켓 개시</strong> (<code>15:40~20:00</code>, 실시간 접속매매)</td><td>• NXT가 KRX보다 20분 먼저 실시간 애프터마켓 선행 개장</td></tr><tr><td><strong>16:00 ~ 20:00</strong><br>(2026.9.14 개편)</td><td><strong>KRX 애프터마켓 (신설)</strong><br>실시간 접속매매 (기존 10분 단위 시간외단일가 폐지)<br>• 대상: 일반주 약 2,800종목<br>• <strong>제외</strong>: ETF·ETN·코넥스·투자경고/위험·관리·미거래종목</td><td><strong>NXT 애프터마켓 지속</strong><br>실시간 접속매매<br>• 대상: NXT 지정 600~700여 종목</td><td>• <strong>저녁 시간대 양강 실시간 경쟁</strong> (K-SOR 작동)<br>• 양 시장 모두 <strong>전일 종가 대비 ±30%</strong>, <strong>지정가 계열(시장가 불가)</strong>, <strong>동적·정적 VI 적용</strong><br>• <strong>핵심 원칙</strong>: 정규장 미체결 주문은 애프터마켓으로 <strong>자동 이관되지 않고 소멸</strong>; 애프터마켓 체결가는 <strong>익일 기준가격(전일 종가)에 미반영</strong></td></tr></tbody></table></div>
+<h3>1.2 KRX 파생상품 자체 야간거래 (2025년 6월 9일 전면 개장)</h3>
+<p>한국거래소는 2009년부터 유럽파생상품거래소(Eurex)와 연계해 운영하던 야간 파생상품 거래를 2025년 6월 5일 종료하고, <strong>2025년 6월 9일부터 KRX 자체 시스템 기반 파생상품 야간시장(<code>18:00~익일 06:00</code>, 총 12시간)</strong>을 정식 개장했습니다. 기존 해외 파생계좌 개설과 이중 수수료 부담이 사라져 일반 국내 선물·옵션 계좌로 주간과 동일한 환경에서 야간 헤지가 가능해졌습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-2 KRX 파생상품 주간 정규장 vs. 자체 야간시장 운영 구조</div><table><thead><tr><th>구분</th><th>주간 정규시장</th><th>KRX 자체 야간시장 (2025.6.9~)</th></tr></thead><tbody><tr><td>운영 시간</td><td><code>08:45 ~ 15:45</code> (시가단일가 08:30~08:45, 종가단일가 15:35~15:45)</td><td><strong><code>18:00 ~ 익일 06:00</code></strong> (시가단일가 17:50~18:00, 접속 18:00~05:50, 종가단일가 05:50~06:00)</td></tr><tr><td>거래 대상 상품</td><td>전 파생상품 (주가지수·개별주식·국채·통화·금·돈육)</td><td><strong>대표 10개 상품</strong>:<br>• 주식파생(7): KOSPI 200 선물/옵션, 미니 KOSPI 200 선물/옵션, KOSPI 200 위클리옵션(월·목), KOSDAQ 150 선물/옵션<br>• FICC파생(3): 미국달러선물, 3년국채선물, 10년국채선물</td></tr><tr><td>계좌·청산 연동</td><td>국내 파생계좌 · KRX CCP 직접 청산</td><td>동일 국내 파생계좌 직거래 · KRX CCP 직접 청산 (익일 주간 포지션과 자동 연계)</td></tr></tbody></table></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-1B KRX 애프터마켓(2026.9.14 신설) vs. 구(舊) 시간외단일가 vs. NXT 애프터마켓 정밀 비교</div><table><thead><tr><th>비교 항목</th><th>구(舊) KRX 시간외단일가<br>(2026.9.14 폐지)</th><th><strong>현행 KRX 애프터마켓</strong><br>(2026.9.14 신설)</th><th><strong>현행 NXT 애프터마켓</strong><br>(2025.3.4~)</th></tr></thead><tbody><tr><td>운영 시간</td><td>16:00 ~ 18:00 (2시간)</td><td><strong>16:00 ~ 20:00 (4시간)</strong></td><td><strong>15:40 ~ 20:00</strong> (호가접수 15:30~)</td></tr><tr><td>체결 방식</td><td>10분 단위 단일가 매매 (총 12회)</td><td><strong>실시간 접속매매</strong> (연속 체결)</td><td><strong>실시간 접속매매</strong> (연속 체결)</td></tr><tr><td>가격제한폭</td><td>당일 종가 대비 ±10% (단, 전일 종가 ±30% 이내)</td><td><strong>전일 종가 대비 ±30%</strong> (정규장과 동일)</td><td><strong>전일 종가 대비 ±30%</strong> (정규장과 동일)</td></tr><tr><td>허용 호가</td><td>지정가만 허용</td><td><strong>지정가 · 최우선지정가 · 최유리지정가</strong> (시장가 불가)</td><td>지정가 계열 (시장가 불가)</td></tr><tr><td>가격안정화(VI)</td><td>미적용 (10분 단일가 구조)</td><td><strong>동적·정적 VI 동일 적용</strong> (2분 단일가 전환)</td><td><strong>동적·정적 VI 동일 적용</strong> (2분 단일가 전환)</td></tr><tr><td>거래 대상 종목</td><td>전 상장종목 (일부 관리 제외)</td><td>코스피·코스닥 일반주 약 <strong>2,800여 종목</strong><br>(<strong>ETF·ETN·코넥스·투자경고/위험·관리·미거래 제외</strong>)</td><td>코스피·코스닥 지정 주요 종목 약 <strong>600~700여 종목</strong><br>(ETF·ETN 제외)</td></tr><tr><td>익일 기준가 반영</td><td>미반영 (정규장 종가 유지)</td><td><strong>미반영</strong> (정규장 15:30 공식 종가 유지)</td><td><strong>미반영</strong> (정규장 15:30 공식 종가 유지)</td></tr></tbody></table></div></section>
+<section class="chapter" id="kr-p4-c2" data-search-section="true"><div class="chapter-head"><span class="ch-num">2.</span><h2>호가단위·호가유형 및 매매체결 원칙</h2></div><h3>2.1 계단식 호가 가격단위 (Tick Size)</h3>
+<p>미국 Reg NMS Rule 612가 주당 <code>$1.00</code> 이상 모든 주식에 일괄 <code>$0.01</code>(1센트) 호가단위를 강제하는 것과 달리, 한국은 주가 수준에 따라 7개 구간으로 호가단위를 차등 적용하는 <strong>계단식 호가단위 체계</strong>(2023년 1월 코스피·코스닥·코넥스 통합 개편 현행)를 사용합니다. 이 설계 덕분에 1,500원짜리 저가주나 800,000원짜리 고가주 모두 <strong>1틱당 상대 호가폭(Relative Tick Size)이 대체로 0.05%~0.25% 범위 내에 균질하게 유지</strong>되는 미시구조적 장점을 갖습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-3 한국 주식시장 계단식 호가 가격단위표 (코스피·코스닥·코넥스·NXT 통합 현행)</div><table><thead><tr><th>주가 구간 (원)</th><th>호가 가격단위 (1틱)</th><th>구간 하단 상대 틱폭</th><th>구간 상단 상대 틱폭</th><th>중간가 호가 적용 시 (0.5틱)</th></tr></thead><tbody><tr><td>2,000원 미만</td><td><strong>1원</strong></td><td>—</td><td>0.05%</td><td>1원 미만 절사 (원 단위 유지)</td></tr><tr><td>2,000원 이상 ~ 5,000원 미만</td><td><strong>5원</strong></td><td>0.25%</td><td>0.10%</td><td>2.5원 → 원 미만 절사 처리(세칙 기준)</td></tr><tr><td>5,000원 이상 ~ 20,000원 미만</td><td><strong>10원</strong></td><td>0.20%</td><td>0.05%</td><td><strong>5원 단위 체결 가능</strong> (예: 10,005원)</td></tr><tr><td>20,000원 이상 ~ 50,000원 미만</td><td><strong>50원</strong></td><td>0.25%</td><td>0.10%</td><td><strong>25원 단위 체결 가능</strong> (예: 30,025원)</td></tr><tr><td>50,000원 이상 ~ 200,000원 미만</td><td><strong>100원</strong></td><td>0.20%</td><td>0.05%</td><td><strong>50원 단위 체결 가능</strong> (예: 70,050원)</td></tr><tr><td>200,000원 이상 ~ 500,000원 미만</td><td><strong>500원</strong></td><td>0.25%</td><td>0.10%</td><td><strong>250원 단위 체결 가능</strong> (예: 300,250원)</td></tr><tr><td>500,000원 이상</td><td><strong>1,000원</strong></td><td>0.20%</td><td>—</td><td><strong>500원 단위 체결 가능</strong> (예: 600,500원)</td></tr></tbody></table></div>
+<p><em>참고</em>: 상장지수펀드(ETF)·상장지수증권(ETN)·주식워런트증권(ELW)은 위 일반 주식 호가단위와 달리 가격대와 무관하게 <strong>5원</strong>(단, 2,000원 미만 저가 종목 등 일부 세칙 예외 시 1원) 단일 호가단위를 적용해 iNAV 추종 정밀도를 높입니다.</p>
+<h3>2.2 호가 유형 (2025.3.4 중간가·스톱지정가 호가 신설 반영)</h3>
+<p>2025년 3월 4일 복수시장 출범에 맞춰 KRX와 NXT는 기존 5대 호가 유형에 더해 <strong>중간가 호가(Midpoint Order)</strong>와 <strong>스톱지정가 호가(Stop-Limit Order)</strong>를 동시 신설하여 주문 집행의 정교함을 글로벌 선진 시장 수준으로 끌어올렸습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-4 한국 주식시장 주요 호가 유형 및 주문조건 (KRX 유가증권시장 업무규정·NXT 규정)</div><table><thead><tr><th>호가 유형</th><th>가격·체결 메커니즘</th><th>실무 활용 및 주의사항</th></tr></thead><tbody><tr><td>지정가 호가<br>(Limit)</td><td>투자자가 지정한 가격 또는 그보다 유리한 가격으로만 체결</td><td>정규장·단일가·애프터마켓 전 세션 기본 호가</td></tr><tr><td>시장가 호가<br>(Market)</td><td>가격을 지정하지 않고 상대방 최유리 호가부터 즉시 체결</td><td>즉시 체결 보장이나 슬리피지 위험; <strong>프리마켓·애프터마켓에서는 금지</strong></td></tr><tr><td>조건부지정가<br>(Conditional Limit)</td><td>정규 접속매매 중에는 지정가로 대기하다가, 미체결 시 <strong><code>15:20</code> 종가 단일가에서 시장가로 자동 전환</strong></td><td>장중 희망가 체결을 노리되 당일 반드시 청산·매집해야 하는 기관·개인 활용</td></tr><tr><td>최유리지정가<br>(Best Limit)</td><td>호가 접수 시점의 <strong>상대방 최우선호가 가격</strong>으로 자동 지정가 변환</td><td>시장가처럼 여러 호가를 뚫고 내려가는(Sweep) 충격을 막고 최우선 1틱만 공략</td></tr><tr><td>최우선지정가<br>(First Limit)</td><td>호가 접수 시점의 <strong>자기방 최우선호가 가격</strong>으로 자동 지정가 변환</td><td>호가창 최선두 대기열(Maker)에 빠르게 합류할 때 활용</td></tr><tr><td><strong>중간가 호가</strong><br>(Midpoint, 2025.3~)</td><td>매칭 시점의 <strong>최우선 매수호가와 최우선 매도호가의 산술평균(중간가)</strong>으로 자동 가격 조정되는 호가 (1틱 스프레드에서 <strong>0.5 호가단위 체결</strong> 가능; 단, 원 미만 절사)</td><td>매수·매도 스프레드 비용의 절반 절약; <strong>정규 접속매매(메인마켓) 전용</strong>, 최우선 매수·매도 양방향 호가가 모두 존재할 때만 효력 발생</td></tr><tr><td><strong>스톱지정가 호가</strong><br>(Stop-Limit, 2025.3~)</td><td>시장 현재가가 투자자가 사전에 설정한 <strong>발동가격(Stop Price)</strong>에 도달하면 비로소 <strong>지정가 호가</strong>로 호가장에 자동 제출</td><td>손절매(Stop-Loss) 및 돌파추격(Breakout) 매매를 거래소 매칭엔진 차원에서 직접 지원</td></tr><tr><td>주문 조건<br>(IOC / FOK)</td><td>• <strong>IOC</strong>(Immediate or Cancel): 즉시 체결 가능 수량만 체결 후 잔량 자동 취소<br>• <strong>FOK</strong>(Fill or Kill): 전량 즉시 체결 불가 시 주문 전체 자동 취소</td><td>호가 노출을 피하는 Taker 전략 및 알고리즘 분할 주문(Child Order)에 필수 적용</td></tr></tbody></table></div>
+<h3>2.3 매매체결 우선순위 원칙 및 동시호가 수량배분 (유가증권시장 업무규정 제22조·제24조)</h3>
+<p>한국거래소 유가증권시장 업무규정 제22조 및 시행세칙은 매매체결의 공정성을 보장하기 위해 명확한 4단계 우선순위 체계를 규정합니다. 특히 <strong>일반 접속매매</strong>와 <strong>단일가매매(및 동시호가)</strong>에서의 우선순위 적용 차이를 정확히 이해해야 합니다.</p>
+<ul class="rich-list"><li><strong>1순위 — 가격우선의 원칙</strong>: 매수호가는 높은 가격이, 매도호가는 낮은 가격이 우선합니다. 시장가호가는 지정가호가보다 가격적으로 우선하며(상한가 매수 / 하한가 매도와 동등한 최우선 가격 취급), 중간가 호가는 최우선 매수·매도 호가 사이에 위치하여 일반 최우선호가보다 가격적으로 우선합니다.</li><li><strong>2순위 — 시간우선의 원칙 (접속매매 및 일반 단일가)</strong>: 동일한 가격의 호가 간에는 매매시스템에 <strong>먼저 접수된 호가</strong>가 나중에 접수된 호가에 우선합니다. 단, 가격을 정정하거나 수량을 <strong>증량</strong> 정정하면 기존 시간우선순위를 상실하고 정정 접수 시점의 신규 호가로 취급됩니다(수량 <strong>감량</strong> 정정은 기존 시간우선 유지).</li><li><strong>3순위·4순위 — 동시호가 시 &#x27;위탁매매 우선 → 수량우선배분(정량배분)&#x27; 원칙</strong>: 단일가매매 중에서도 호가 접수 시간의 선후를 따지지 않고 <strong>동시에 접수된 것으로 간주하는 &#x27;동시호가&#x27;</strong> 구간(예: 상한가·하한가 체결 등 법령·업무규정 시행세칙상 동시호가 배분 대상)에서는 시간우선 원칙이 배제됩니다. 이때는 <strong>① 증권사 자기매매보다 고객 위탁매매 호가가 우선</strong>하고, 동일 집단 내에서는 <strong>② 수량이 많은 호가 순으로 정렬한 뒤 매매수량단위(통상 1주)의 배수 단계별 정량배분(1단계: 100배 → 2단계: 500배 → 잔량 단계별 배분)</strong>을 순차 적용하여 대량 주문과 소액 주문 간 배분 형평성을 조율합니다.</li></ul>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">팁</span><span class="callout-title">NYSE Parity(1/N 균등배분) vs. KRX 동시호가 수량배분</span></div><div class="callout-body"><p>미국 NYSE는 단일가 체결 가격대에서 시간우선을 배제하고 <code>전자호가장(Book) 전체 1표 + Floor Broker 각 1표 + DMM 1표</code>로 참여 단위를 나눠 <strong>1/N 균등배분(Parity)</strong>합니다. 반면 한국 KRX는 Floor Broker나 DMM이 없는 100% 전자 시장으로서, 평소 접속·단일가에서는 철저한 <strong>시간우선(FIFO)</strong>을 적용하고, 상·하한가 동시호가처럼 시간선후가 무의미해지는 구간에서만 <strong>위탁매매 우선 + 매매수량단위 배수(100배·500배 등) 기반 수량우선배분</strong>을 적용한다는 점에서 시장 철학의 뚜렷한 차이를 보여줍니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[수치 시뮬레이션] 중간가 호가(Midpoint Order)와 스톱지정가 호가 작동 원리</span></div><div class="callout-body"><p><strong>1. 중간가 호가 (Midpoint Order — 0.5 호가단위 체결)</strong></p><p>• <strong>상황</strong>: 호가단위 100원 구간(50,000원~200,000원) 종목의 현재 최우선 매수호가가 <code>70,000원</code>, 최우선 매도호가가 <code>70,100원</code> (스프레드 1틱 = 100원)입니다.</p><p>• <strong>매칭</strong>: 매수자 A와 매도자 B가 각각 <strong>중간가 호가</strong>를 제출하면, 매칭엔진은 <code>(70,000 + 70,100) ÷ 2 = 70,050원</code>으로 호가 가격을 자동 산출해 <strong>70,050원(0.5틱)</strong>에 체결시킵니다. 매수자는 50원 싸게 사고, 매도자는 50원 비싸게 팔아 양측 모두 스프레드의 절반을 절약합니다.</p><p>• <strong>경계 예외</strong>: 만약 최우선 매수 <code>1,998원</code>, 최우선 매도 <code>1,999원</code>(2,000원 미만 1원 호가단위 구간)이라면 산술평균은 <code>1,998.5원</code>이나 한국 원화 체계상 1원 미만 호가가 불가하므로 <strong>원 미만 절사(1,998원 등 세칙 기준 처리)</strong>됩니다. 또한 매수 또는 매도 한쪽 호가가 완전히 비어 있으면 중간가를 산출할 수 없어 효력이 일시 정지됩니다.</p><p><strong>2. 스톱지정가 호가 (Stop-Limit Order)</strong></p><p>• <strong>예시</strong>: 현재가 <code>70,000원</code> 보유 종목에 대해 <strong>발동가격(Stop) <code>68,000원</code>, 지정가격(Limit) <code>67,800원</code></strong>으로 매도 스톱지정가를 걸어두면, 주가가 68,100원 이상일 때는 호가창에 노출되지 않고 거래소 엔진 내부에서 대기합니다. 시장 체결가가 <code>68,000원</code> 이하로 내려가는 순간, 엔진이 자동으로 <code>67,800원 지정가 매도</code> 호가를 호가창에 투입합니다.</p><p>• <strong>실무 유의점</strong>: 급락 뉴스로 주가가 <code>68,000원</code>을 뚫고 단숨에 <code>67,500원</code>으로 급락하면 <code>67,800원</code> 지정가 매도가 체결되지 못한 채 호가창에 남아 있을 수 있으므로(미체결 위험), 지정가격을 발동가격보다 적절한 여유 폭만큼 낮게 설정하는 것이 중요합니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[수치 시뮬레이션] 상한가 동시호가 수량우선배분(정량배분) 계산 예시</span></div><div class="callout-body"><p>어떤 종목이 시가 단일가에서 <strong>상한가(10,000원)</strong>로 결정되었으며, 상한가 매도 잔량은 <strong>1,000주</strong>뿐인데 상한가 매수 호가가 3개 위탁 계좌(동시호가 간주)에서 총 <strong>3,500주</strong> 접수되었다고 가정합니다. (매매수량단위 = 1주)</p><p>• 계좌 A(위탁): 2,000주 / 계좌 B(위탁): 1,200주 / 계좌 C(위탁): 300주</p><p><strong>단계별 정량배분(1단계 100배 → 2단계 500배 → 잔량 단계) 적용</strong>:</p><p>1. <strong>정렬</strong>: 모두 위탁매매이므로 수량 큰 순서(<code>A 2,000주 → B 1,200주 → C 300주</code>)로 정렬합니다.</p><p>2. <strong>1단계 (매매수량단위의 100배 = 100주씩 배분)</strong>: A에 100주, B에 100주, C에 100주 우선 배분 (누적 300주 소진, 잔여 매도 700주; 남은 미체결 A 1,900 / B 1,100 / C 200).</p><p>3. <strong>2단계 (매매수량단위의 500배 = 최대 500주씩 배분)</strong>: 수량 큰 순으로 A에 500주 배분(잔여 매도 200주) → 다음 순위 B에 남은 매도 200주 전량 배분(잔여 매도 0주, 배분 종료!).</p><p>→ <strong>최종 체결 결과</strong>: A = <strong>600주</strong>, B = <strong>300주</strong>, C = <strong>100주</strong> (총 1,000주 완결). 대량 주문(A)이 1,000주를 독식하지 못하도록 1단계에서 소액 주문(C)에게도 100주를 균등 보장하면서도, 이후 단계에서는 수량우선 원칙을 반영하는 한국 특유의 절충적 배분 알고리즘입니다.</p></div></div></section>
+<section class="chapter" id="kr-p4-c3" data-search-section="true"><div class="chapter-head"><span class="ch-num">3.</span><h2>가격안정화 장치 (다층 안전망)</h2></div><p>한국 주식시장은 개인 투자자 비중이 높고 단기 쏠림 변동성이 큰 시장 특성을 반영해, <strong>① 일일 가격제한폭(±30%)</strong>, <strong>② 시장 전체 서킷브레이커(CB)</strong>, <strong>③ 프로그램매매 사이드카(Sidecar)</strong>, <strong>④ 개별종목 변동성완화장치(VI)</strong>, <strong>⑤ 시장경보·단기과열·대규모 착오매매 구제</strong>에 이르는 세계 최고 수준의 5중 가격안정화 안전망을 구축하고 있습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-5 한국 주식시장 5대 가격안정화 장치 총람 (2026년 12월 기준, KRX · NXT 통합)</div><table><thead><tr><th>안전장치</th><th>적용 범위</th><th>발동 기준</th><th>발동 시 조치 및 해제</th><th>복수시장(NXT) 및 애프터마켓 연동</th></tr></thead><tbody><tr><td>① 일일 가격제한폭<br>(Daily Price Limit)</td><td>전 종목<br>(상시)</td><td>전일 종가(기준가격) 대비 <strong>±30%</strong><br><em>(신규 IPO 상장 당일: 공모가 대비 <strong>60%~400%</strong>)</em></td><td>상·하한가 범위 밖 호가는 접수 자체 거부</td><td>• <strong>KRX 정규장·KRX 애프터마켓·NXT 프리/메인/애프터마켓 전 세션 동일 ±30%</strong> 적용 (전일 KRX 공식 종가 기준)</td></tr><tr><td>② 서킷브레이커<br>(CB: 매매거래중단)</td><td>시장 전체<br>(코스피·코스닥 각각)</td><td>전일 종가 대비 지수 하락률이 1분 이상 지속:<br>• <strong>1단계</strong>: <strong>-8%</strong><br>• <strong>2단계</strong>: <strong>-15%</strong> (1단계 대비 추가 1%p+ 하락)<br>• <strong>3단계</strong>: <strong>-20%</strong> (2단계 대비 추가 1%p+ 하락)</td><td>• <strong>1·2단계</strong>: <strong>20분 매매정지 + 10분 단일가매매</strong> 후 재개 (각 일 1회, <strong><code>14:50</code> 이후 미발동</strong>)<br>• <strong>3단계</strong>: 시각 무관 <strong>당일 매매거래 전면 종료</strong></td><td>• <strong>KRX에서 CB 발동 시 NXT 거래도 즉시 연동 중단</strong> (시장 전체 패닉 확산 방지)</td></tr><tr><td>③ 사이드카<br>(Sidecar)</td><td>프로그램매매<br>(코스피·코스닥)</td><td>• 코스피: KOSPI 200 선물(최근월물) <strong>±5%</strong> 1분 지속<br>• 코스닥: KOSDAQ 150 선물 <strong>±6%</strong> &amp; 지수 <strong>±3%</strong> 동시 1분 지속</td><td><strong>5분간 프로그램매매(차익·비차익) 호가 효력 정지</strong> (일반 호가는 정상 거래; 일 1회, <strong><code>14:50</code> 이후 미발동</strong>)</td><td>• 선물 급변의 현물 프로그램 전이 속도 완화 (KRX 중심 작동)</td></tr><tr><td>④ 변동성완화장치<br>(VI: Volatility Interruption)</td><td>개별 종목<br>(일일 횟수 무제한)</td><td>• <strong>동적 VI</strong> (직전 체결가 대비): 코스피200 등 <strong>±3%</strong> / 기타·코스닥 <strong>±6%</strong> <em>(단일가 구간 ±2% / ±4%)</em><br>• <strong>정적 VI</strong> (직전 단일가·전일 종가 대비): <strong>±10%</strong></td><td>발동 시 즉시 <strong>2분간 단일가매매</strong> 전환 + <strong>임의종료(최대 30초)</strong> 후 접속매매 재개 (냉각 기간 부여)</td><td>• <strong>NXT도 정적(±10%)·동적(±3%/±6%) VI 및 2분 단일가 일원화 적용</strong><br>• <strong>KRX 애프터마켓(<code>16:00~20:00</code>)에도 VI 적용</strong><br>• 단, 개별 VI는 시장별 독립 발동 → 한 시장 VI 중 <strong>SOR이 정상 시장으로 자동 우회</strong></td></tr><tr><td>⑤ 시장경보·단기과열·착오매매 구제</td><td>개별 이상급등 종목 / 대규모 착오</td><td>• <strong>단기과열</strong>: 주가·회전율·변동성 요건 충족 시<br>• <strong>시장경보</strong>: 투자주의 → 투자경고 → 투자위험 3단계<br>• <strong>대규모 착오매매</strong>: 기준가 대비 일정 괴리율 + 일정 금액(100억 원 등) 초과 착오체결</td><td>• 단기과열: <strong>3거래일간 30분 단위 단일가매매</strong><br>• 투자경고·위험: 신용융자·대용증권 제외, 매매정지 가능<br>• 착오매매: 거래소 직권 결제취소(구제)</td><td>• 투자경고·투자위험종목은 <strong>KRX 애프터마켓 거래 대상에서 제외</strong>되어 야간 급변동 차단</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">왜 한국 서킷브레이커(CB)·사이드카는 &#x27;14:50 이후 미발동&#x27;인가?</span></div><div class="callout-body"><p>미국 MWCB Level 1·2가 <code>15:25 ET</code>(마감 35분 전) 이후 미발동되는 것과 정확히 동일한 구조적 이유입니다.</p><p>• 한국 CB 1·2단계는 <strong>20분 매매정지 + 10분 단일가 = 총 30분</strong>이 소요됩니다. 만약 <code>14:50</code> 이후에 CB가 발동되면 재개 시각이 <code>15:20</code> 종가 단일가 구간을 침범하여 당일 공식 종가 산출과 파생상품 최종결제가격 결정·패시브 펀드 리밸런싱이 연쇄 마비됩니다.</p><p>• 따라서 <code>14:50</code> 이후에는 CB 1·2단계 및 사이드카를 발동하지 않고 개별종목 VI와 <code>15:20~15:30</code> 종가 단일가(및 ±30% 일일 가격제한폭)에 가격 수렴을 맡기며, 오직 극단적 시장 붕괴인 <strong>CB 3단계(-20%)</strong>만 시각과 무관하게 당일 매매를 즉시 종료합니다.</p></div></div>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[시나리오 분석] 급등 종목의 동적 VI · 정적 VI 중첩 작동과 복수시장 SOR 우회</span></div><div class="callout-body"><p>전일 종가가 <code>10,000원</code>(코스닥 일반주, 동적 VI <code>±6%</code>, 정적 VI <code>±10%</code>)인 종목에 장중 <code>10:00</code> 호재 공시가 터져 매수세가 폭주하는 상황을 추적해 봅니다.</p><p>1. <code>10:00:05</code> KRX 직전 체결가 <code>10,000원</code>에서 대량 시장가 매수가 유입되어 예상 체결가가 <code>10,650원</code>(+6.5%)에 도달 → <strong>KRX 동적 VI(±6%) 즉시 발동</strong> → KRX는 2분간 단일가매매(<code>10:00:05~10:02:05</code> + 임의종료 최대 30초)로 전환됩니다.</p><p>2. 이 2분 동안 <strong>NXT(ATS)</strong>에서는 아직 동적 VI 기준에 닿지 않았다면 정상 접속매매가 계속될 수 있으며, 증권사 <strong>K-SOR</strong>은 KRX가 VI 단일가 상태임을 감지해 즉시 체결을 원하는 Taker 주문을 정상 거래 중인 NXT로 자동 우회 배분합니다. (NXT도 가격 급등으로 ±6%에 도달하면 자체 2분 단일가 VI 발동!)</p><p>3. <code>10:02:15</code> KRX 단일가 체결로 <code>10,800원</code>에 거래가 재개됩니다. 이제 동적 VI 기준가는 <code>10,800원</code>으로 갱신되지만, <strong>정적 VI 기준가</strong>는 여전히 전일 종가(또는 직전 단일가 체결가)인 <code>10,000원</code> 기준 <code>+10% = 11,000원</code>에 걸려 있습니다.</p><p>4. <code>10:03:00</code> 주가가 단 200원(+1.85%)만 더 올라 <code>11,000원</code>에 도달하면, 동적 VI(+6%)에는 한참 못 미치지만 <strong>정적 VI(기준가 대비 +10%)가 발동</strong>되어 다시 2분 단일가 냉각기에 들어갑니다. 이처럼 <strong>동적 VI는 순간 급변(Fat Finger·단발 쏠림)</strong>을, <strong>정적 VI는 누적 과열(계단식 급등)</strong>을 이중 차단하는 역할을 분담합니다.</p></div></div></section>
+<section class="chapter" id="kr-p4-c4" data-search-section="true"><div class="chapter-head"><span class="ch-num">4.</span><h2>시가·종가 단일가 경매 (Opening &amp; Closing Auction)</h2></div><p>시가(Opening Price)와 종가(Closing Price) 결정 방식은 한국과 미국 자본시장의 철학적 차이가 가장 선명하게 드러나는 영역입니다. 미국(Nasdaq·NYSE)은 시가·종가 경매 호가를 모으는 동안에도 상장거래소와 타 거래소·ATS에서 <strong>접속체결을 동시에 병행</strong>하지만, 한국은 <strong>KRX 시가(<code>08:30~09:00</code>) 및 종가(<code>15:20~15:30</code>) 단일가 경매가 진행되는 동안 KRX 접속체결과 대체거래소(NXT) 매매를 전면 중단</strong>하여 순수한 단일가 수급 수렴을 추구합니다.</p>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KRX 종가 단일가 경매, 임의종료 및 애프터마켓 전환 타임라인">
+  <rect x="4" y="4" width="812" height="242" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">KRX 장 마감(14:50 ~ 20:00) 가격안정화 · 종가 단일가 · 임의종료 · 애프터마켓 연계</text>
+
+  <!-- Main horizontal axis -->
+  <line x1="36" y1="114" x2="786" y2="114" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Node 1: 14:50 -->
+  <circle cx="80" cy="114" r="7" fill="#dc2626"/>
+  <text x="80" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">14:50</text>
+  <rect x="24" y="130" width="128" height="62" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="88" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">CB 1·2단계 &amp;</text>
+  <text x="88" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">사이드카 컷오프</text>
+  <text x="88" y="180" text-anchor="middle" font-size="9" fill="#7f1d1d">종가단일가 확보(CB3만 유지)</text>
+
+  <!-- Node 2: 15:18 -->
+  <circle cx="220" cy="114" r="7" fill="#d97706"/>
+  <text x="220" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">15:18 ~ 15:20</text>
+  <rect x="162" y="130" width="128" height="62" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="226" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">마감 직전 VI</text>
+  <text x="226" y="163" text-anchor="middle" font-size="9.5" fill="#78350f">2분 종료가 15:20 초과 시</text>
+  <text x="226" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">종가단일가로 자동 흡수</text>
+
+  <!-- Node 3: 15:20 ~ 15:30 -->
+  <rect x="304" y="98" width="160" height="32" rx="8" fill="#087b6b"/>
+  <text x="384" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">종가 단일가 (15:20~15:30)</text>
+  <rect x="302" y="138" width="166" height="82" rx="8" fill="#ecfdf5" stroke="#087b6b"/>
+  <text x="385" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">접속체결·NXT 전면 중단</text>
+  <text x="385" y="172" text-anchor="middle" font-size="9.3" fill="#064e3b">• 예상체결가 실시간 공표</text>
+  <text x="385" y="187" text-anchor="middle" font-size="9.3" fill="#064e3b">• 조건부지정가→시장가 전환</text>
+  <text x="385" y="203" text-anchor="middle" font-size="9.3" font-weight="700" fill="#dc2626">• 괴리 급변 시 임의종료(+30초)</text>
+
+  <!-- Node 4: 15:30 Official Close -->
+  <circle cx="496" cy="114" r="8" fill="#0e1e38" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="496" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0e1e38">15:30 확정</text>
+  <text x="496" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#087b6b">공식 종가 · 익일 기준가</text>
+
+  <!-- Node 5: 15:30~16:00 -->
+  <rect x="520" y="98" width="106" height="32" rx="7" fill="#64748b"/>
+  <text x="573" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">종가매매 (~16:00)</text>
+  <rect x="518" y="138" width="110" height="62" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="573" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">NXT 15:30~16:00</text>
+  <text x="573" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">KRX 15:40~16:00</text>
+  <text x="573" y="189" text-anchor="middle" font-size="8.8" fill="#64748b">확정 종가로 체결</text>
+
+  <!-- Node 6: 16:00~20:00 -->
+  <rect x="640" y="98" width="152" height="32" rx="7" fill="#2459de"/>
+  <text x="716" y="118" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">애프터마켓 (16~20시)</text>
+  <rect x="640" y="138" width="152" height="82" rx="8" fill="#eff6ff" stroke="#2459de"/>
+  <text x="716" y="156" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1e40af">KRX · NXT 동시 접속매매</text>
+  <text x="716" y="172" text-anchor="middle" font-size="9.2" fill="#1e3a8a">• 정규장 미체결 주문 소멸</text>
+  <text x="716" y="187" text-anchor="middle" font-size="9.2" fill="#1e3a8a">• 전일종가 ±30% · VI 적용</text>
+  <text x="716" y="203" text-anchor="middle" font-size="9.2" font-weight="700" fill="#dc2626">• 체결가 익일 기준가 미반영</text>
+</svg>
+<figcaption>그림 4-2 KRX 시가·종가 단일가 경매, 임의종료(Random End) 및 애프터마켓 전환 타임라인</figcaption></figure>
+<h3>4.1 시가·종가 단일가 세션 구조 및 NXT 연동 정지</h3>
+<div class="tbl-wrap"><div class="tbl-caption">표 4-6 KRX 시가 및 종가 단일가 경매 세부 진행 절차</div><table><thead><tr><th>구분</th><th>시가 단일가 (Opening Auction)</th><th>종가 단일가 (Closing Auction)</th></tr></thead><tbody><tr><td>호가 접수 시간</td><td><code>08:30:00 ~ 09:00:00</code> (30분간)</td><td><code>15:20:00 ~ 15:30:00</code> (10분간)</td></tr><tr><td>신규·정정·취소 제한</td><td>접수 구간 내 신규·정정·취소 자유 허용 (미국 Nasdaq의 <code>15:50</code> 취소 잠금 Lock-in과 달리 마감 직전까지 정정·취소 가능 → 이를 보완하기 위해 <strong>임의종료(Random End)</strong> 도입)</td><td>상동 (<code>15:20~15:30</code> 신규·정정·취소 가능; 단, 마감 직전 허수호가 취소로 인한 가격 왜곡을 막기 위해 임의종료 및 시장감시 상시 작동)</td></tr><tr><td>예상체결정보 공표</td><td><code>08:30~09:00</code> 실시간 <strong>예상체결가격, 예상체결수량, 매수·매도 총잔량 및 우선호가</strong> 투명 공표</td><td><code>15:20~15:30</code> 실시간 예상체결가격·수량·잔량 공표 (정규 접속매매 미체결 잔량 + 종가 신규호가 + 조건부지정가 전환분 자동 합산)</td></tr><tr><td>대체거래소(NXT) 처리</td><td>NXT 프리마켓 <code>08:50</code> 종료 → <code>08:50~09:00:30</code> <strong>거래 중단</strong> → KRX 시가 확정 직후 <code>09:00:30</code> 메인마켓 개시</td><td>NXT 메인마켓 <code>15:20</code> 종료 → <code>15:20~15:30</code> <strong>거래 중단</strong> → KRX 종가 확정 직후 <code>15:30~16:00</code> 종가매매 개시</td></tr><tr><td>확정 가격의 법적 지위</td><td>당일 공식 <strong>시가(Opening Price)</strong> 확정</td><td>당일 공식 <strong>종가(Closing Price)</strong> 확정 = <strong>익영업일 기준가격(±30%·정적 VI 기준)</strong> 및 지수(KOSPI·MSCI)·펀드 NAV·파생 최종결제가 기준</td></tr></tbody></table></div>
+<h3>4.2 단일가 합치가격(균형가격) 결정 4단계 규칙 (유가증권시장 업무규정 제23조·제24조)</h3>
+<p>단일가 호가 접수 종료 시점(<code>09:00:00</code> 또는 <code>15:30:00</code>, 임의종료 시 연장 종료 시점)에 KRX 매칭엔진(EXTURE 3.0)은 접수된 모든 유효 매수·매도 호가를 집계해 다음 4단계 규칙을 순차 적용하여 단 하나의 <strong>합치가격(단일가격)</strong>을 결정합니다.</p>
+<ul class="rich-list"><li><strong>Step 1. 최대 수량 체결의 원칙</strong>: 총 매수 누적수량과 총 매도 누적수량이 일치하여 <strong>체결 가능한 수량이 최대가 되는 가격</strong>을 후보군으로 선정합니다.</li><li><strong>Step 2. 가격 합치(완전 체결) 요건</strong>: 선정된 합치가격보다 <strong>높은 매수호가</strong>와 <strong>낮은 매도호가</strong>는 100% 전량 체결되어야 하며, 합치가격과 <strong>일치하는 호가</strong>에 대해서는 매수 또는 매도 중 적어도 한쪽의 총수량이 전량 체결되고 반대쪽은 일부 또는 전량이 체결되어야 합니다.</li><li><strong>Step 3. 복수 후보가격 시 직전가격(또는 기준가격) 최단거리 선택</strong>: Step 1·2를 모두 충족하는 가격이 여러 개 존재할 경우, <strong>직전 체결가격</strong>(시가는 기준가격[전일 종가], 종가는 <code>15:20</code> 직전 정규장 체결가)에 <strong>가장 가까운 가격</strong>을 최종 합치가격으로 선정합니다.</li><li><strong>Step 4. 동거리(동일 간격) 시 처리</strong>: 직전가격으로부터 위·아래로 동일한 거리에 두 후보가격이 존재할 경우, 규정에 따라 높은 가격(또는 직전가격 자체)을 선택하여 단일가격을 최종 확정합니다.</li></ul>
+<h3>4.3 임의종료 (Random End) 메커니즘</h3>
+<p>미국 Nasdaq(<code>15:50</code> 취소 잠금)과 NYSE(<code>15:50</code> MOC/LOC 차단)는 마감 10분 전부터 취소·정정을 원천 봉쇄(Lock-in)함으로써 허수호가(Spoofing)를 막습니다. 반면 한국 KRX는 마감 직전까지 취소·정정을 허용하는 유연성을 유지하는 대신, <strong>임의종료(Random End)</strong> 제도로 마감 직전 1초 전 대규모 허수호가 철회 및 종가 관여를 원천 차단합니다.</p>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">임의종료(Random End) 발동 조건과 작동 원리</span></div><div class="callout-body"><p>• <strong>적용 대상</strong>: 시가 단일가(<code>08:55~09:00</code>), 종가 단일가(<code>15:25~15:30</code>), 그리고 VI 발동 2분 단일가 마감 시점.</p><p>• <strong>발동 조건</strong>: 호가접수 종료 직전(예: 마지막 5분간)의 <strong>잠정 예상체결가격</strong>이 직전 체결가(시가는 기준가) 또는 일정 시점 이전의 예상체결가 대비 규정된 비율(예: ±5% 이상 등 세칙 기준) 이상 크게 괴리되거나 급변하는 경우 자동 발동합니다.</p><p>• <strong>작동 방식</strong>: 정각(<code>09:00:00</code> 또는 <code>15:30:00</code>)에 체결시키지 않고 <strong>최대 30초 범위 내에서 전산 시스템이 무작위로 결정한 불특정 시각</strong>까지 호가접수 시간을 연장한 뒤 불시에 단일가를 체결합니다.</p><p>• <strong>억제 효과</strong>: 시세조종 세력이 <code>15:29:59</code>에 대량 허수 매수호가를 넣었다가 <code>15:29:59.9</code>에 취소하려 해도, 임의종료가 발동되면 정확히 몇 초 뒤에 체결될지 예측할 수 없어 허수호가가 실제로 체결되어 막대한 손실을 입을 위험을 안게 됩니다.</p></div></div>
+<h3>4.4 장 마감 직전 이벤트 처리 및 애프터마켓 종가 분리 원칙</h3>
+<ul class="rich-list"><li><strong>15:18 이후 VI 발동과 15:20 종가 단일가의 연계</strong>: 정규 접속매매 마감 직전(예: <code>15:18:30</code>)에 개별 종목에 동적·정적 VI(2분 단일가)가 발동되어 2분 종료 시점이 <code>15:20:00</code>을 넘기게 되면, 별도로 접속매매를 재개하지 않고 그대로 <strong><code>15:20~15:30</code> 종가 단일가 호가접수 구간으로 자연 흡수</strong>되어 <code>15:30</code> 종가 단일가로 일괄 체결됩니다. (미국에서 <code>15:50~16:00</code> 사이 LULD Pause가 재개 경매 없이 <code>16:00</code> 종가 경매로 직행하는 것과 구조적으로 맞닿아 있는 마감 정합성 설계입니다.)</li><li><strong>애프터마켓(<code>15:40/16:00~20:00</code>) 체결가와 공식 종가·익일 기준가격의 엄격한 분리</strong>: 2026년 9월 KRX 애프터마켓이 신설되고 NXT 애프터마켓과 함께 저녁 8시까지 ±30% 실시간 접속매매가 이루어지더라도, <strong>당일의 공식 종가(Official Close)와 익영업일 기준가격(±30% 가격제한폭·정적 VI·지수 산출의 기준)은 오직 <code>15:30</code> KRX 정규장 종가 단일가에서 결정된 가격</strong>으로 고정됩니다. 따라서 저녁 애프터마켓에서 호재 공시로 주가가 +20% 급등 마감했더라도, 다음 날 아침 KRX 시가 단일가와 NXT 프리마켓의 가격제한폭 기준선은 애프터마켓 최종가가 아니라 <strong>전일 <code>15:30</code> KRX 공식 종가</strong>입니다.</li><li><strong>정규장 미체결 주문의 비이관 원칙</strong>: 정규장(<code>09:00~15:30</code>)에서 체결되지 못한 미체결 주문은 <code>16:00</code> KRX 애프터마켓(또는 NXT 애프터마켓)으로 자동 이관되지 않고 정규장 종료와 함께 소멸합니다. 야간 장중 유동성 공백에서 의도치 않은 급등락 체결 피해를 막기 위해, 투자자는 애프터마켓 거래를 원할 경우 반드시 신규 지정가 주문을 별도 제출해야 합니다.</li></ul>
+<div class="callout callout-note"><div class="callout-head"><span class="callout-badge">노트</span><span class="callout-title">[수치 시뮬레이션] KRX 종가 단일가 합치가격(균형가격) 4단계 결정 예제</span></div><div class="callout-body"><p><code>15:20</code> 직전 정규장 마지막 체결가가 <strong><code>50,100원</code></strong>인 종목의 <code>15:30:00</code> 종가 단일가 호가장이 아래와 같다고 가정합니다. (매도 누적은 낮은 가격부터, 매수 누적은 높은 가격부터 합산합니다.)</p><p>• <strong><code>50,300원</code></strong>: 매도 개별 400주 (매도누적 <strong>1,900주</strong>) | 매수 개별 300주 (매수누적 <strong>300주</strong>) → 체결가능 <strong>300주</strong></p><p>• <strong><code>50,200원</code></strong>: 매도 개별 500주 (매도누적 <strong>1,500주</strong>) | 매수 개별 700주 (매수누적 <strong>1,000주</strong>) → 체결가능 <strong>1,000주</strong></p><p>• <strong><code>50,100원</code></strong>: 매도 개별 600주 (매도누적 <strong>1,000주</strong>) | 매수 개별 400주 (매수누적 <strong>1,400주</strong>) → 체결가능 <strong>1,000주</strong></p><p>• <strong><code>50,000원</code></strong>: 매도 개별 400주 (매도누적 <strong>400주</strong>) | 매수 개별 800주 (매수누적 <strong>2,200주</strong>) → 체결가능 <strong>400주</strong></p><p><strong>합치가격 4단계 결정 적용</strong>:</p><p>1. <strong>Step 1 (최대 체결수량)</strong>: <code>50,200원</code>과 <code>50,100원</code> 모두 <strong>최대 1,000주</strong> 체결 가능 → 복수 후보 발생!</p><p>2. <strong>Step 2 (가격 합치 요건 검증)</strong>: <code>50,200원</code>에서는 매수누적 1,000주 전량 체결·매도 1,500주 중 1,000주(50,000~50,100원 전량 + 50,200원 일부) 체결 → 요건 충족! <code>50,100원</code>에서도 매도누적 1,000주 전량 체결·매수 1,400주 중 1,000주(50,200~50,300원 전량 + 50,100원 일부) 체결 → 요건 충족!</p><p>3. <strong>Step 3 (직전 체결가격 최단거리)</strong>: 직전 정규장 체결가가 <strong><code>50,100원</code></strong>이므로, 후보군(<code>50,200원</code> 거리 100원 vs <code>50,100원</code> 거리 0원) 중 직전가에 가장 가까운 <strong><code>50,100원</code>이 최종 공식 종가(합치가격)</strong>로 확정됩니다!</p><p>→ 만약 직전 체결가가 <code>50,150원</code>(중간가 체결)으로 두 후보(<code>50,100원</code>, <code>50,200원</code>)와의 거리가 모두 50원으로 같다면 Step 4 규칙에 따라 확정합니다.</p></div></div></section><div class="part-banner" id="kr-appendix"><span class="part-kicker">부록.</span><h1>한국 자본시장 핵심 용어 및 규정 참조 색인</h1><p>자본시장법·KRX 규정집(rule.krx.co.kr)·넥스트레이드(NXT)·코스콤·예탁결제원(KSD)·증권금융(KSFC) 실무 핵심 용어 40선 및 공개 법규 조회 경로</p></div><section class="chapter" id="kr-app-c1" data-search-section="true"><div class="chapter-head"><span class="ch-num">A.</span><h2>핵심 실무 용어집 (가나다 · 영문 통합)</h2></div><p>한국 자본시장의 법규·복수시장·시세·청산·예탁·증권금융·매매규칙 전반에서 실무자가 반드시 숙지해야 할 핵심 개념 40개를 영역별로 체계화했습니다.</p>
+<div class="tbl-wrap"><div class="tbl-caption">표 A-1 한국 자본시장 핵심 용어집 (법규·복수시장·시세·Post-Trade·매매규칙)</div><table><thead><tr><th>용어 (한/영)</th><th>영역</th><th>핵심 정의 및 2026년 12월 기준 실무 포인트</th></tr></thead><tbody><tr><td>포괄주의<br>(Negative System)</td><td>법규</td><td>자본시장법 제3조의 금융투자상품 정의 원칙. 원금손실 가능성(투자성)이 있으면 열거되지 않은 신종 상품도 자본시장법 규율 대상에 포섭</td></tr><tr><td>다자간매매체결회사<br>(ATS · 넥스트레이드 NXT)</td><td>복수시장</td><td>자본시장법 제8조의2 제5항에 따라 금융위 인가를 받아 상장주권의 매매체결을 중개하는 대체거래소. 2025.3.4 출범, 100% Lit 시장 원칙</td></tr><tr><td>15% · 30% 거래량 한도<br>(시행령 제7조의3)</td><td>복수시장</td><td>ATS 직전 6개월 일평균 거래량을 KRX 대비 전체 15%·종목별 30% 이내로 제한하는 규제. 2025.9→2026.8~9 비조치의견서 연장으로 종목별 KRX 100% 미만 유예 중</td></tr><tr><td>최선집행의무<br>(Best Execution · 제68조)</td><td>복수시장</td><td>증권사가 고객 주문을 가격·총비용·체결가능성 등 최선 조건으로 집행할 법적 의무. 투자자 지시 우선, 3개월마다 기준 점검 및 재공표</td></tr><tr><td>K-SOR<br>(Smart Order Routing)</td><td>주문라우팅</td><td>KRX·NXT 통합호가창을 실시간 비교해 Taker는 총비용/총대가, Maker는 체결가능성 기준으로 자동 배분·분할 전송하는 코스콤·증권사 라우팅 엔진</td></tr><tr><td>비조치의견서<br>(No-Action Letter)</td><td>법규</td><td>특정 행위에 대해 향후 제재 조치를 취하지 않겠다는 금융당국의 공식 의사표시. 2025~2026년 NXT 30% 룰 한시 유예의 법적 수단</td></tr><tr><td>NSDS<br>(공매도 중앙점검시스템)</td><td>공매도</td><td>2025.3.31 공매도 재개와 함께 가동된 KRX 중앙 전산망. 기관의 일별 잔고·대차 변동과 거래소 체결 내역을 T+2일 전수 대조해 무차입 공매도 상시 적발</td></tr><tr><td>업틱룰<br>(Uptick Rule)</td><td>공매도</td><td>공매도 호가 제출 시 직전 체결가격 이하의 가격을 제시하지 못하도록 제한하여 공매도에 의한 인위적 하락 가속을 억제하는 규정</td></tr><tr><td>시장질서 교란행위<br>(자본시장법 제178조의2)</td><td>불공정거래</td><td>형사처벌 입증이 어려운 2차·3차 미공개정보 이용, 단기 허수호가·알고리즘 교란 행위에 금융위 행정 과징금을 부과하는 규제</td></tr><tr><td>비금전 제재 3종<br>(2025.4.23 시행)</td><td>불공정거래</td><td>불공정거래·불법공매도 행위자에 대한 금융투자상품 거래제한(최대 5년), 상장사·금융사 임원선임제한(최대 5년), 의심계좌 지급정지(최대 1년)</td></tr><tr><td>정보사업자<br>(Information Vendor)</td><td>시세·데이터</td><td>KRX·NXT 시세를 코스콤 등 분배망으로부터 수신·가공해 제3자(기관·언론·포털)에게 재배포·판매하는 사업자 (정보분배계약 필수)</td></tr><tr><td>정보이용사<br>(Subscriber / End-User)</td><td>시세·데이터</td><td>시세를 공급받아 자사 내부 업무(운용·리서치·리스크·알고리즘)에 최종 소비하는 기관. 제3자 무단 재배포 금지 및 정기 감사 수감 의무</td></tr><tr><td>비표시 이용<br>(Non-Display Usage)</td><td>시세·데이터</td><td>인간의 화면 조회(Display) 없이 자동매매·SOR·리스크·iNAV·AI 모델 등 전산 시스템 내부로 실시간 시세를 입력·처리하는 이용 형태 (별도 정액 라이선스 필수)</td></tr><tr><td>지연시세 (20분)<br>(Delayed Market Data)</td><td>시세·데이터</td><td>원천 발생 시점으로부터 20분 이상 지연 제공되는 시세. 일반 개인 단순 참고용은 무료 정책 적용</td></tr><tr><td>파생데이터<br>(Derived Data)</td><td>시세·데이터</td><td>원천 시세를 가공·연산해 산출한 2차 지표·지수·가격. 원천 시세 역산 가능 시 재배포 라이선스 대상</td></tr><tr><td>코스콤 통합시세<br>(Koscom Consolidated Feed)</td><td>시세·데이터</td><td>공적 SIP가 없는 한국에서 KRX EXTURE 3.0 시세와 NXT 시세를 동시 수신·정규화해 단일 스트림으로 제공하는 복수시장 시세 인프라</td></tr><tr><td>EXTURE 3.0</td><td>거래인프라</td><td>한국거래소(KRX)의 차세대 초저지연 매매체결·청산·시세 시스템</td></tr><tr><td>KRX CCP<br>(중앙청산소)</td><td>청산</td><td>국내 유일 중앙청산소. KRX 장내·장외파생(KRW IRS)뿐 아니라 NXT 체결 주식까지 체결 즉시 채무인수(Novation) 및 통합 다자간 차감 수행</td></tr><tr><td>결제이행재원<br>(Default Waterfall)</td><td>청산</td><td>결제불이행 시 손실 흡수 순서: ① 불이행 회원 증거금 → ② 불이행 회원 공동기금 → ③ KRX 결제적립금 → ④ 정상 회원 공동기금 → ⑤ 추가분담·신용공여</td></tr><tr><td>손해배상공동기금<br>(Default Fund)</td><td>청산</td><td>결제불이행 손실 보전을 위해 결제회원들이 스트레스 테스트 위험 비례로 KRX에 공동 적립하는 기금 (복수시장 NXT 리스크 통합 반영)</td></tr><tr><td>결제적립금<br>(Skin-in-the-Game)</td><td>청산</td><td>정상 회원 공동기금을 투입하기 전에 KRX가 자체 이익잉여금으로 먼저 손실을 부담하는 자기자본 안전판</td></tr><tr><td>일반결제회원 / 자기결제회원<br>(GCM / SCM)</td><td>청산회원</td><td>GCM은 자기분+위탁분+타 비결제회원 대행 청산 가능, SCM은 자기분(및 자사 위탁분)만 청산 가능한 KRX 청산결제회원 구분</td></tr><tr><td>전자증권제도<br>(전자증권법, 2019.9~)</td><td>예탁·결제</td><td>상장주식·사채 실물 발행 전면 폐지, KSD 전자등록계좌부–증권사 고객계좌부 2계층 장부에 법적 소유권 추정력·선의취득 부여</td></tr><tr><td>DVP Model 1 / Model 3<br>(증권-대금 동시결제)</td><td>예탁·결제</td><td>KSD 증권 대체와 한국은행 한은금융망(BOK-Wire+) 자금결제를 동시 완결. 장내주식 차감결제는 DVP3, 기관결제·장외채권 건별결제는 DVP1 적용</td></tr><tr><td>2028 T+1 로드맵</td><td>예탁·결제</td><td>현행 T+2 주식 결제주기를 2028년 하반기 T+1로 단축하는 유관기관 공동 계획 (2027.10 인프라 개편·KSD–DTCC CTM 연계 → 6개월+ 통합 테스트)</td></tr><tr><td>외화증권 예탁결제</td><td>예탁·결제</td><td>KSD가 글로벌 커스터디언·미 DTC·유로클리어와 연계해 국내 투자자의 해외주식·채권을 집중 보관·결제·권리처리하는 인프라</td></tr><tr><td>투자자예탁금 별도예치<br>(자본시장법 제74조)</td><td>증권금융</td><td>증권사 고객 현금 예탁금 100%를 한국증권금융(KSFC)에 분리 예치·신탁해 증권사 파산 시에도 파산재단에서 격리·직접 반환하는 핵심 보호제도</td></tr><tr><td>유통금융 (신용융자·대주)</td><td>증권금융</td><td>한국증권금융이 증권사를 통해 신용거래 매수자금(융자) 및 개인 공매도 주식(통합 대주 풀, 담보 105%·90일/12개월)을 공급하는 업무</td></tr><tr><td>순자본비율 (NCR)</td><td>건전성</td><td>증권사 재무건전성 지표 = <code>(영업용순자본 - 총위험액) ÷ 필요유지자기자본 × 100%</code> (100% 미만 적기시정조치)</td></tr><tr><td>KRX 애프터마켓<br>(2026.9.14 신설)</td><td>매매규칙</td><td>기존 시간외단일가(16~18시)를 폐지하고 신설한 KRX 실시간 접속매매(16:00~20:00). ±30%·VI 적용, 지정가 계열, 일반주 2,800종목(ETF·ETN 제외)</td></tr><tr><td>KRX 파생 자체 야간거래<br>(2025.6.9 개장)</td><td>파생시장</td><td>기존 Eurex 연계를 종료하고 KRX 자체 시스템으로 18:00~익일 06:00 직거래 운영하는 10개 대표 파생상품 야간시장</td></tr><tr><td>중간가 호가<br>(Midpoint Order, 2025.3~)</td><td>매매규칙</td><td>최우선 매수·매도 호가의 산술평균으로 자동 가격 조정되는 호가. 1틱 스프레드에서 0.5호가단위 체결 가능 (원 미만 절사)</td></tr><tr><td>스톱지정가 호가<br>(Stop-Limit, 2025.3~)</td><td>매매규칙</td><td>시장가가 사전 설정한 발동가격(Stop)에 도달하면 지정가 호가로 자동 전환 제출되는 조건부 호가</td></tr><tr><td>합치가격 (단일가격)</td><td>단일가경매</td><td>시가·종가·VI 단일가에서 ① 최대체결수량 → ② 합치요건 → ③ 직전/기준가 최단거리 → ④ 동거리 규칙으로 산출하는 단일 체결가</td></tr><tr><td>동시호가 수량우선배분</td><td>단일가경매</td><td>상·하한가 등 동시접수로 간주되는 호가 경합 시 시간우선 대신 위탁자 우선 → 매매수량단위 100배→500배→잔량 단계별 정량배분 적용</td></tr><tr><td>임의종료 (Random End)</td><td>단일가경매</td><td>시가·종가·VI 단일가 마감 직전 예상체결가 급변 시 최대 30초 내 무작위 시각까지 연장해 허수호가·종가 관여를 원천 차단하는 장치</td></tr><tr><td>변동성완화장치 (VI)</td><td>가격안정화</td><td>동적 VI(직전가 대비 코스피200 ±3% / 기타·코스닥 ±6%) 및 정적 VI(기준가 대비 ±10%) 도달 시 2분간 단일가 전환 (KRX·NXT·애프터마켓 공통)</td></tr><tr><td>서킷브레이커 (CB)</td><td>가격안정화</td><td>지수 전일 종가 대비 -8%(1단계)·-15%(2단계) 1분 지속 시 20분 정지+10분 단일가(14:50 이후 미발동), -20%(3단계) 당일 종료 (KRX·NXT 연동 중단)</td></tr><tr><td>사이드카 (Sidecar)</td><td>가격안정화</td><td>선물 급변(코스피200 선물 ±5% 등 1분 지속) 시 5분간 프로그램매매 호가 효력 정지 (14:50 이후 미발동)</td></tr><tr><td>증권거래세 (2026년 0.20%)</td><td>세제</td><td>2026.1.1 인상 환원된 주식 매도 과세: 코스피 0.20%(거래세 0.05%+농특세 0.15%), 코스닥 0.20%, 코넥스 0.10%, K-OTC 0.20%, ETF 비과세</td></tr></tbody></table></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 A-2 한국 자본시장 공식 공개 법령·규정·데이터 조회 포털</div><table><thead><tr><th>기관 / 포털</th><th>공개 웹 주소</th><th>주요 열람 가능 공개 자료</th></tr></thead><tbody><tr><td>국가법령정보센터</td><td><code>law.go.kr</code></td><td>자본시장법·시행령·시행규칙, 전자증권법, 외부감사법, 예금자보호법, 증권거래세법 현행 조문</td></tr><tr><td>금융위원회 / 금융감독원</td><td><code>fsc.go.kr</code> / <code>fss.or.kr</code></td><td>금융투자업규정(고시), 최선집행 가이드라인, 비조치의견서, 공매도·T+1·불공정거래 정책 보도자료</td></tr><tr><td>금감원 전자공시 (DART)</td><td><code>dart.fss.or.kr</code></td><td>증권신고서, 사업·반기·분기보고서, 주요사항보고서, 5% 대량보유·임원 지분공시</td></tr><tr><td>KRX 법규포털</td><td><code>rule.krx.co.kr</code></td><td>유가증권·코스닥·코넥스·파생 업무규정·상장규정·공시규정·시장감시규정·청산결제업무규정·정보이용규정 및 시행세칙</td></tr><tr><td>KRX 기업공시(KIND) · 정보데이터</td><td><code>kind.krx.co.kr</code> / <code>data.krx.co.kr</code></td><td>수시·조회공시, 기업 밸류업 공시, 일별 시장통계·공매도·지수·ETF 정보</td></tr><tr><td>넥스트레이드 (NXT)</td><td><code>nextrade.co.kr</code></td><td>다자간매매체결회사 업무규정·시행세칙, 거래대상 종목 목록, 시장별 거래통계·수수료 안내</td></tr><tr><td>예탁결제원(KSD) · 증권금융(KSFC)</td><td><code>ksd.or.kr</code> / <code>ksfc.co.kr</code></td><td>전자증권·DVP 결제·세이브로(SEIBro) 통계, 투자자예탁금·신용·대주·우리사주 제도 안내</td></tr><tr><td>코스콤 · 금융투자협회</td><td><code>koscom.co.kr</code> / <code>kofia.or.kr</code></td><td>시세분배·통합시세·K-SOR 안내, K-OTC·채권정보센터(B-SMART)·종합통계(FreeSIS)·예탁금 이용료 비교공시</td></tr></tbody></table></div></section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="shell foot-row">
+      <div><strong>한국 자본시장 구조 (2026.12.31 기준)</strong> · 공개 법령(law.go.kr), 금융위·금감원 보도자료, KRX 규정집(rule.krx.co.kr), NXT·KSD·KSFC·KOFIA·코스콤 공개 자료 기반 작성</div>
+      <div style="display:flex;gap:14px;">
+        <a href="한국 자본시장 구조_20261231.pdf" download>한국 자본시장 PDF</a>
+        <a href="us-kr-comparison.html">미국-한국 제도 비교 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = '';
+      try { saved = localStorage.getItem('uscm_theme_v2') || ''; } catch (e) {}
+      if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('uscm_theme_v2', next); } catch (e) {}
+      });
+
+      // Active TOC highlight on scroll
+      var sections = Array.from(document.querySelectorAll('section.chapter'));
+      var tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              tocLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('data-target') === e.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(function (s) { io.observe(s); });
+      }
+
+      // Instant section filter search
+      var input = document.getElementById('doc-search');
+      var meta = document.getElementById('search-meta');
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        sections.forEach(function (sec) {
+          var hit = !q || sec.textContent.toLowerCase().indexOf(q) !== -1;
+          sec.style.display = hit ? '' : 'none';
+          if (hit) shown++;
+        });
+        tocLinks.forEach(function (a) {
+          var target = document.getElementById(a.getAttribute('data-target'));
+          a.style.display = target && target.style.display === 'none' ? 'none' : '';
+        });
+        meta.textContent = q ? ('검색 결과: ' + shown + '개 장 일치') : ('전체 ' + sections.length + '개 장 표시 중');
+      });
+    })();
+  </script>
+</body>
+</html>

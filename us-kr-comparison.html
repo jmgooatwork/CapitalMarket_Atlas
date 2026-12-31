@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23174c8f'/%3E%3Cpath d='M8 25V12l7 6v7H8zm7-7l7-7 6 6v8h-6v-5l-4 4-3-6z' fill='%235eead4'/%3E%3C/svg%3E">
+  <title>미국-한국 자본시장 제도 비교 (2026.12.31) · Market Atlas</title>
+  <meta name="description" content="미국 자본시장 구조(2026.12.23)와 한국 자본시장 구조(2026.12.31)를 바탕으로 법규·거래소/ATS·시세/정보이용사·청산/예탁/증권금융·Order Flow·가격안정화·종가경매·2027~2028 로드맵까지 24대 축으로 정밀 비교한 종합 리포트">
+  <style>
+    :root {
+      --ink:#13223c; --navy:#0e1e38; --muted:#56677f; --body-ink:#2f4059;
+      --soft:#f5f8fc; --surface:#ffffff; --page-bg:#ffffff; --line:#dfe6ef;
+      --us:#2459de; --us-bg:#f2f6fe; --us-border:#bfd4ff; --us-ink:#1a46b8;
+      --kr:#087b6b; --kr-bg:#edf9f6; --kr-border:#9ce2d3; --kr-ink:#066053;
+      --tk-bg:#fffbeb; --tk-border:#fcd34d; --tk-ink:#92400e;
+      --code-bg:#eef3fa; --code-ink:#183d8f;
+      --header-bg:rgba(255,255,255,.96);
+      --header:70px;
+      font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+      color:var(--ink); line-height:1.68; letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere; font-size:16px;
+    }
+    [data-theme="dark"] {
+      --ink:#e4edf9; --navy:#f8fbff; --muted:#93a7c4; --body-ink:#c8d6ea;
+      --soft:#152137; --surface:#0f182a; --page-bg:#0a101d; --line:#23334f;
+      --us:#689bff; --us-bg:#132342; --us-border:#294985; --us-ink:#8eb6ff;
+      --kr:#34d399; --kr-bg:#0f2b27; --kr-border:#1f5e53; --kr-ink:#5eead4;
+      --tk-bg:#2a2011; --tk-border:#855c18; --tk-ink:#fcd34d;
+      --code-bg:#1a2a47; --code-ink:#9fc0ff;
+      --header-bg:rgba(10,16,29,.95);
+    }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--page-bg); color:var(--ink); }
+    a { color:inherit; text-decoration:none; }
+    button,input { font:inherit; color:inherit; }
+
+    header {
+      position:sticky; top:0; z-index:20; height:var(--header);
+      background:var(--header-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+    }
+    .shell { width:min(92%,1280px); margin:0 auto; }
+    .top { height:100%; display:flex; align-items:center; gap:24px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--navy); white-space:nowrap; }
+    .brand small { font-size:12px; font-weight:700; color:#fff; background:linear-gradient(90deg,var(--us),var(--kr)); padding:2px 9px; border-radius:99px; }
+    nav { display:flex; align-items:center; gap:20px; height:100%; overflow-x:auto; }
+    nav a { font-size:14.5px; font-weight:600; color:var(--muted); white-space:nowrap; padding:6px 2px; border-bottom:2.5px solid transparent; }
+    nav a:hover { color:var(--us); }
+    nav a.active { color:var(--navy); font-weight:800; border-bottom-color:var(--us); }
+    .tools { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .pdf-btn {
+      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px;
+      background:linear-gradient(90deg,var(--us),var(--kr)); color:#fff; font-size:13.5px; font-weight:700; white-space:nowrap;
+    }
+    .pdf-btn:hover { opacity:.92; color:#fff; }
+    .icon-btn {
+      width:38px; height:38px; border-radius:9px; border:1px solid var(--line); background:var(--surface);
+      display:grid; place-items:center; cursor:pointer;
+    }
+
+    .hero {
+      background:linear-gradient(120deg, var(--us-bg) 0%, var(--surface) 50%, var(--kr-bg) 100%);
+      border-bottom:1px solid var(--line); padding:44px 0 36px;
+    }
+    .hero-badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .hb-us { padding:4px 11px; border-radius:99px; font-size:12.5px; font-weight:800; background:var(--us); color:#fff; }
+    .hb-kr { padding:4px 11px; border-radius:99px; font-size:12.5px; font-weight:800; background:var(--kr); color:#fff; }
+    .hb-dt { padding:4px 11px; border-radius:99px; font-size:12.5px; font-weight:700; background:var(--surface); border:1px solid var(--line); color:var(--muted); }
+    .hero h1 { margin:0 0 12px; font-size:clamp(28px,3.6vw,40px); color:var(--navy); letter-spacing:-.04em; line-height:1.25; }
+    .hero p { margin:0 0 20px; max-width:880px; color:var(--body-ink); font-size:16.5px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px; }
+    .cat-pill {
+      padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:var(--surface);
+      font-size:13.5px; font-weight:700; color:var(--body-ink); cursor:pointer;
+    }
+    .cat-pill:hover { border-color:var(--us); color:var(--us); }
+    .cat-pill.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+    [data-theme="dark"] .cat-pill.active { background:var(--us); border-color:var(--us); }
+
+    .layout { display:grid; grid-template-columns:270px minmax(0,1fr); gap:36px; padding:32px 0 80px; align-items:start; }
+    aside {
+      position:sticky; top:calc(var(--header) + 18px);
+      max-height:calc(100vh - var(--header) - 36px); overflow-y:auto;
+      border:1px solid var(--line); border-radius:14px; padding:16px 14px; background:var(--surface);
+    }
+    .search-box input {
+      width:100%; padding:9px 12px; border-radius:9px; border:1px solid var(--line);
+      background:var(--soft); font-size:13.5px;
+    }
+    .search-meta { font-size:12px; color:var(--muted); margin:6px 2px 12px; }
+    .toc-link {
+      display:flex; gap:8px; padding:8px 9px; border-radius:8px; font-size:13.5px; color:var(--body-ink); line-height:1.4; margin-bottom:2px;
+    }
+    .toc-link:hover, .toc-link.active { background:var(--us-bg); color:var(--us-ink); font-weight:700; }
+    .toc-num { font-weight:800; color:var(--us); flex:none; }
+
+    article { min-width:0; }
+    .cmp-chapter { margin-bottom:52px; padding-bottom:38px; border-bottom:1.5px solid var(--line); scroll-margin-top:88px; }
+    .ch-meta { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .ch-cat { font-size:12px; font-weight:800; color:var(--kr-ink); background:var(--kr-bg); border:1px solid var(--kr-border); padding:2px 9px; border-radius:99px; }
+    .ch-num { font-size:15px; font-weight:900; color:var(--us); }
+    .cmp-chapter h2 { margin:0 0 12px; font-size:26px; color:var(--navy); letter-spacing:-.035em; }
+    .ch-lead { margin:0 0 24px; font-size:16px; color:var(--body-ink); line-height:1.8; padding-left:14px; border-left:3.5px solid var(--us); }
+
+    /* DNA Grid */
+    .dna-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin:20px 0 28px; }
+    .dna-card { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); }
+    .dna-axis { padding:10px 14px; background:var(--soft); font-weight:800; font-size:14px; color:var(--navy); border-bottom:1px solid var(--line); }
+    .dna-us { padding:12px 14px; background:var(--us-bg); border-bottom:1px solid var(--line); }
+    .dna-kr { padding:12px 14px; background:var(--kr-bg); }
+    .dna-us p, .dna-kr p { margin:6px 0 0; font-size:13.8px; line-height:1.62; color:var(--body-ink); }
+
+    .pill-us, .pill-kr {
+      display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:99px; color:#fff;
+    }
+    .pill-us { background:var(--us); }
+    .pill-kr { background:var(--kr); }
+
+    /* Side-by-side Pair Card */
+    .pair-card {
+      margin:24px 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface);
+      box-shadow:0 2px 10px rgba(15,23,42,.04);
+    }
+    .pair-title {
+      margin:0; padding:15px 20px; font-size:17.5px; font-weight:800; color:var(--navy);
+      background:var(--soft); border-bottom:1px solid var(--line);
+    }
+    .pair-cols { display:grid; grid-template-columns:1fr 1fr; }
+    .col-us { padding:18px 20px; background:var(--us-bg); border-right:1px solid var(--line); }
+    .col-kr { padding:18px 20px; background:var(--kr-bg); }
+    .col-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:12.5px; font-weight:700; color:var(--muted); }
+    .pair-cols ul { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:10px; }
+    .pair-cols li { font-size:14.7px; line-height:1.74; color:var(--body-ink); }
+    .pair-takeaway {
+      padding:14px 20px; background:var(--tk-bg); border-top:1px solid var(--tk-border);
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .tk-badge {
+      flex:none; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px;
+      background:#d97706; color:#fff; margin-top:2px;
+    }
+    .pair-takeaway p { margin:0; font-size:14.5px; line-height:1.7; color:var(--tk-ink); font-weight:500; }
+
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em; background:var(--code-bg); color:var(--code-ink); padding:2px 6px; border-radius:5px; }
+
+    .tbl-wrap { margin:22px 0; overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .tbl-caption { padding:11px 16px; font-size:13.8px; font-weight:800; color:var(--navy); background:var(--soft); border-bottom:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; padding:11px 14px; background:var(--soft); color:var(--navy); font-weight:800; border-bottom:1.5px solid var(--line); }
+    td { padding:10px 14px; border-bottom:1px solid var(--line); color:var(--body-ink); vertical-align:top; line-height:1.65; }
+    td:first-child { font-weight:700; color:var(--navy); }
+    tbody tr:last-child td { border-bottom:none; }
+
+    .callout { margin:22px 0; border-radius:14px; padding:18px 22px; background:var(--tk-bg); border:1px solid var(--tk-border); }
+    .callout-head { display:flex; align-items:center; gap:9px; margin-bottom:10px; }
+    .callout-badge { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:#d97706; color:#fff; }
+    .callout-title { font-size:15.5px; font-weight:800; color:var(--tk-ink); }
+    .callout-body p { margin:8px 0; font-size:14.7px; line-height:1.76; color:var(--body-ink); }
+
+    .diagram-box { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:#ffffff; }
+    .diagram-box svg { width:100%; height:auto; display:block; }
+    .diagram-box figcaption { margin-top:10px; text-align:center; font-size:13px; font-weight:700; color:#475569; }
+
+    footer { border-top:1px solid var(--line); padding:26px 0 40px; font-size:13.5px; color:var(--muted); background:var(--soft); }
+    .foot-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; align-items:center; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns:1fr; }
+      aside { position:static; max-height:none; }
+      .pair-cols { grid-template-columns:1fr; }
+      .col-us { border-right:none; border-bottom:1px solid var(--line); }
+      .pdf-btn span { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <a class="brand" href="index.html">
+        <span>Market Atlas</span>
+        <small>US vs KR 비교</small>
+      </a>
+      <nav aria-label="포털 내비게이션">
+        <a href="index.html#overview">포털 홈</a>
+        <a href="index.html#guide/p1-legal-system">미국 자본시장</a>
+        <a href="kr-capital-market.html">한국 자본시장</a>
+        <a href="us-kr-comparison.html" class="active">한·미 제도 비교</a>
+        <a href="index.html#labs/lab-orderbook">매칭 랩(12)</a>
+        <a href="index.html#glossary">용어집</a>
+      </nav>
+      <div class="tools">
+        <a class="pdf-btn" href="미국-한국 자본시장 제도 비교_20261231.pdf" download>비교 리포트 PDF <span>받기</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" title="라이트/다크 전환" aria-label="테마 전환">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell">
+      <div class="hero-badges">
+        <span class="hb-us">미국 US · 2026.12.23 기준</span>
+        <span class="hb-kr">한국 KR · 2026.12.31 기준</span>
+        <span class="hb-dt">9개 장 · 6종 비교 도식 · 24대 축 마스터 대조표</span>
+      </div>
+      <h1>미국 · 한국 자본시장 제도 비교</h1>
+      <p>『미국 자본시장 구조(2026.12.23)』와 『한국 자본시장 구조(2026.12.31)』를 바탕으로, 양국의 법규·감독체계, 거래소·ATS 경쟁, 시세(SIP vs 정보이용사·Non-Display), 청산·예탁·증권금융(DTCC vs KRX·KSD·KSFC), Order Flow·PFOF·SOR, 가격안정화(LULD vs VI), 시·종가 경매 및 2027~2028년 수렴 로드맵을 직관적 좌우 대조(US 블루 vs KR 에메랄드)와 구조적 통찰로 정리했습니다.</p>
+      <div class="filter-bar" role="group" aria-label="영역별 필터">
+        <button type="button" class="cat-pill active" data-cat="전체">전체</button><button type="button" class="cat-pill" data-cat="총론">총론</button><button type="button" class="cat-pill" data-cat="법규·감독">법규·감독</button><button type="button" class="cat-pill" data-cat="시장·ATS">시장·ATS</button><button type="button" class="cat-pill" data-cat="시세·데이터">시세·데이터</button><button type="button" class="cat-pill" data-cat="청산·예탁·증금">청산·예탁·증금</button><button type="button" class="cat-pill" data-cat="주문흐름·SOR">주문흐름·SOR</button><button type="button" class="cat-pill" data-cat="매매·가격안정">매매·가격안정</button><button type="button" class="cat-pill" data-cat="경매·마감">경매·마감</button><button type="button" class="cat-pill" data-cat="로드맵·총정리">로드맵·총정리</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell layout">
+    <aside aria-label="목차 및 검색">
+      <div class="search-box">
+        <input type="search" id="cmp-search" placeholder="비교 키워드 검색 (예: PFOF, T+1, SIP, KSFC, LULD)...">
+        <div class="search-meta" id="cmp-meta">전체 9개 장 표시 중</div>
+      </div>
+      <a class="toc-link" href="#cmp-ch1" data-cat="총론" data-target="cmp-ch1"><span class="toc-num">제1장.</span><span>한눈에 보는 미국 vs. 한국 자본시장 구조 DNA</span></a><a class="toc-link" href="#cmp-ch2" data-cat="법규·감독" data-target="cmp-ch2"><span class="toc-num">제2장.</span><span>법규 체계 · 감독기관 · 자율규제 · 불공정거래 및 공매도 비교</span></a><a class="toc-link" href="#cmp-ch3" data-cat="시장·ATS" data-target="cmp-ch3"><span class="toc-num">제3장.</span><span>거래소 · 대체거래소(ATS) 경쟁 구도 · 수수료 · 거래시간 비교</span></a><a class="toc-link" href="#cmp-ch4" data-cat="시세·데이터" data-target="cmp-ch4"><span class="toc-num">제4장.</span><span>시세(마켓데이터) · 통합시세(SIP) 및 정보이용사 체계 비교</span></a><a class="toc-link" href="#cmp-ch5" data-cat="청산·예탁·증금" data-target="cmp-ch5"><span class="toc-num">제5장.</span><span>청산(CCP) · 예탁(CSD) · 증권금융 및 결제주기(T+1) 비교</span></a><a class="toc-link" href="#cmp-ch6" data-cat="주문흐름·SOR" data-target="cmp-ch6"><span class="toc-num">제6장.</span><span>주문 흐름(Order Flow) · PFOF · 최선집행의무 및 SOR 비교</span></a><a class="toc-link" href="#cmp-ch7" data-cat="매매·가격안정" data-target="cmp-ch7"><span class="toc-num">제7장.</span><span>호가체계 · 매매규칙 및 가격안정화 장치 비교</span></a><a class="toc-link" href="#cmp-ch8" data-cat="경매·마감" data-target="cmp-ch8"><span class="toc-num">제8장.</span><span>시가 · 종가 경매 및 장 마감 직전 이벤트 처리 비교</span></a><a class="toc-link" href="#cmp-ch9" data-cat="로드맵·총정리" data-target="cmp-ch9"><span class="toc-num">제9장.</span><span>2027~2028년 글로벌 제도 수렴 로드맵 · 전략적 시사점 및 마스터 비교표</span></a>
+    </aside>
+
+    <article id="cmp-body">
+      <section class="cmp-chapter" id="cmp-ch1" data-cat="총론"><div class="ch-meta"><span class="ch-cat">총론</span><span class="ch-num">제1장.</span></div><h2>한눈에 보는 미국 vs. 한국 자본시장 구조 DNA</h2><p class="ch-lead">미국과 한국은 모두 세계 최상위권의 전자화·유동성을 갖춘 자본시장이지만, 그 기저에 흐르는 제도 설계 철학은 극명하게 대조됩니다. 미국이 &#x27;다중 경쟁·파편화·사후 공시·시장 자율&#x27;을 축으로 진화했다면, 한국은 &#x27;통합 법규·공개 투명성(Lit)·인프라 안전판·사전 보호&#x27;를 중심축으로 발전해 왔습니다.</p><div class="dna-grid"><div class="dna-card"><div class="dna-axis">규율 철학</div><div class="dna-us"><span class="pill-us">미국 US</span><p>기능별 분법주의 + 17 CFR Part 242 미시구조 규율 + Form ATS-N 완전공시</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>단일 통합 자본시장법(포괄주의) + 금융위·KRX 수직 위임 규율</p></div></div><div class="dna-card"><div class="dna-axis">시장 구조</div><div class="dna-us"><span class="pill-us">미국 US</span><p>초파편화: 정규거래소 16+ · ATS 40+ · Wholesaler 장외 50%</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>2원 Lit 경쟁: KRX(정규) + NXT(ATS, 2025.3 출범), 다크풀·PFOF 불허</p></div></div><div class="dna-card"><div class="dna-axis">시세 인프라</div><div class="dna-us"><span class="pill-us">미국 US</span><p>법정 공적 SIP(NBBO 1단계) + 유료 거래소 Direct Feed 이원화</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>공적 SIP 부재 → 코스콤 통합시세 · KRX 정보이용규정(10단계 기본, Non-Display)</p></div></div><div class="dna-card"><div class="dna-axis">사후 인프라</div><div class="dna-us"><span class="pill-us">미국 US</span><p>민간 지주 DTCC 단일 지배(NSCC·FICC·DTC), T+1 시행 완료</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>KRX(CCP) · KSD(CSD) · KSFC(증권금융) 3축 분업, T+2 → 2028 하반기 T+1</p></div></div><div class="dna-card"><div class="dna-axis">가격 안정화</div><div class="dna-us"><span class="pill-us">미국 US</span><p>가격제한폭 없음 · MWCB · LULD 5분 전면 정지</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>±30% 일일 가격제한폭 · CB(NXT 연동) · 사이드카 · VI 2분 단일가</p></div></div><div class="dna-card"><div class="dna-axis">종가 경매</div><div class="dna-us"><span class="pill-us">미국 US</span><p>상장거래소 독점 + 접속체결 병행 (Nasdaq 전자 vs NYSE DMM/Parity)</p></div><div class="dna-kr"><span class="pill-kr">한국 KR</span><p>KRX 독점 + 접속체결·NXT 전면 중단 (100% 전자 · 임의종료 30초)</p></div></div></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 1-1 미국 vs. 한국 자본시장 핵심 지표 및 제도 스냅샷 (2026년 12월 31일 기준)</div><table><thead><tr><th>비교 축</th><th>미국 (US · 2026.12.23 기준)</th><th>한국 (KR · 2026.12.31 기준)</th></tr></thead><tbody><tr><td>핵심 법률</td><td>1933년 증권법 · 1934년 거래소법 · 1940년 투자회사/자문업법 · CEA</td><td>자본시장과 금융투자업에 관한 법률(통합법) · 전자증권법</td></tr><tr><td>공적 감독기관</td><td>이원화: <strong>SEC</strong>(증권) vs. <strong>CFTC</strong>(선물·옵션·스왑)</td><td>통합 감독: <strong>금융위원회(FSC·증선위)</strong> + <strong>금융감독원(FSS)</strong></td></tr><tr><td>자율규제기구(SRO)</td><td><strong>FINRA</strong>(비거래소 브로커·장외) + 각 정규거래소(SROs) + DTCC 자회사</td><td><strong>한국거래소(KRX 시장감시위원회)</strong> + <strong>금융투자협회(KOFIA)</strong></td></tr><tr><td>주식 거래 플랫폼</td><td>정규거래소 16+ · ATS 약 40+ · Wholesaler(OTC 약 35~38%)</td><td><strong>KRX</strong>(정규) + <strong>NXT</strong>(ATS, 합산 거래대금 ~34~35% · 거래량 15%룰 관리)</td></tr><tr><td>주식 거래시간</td><td><strong>하루 23시간</strong> (정규 09:30~16:00 + 프리/애프터 + <strong>2026.12 야간 21~04시</strong>)</td><td><strong>하루 12시간</strong> (NXT 프리 08:00~ + 정규 + <strong>KRX 애프터 16~20시</strong> · 파생야간 19h)</td></tr><tr><td>리테일 주문 경로</td><td>Wholesaler 장외 내부화 · PFOF 허용 · 표면 수수료 0원 · Sub-Penny 개선</td><td><strong>PFOF·내부화 전면 금지</strong> · 100% KRX/NXT 공개 호가창(Lit) 경합</td></tr><tr><td>최소 호가단위</td><td><code>$1</code> 이상 일괄 <strong><code>$0.01</code></strong> (일부 <code>$0.005</code> 도입은 2027.11 연장)</td><td>주가 7구간 <strong>계단식 호가단위</strong>(1원~1,000원) + <strong>중간가 호가(0.5틱, 2025.3~)</strong></td></tr><tr><td>주식 매도 과세</td><td>증권거래세 <strong>0%</strong> (극소액 SEC Section 31 Fee만 존재)</td><td><strong>2026.1.1 인상 환원 0.20%</strong> (코스피 0.05%+농특세 0.15% / 코스닥 0.20%)</td></tr><tr><td>결제주기</td><td><strong>T+1</strong> (2024년 5월 28일 전면 시행 완료)</td><td>현행 <strong>T+2</strong> (<strong>2028년 하반기 T+1 전환 로드맵</strong> 추진 중)</td></tr><tr><td>투자자 현금보호</td><td>SEC Rule 15c3-3 분리보관 + <strong>SIPC</strong> 보호(증권·현금 합산 $50만, 현금 $25만)</td><td><strong>자본시장법 제74조 한국증권금융(KSFC) 100% 별도예치</strong> + 예금자보호 <strong>1억 원</strong>(2025.9)</td></tr></tbody></table></div></section><section class="cmp-chapter" id="cmp-ch2" data-cat="법규·감독"><div class="ch-meta"><span class="ch-cat">법규·감독</span><span class="ch-num">제2장.</span></div><h2>법규 체계 · 감독기관 · 자율규제 · 불공정거래 및 공매도 비교</h2><p class="ch-lead">자본시장의 규칙이 어디서 만들어지고 누가 집행하는가의 차이는 시장 참여자의 컴플라이언스 비용과 규제 진화 속도를 결정합니다.</p><div class="pair-card"><h3 class="pair-title">2.1 법률 체계 및 하위 위임 구조</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>기능별 다수 연방법 분화</strong>: 1933년 증권법(발행, 15 U.S.C. Ch. 2A), 1934년 거래소법(유통·중개·거래소, 15 U.S.C. Ch. 2B), 1940년 투자회사법·투자자문업법, 상품거래소법(CEA).</li><li><strong>SEC 행정규칙(17 C.F.R. Part 242)</strong>에 시장 미시구조 룰(Reg NMS, Reg ATS, Reg SHO, Reg SCI)을 초정밀 명문화.</li><li>각 정규거래소(SRO)와 FINRA가 방대한 자체 Rulebook을 운영하며 규칙 개정 시 <strong>Form 19b-4</strong>로 SEC 승인 획득.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>단일 통합법(자본시장법) + 포괄주의</strong>: 2009년 6개 업권법을 통합해 증권·파생·펀드·신탁·자문·일임을 일관 규율(원금손실 가능성 기준 포괄 포섭).</li><li><strong>4계층 수직 위임</strong>: 법률(국회) → 대통령령(시행령) → 금융위 고시(금융투자업규정) → KRX·NXT·KSD·KOFIA 업무규정·시행세칙(<code>rule.krx.co.kr</code>).</li><li>실무 핵심 수치(호가단위, VI 비율, 단일가 배분, 애프터마켓 규칙)는 거래소 시행세칙에서 기동성 있게 운영.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 법령의 역사적 분화가 깊어 크로스 마켓 규율(SEC vs CFTC)과 방대한 개별 SRO 룰 추적이 필수인 반면, 한국은 단일 자본시장법 우산 아래 제도 일관성이 높고 정책 변경 시 시장 전체로 일괄 전파되는 특징을 갖습니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">2.2 공적 감독기관 및 자율규제기구(SRO)</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>연방 규제 이원화</strong>: 증권·주식옵션은 <strong>SEC</strong>, 지수·원자재 선물 및 스왑(CME 등)은 <strong>CFTC</strong>가 별도 관할 → 현·선물 교차 시세조종 단속 시 양 기관 공조 필수.</li><li><strong>자율규제 이원화</strong>: 3,400+ 브로커·ATS·장외시장을 감독하는 민간 비영리 기구 <strong>FINRA</strong>(Section 15A)와 각 영리 상장 정규거래소(<strong>SROs</strong>, Section 6)가 역할 분담.</li><li>교차시장 감시를 위해 전미 주문 생애주기를 밀리초 단위로 중앙 수집하는 <strong>CAT(Rule 613)</strong> 구축.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>증권·파생 통합 감독</strong>: 정책·법령·인가·제재 의결은 <strong>금융위원회(FSC)·증권선물위원회(SFC)</strong>, 상시 검사·공시심사·기획조사는 <strong>금융감독원(FSS)</strong>이 담당하되 현물·파생 관할이 단일화됨.</li><li><strong>KRX 시장감시위원회</strong>가 KRX뿐 아니라 <strong>NXT(ATS) 체결 데이터까지 연계해 교차시장 통합 감시</strong>를 직접 수행(NXT는 SRO 지위 없음).</li><li><strong>금융투자협회(KOFIA)</strong>가 금융투자회사 영업행위 자율규제·K-OTC·장외채권 호가집중을 분담.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>한국은 현·선물 감독과 KRX·NXT 시장감시가 통합되어 있어 교차시장 불공정거래 탐지의 사각지대가 구조적으로 적은 반면, 미국은 다수 거래소·ATS·선물거래소가 분절되어 CAT·TRF 같은 막대한 통합 보고 인프라가 필수입니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">2.3 공매도(Short Selling) 및 불공정거래 제재 체계</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>Regulation SHO (17 C.F.R. §§242.200~204)</strong>: 매도 전 차입 가능성 확인(Locate 의무), 결제실패(FTD) 강제청산(Close-out), <strong>대체 업틱룰(Rule 201)</strong>: 전일 종가 대비 10% 이상 급락 종목에 한해 당일·익일 조건부 적용.</li><li>기관 대차 상환기간·담보비율에 대한 법정 일괄 상한 없음(시장 계약 자율); 무차입 공매도는 사후 결제실패·브로커 감사 중심 적발.</li><li>SEC 민사집행(과징금·부당이득 환수·임원취임금지) 및 법무부(DOJ) 형사기소·집단소송(Class Action) 활성화.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>2025.3.31 전산화 전면 재개</strong>: 모든 일정 규모 이상 기관에 <strong>자체 잔고관리시스템</strong> 의무화 + <strong>KRX 중앙점검시스템(NSDS)</strong>이 T+2일 전수 매매·잔고 대조로 무차입 공매도를 상시 적발.</li><li><strong>조건 일원화 &amp; 상시 업틱룰</strong>: 기관 대차·개인 대주 모두 상환기간 <strong>기본 90일(최장 12개월)</strong>·담보비율 <strong>105% 이상</strong> 통일, 전 종목 상시 업틱룰 + 공매도 과열종목 지정제.</li><li><strong>2024~2025년 초강력 제재</strong>: 부당이득 최대 2배 행정 과징금 + <strong>2025.4.23 비금전 제재 3종</strong>(금융투자상품 거래제한 최대 5년, 임원선임제한 최대 5년, 의심계좌 지급정지 최대 1년) + 제178조의2 시장질서 교란행위 과징금.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 &#x27;사전 Locate + 10% 급락 시 조건부 업틱룰 + 사후 FTD 청산&#x27;의 시장 자율 친화적 구조인 반면, 한국은 개인 투자자 보호와 무차입 원천 봉쇄를 최우선으로 세계 최고 강도의 전산 중앙검증(NSDS)·조건 통일·비금전 시장퇴출 제재를 구축했습니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch3" data-cat="시장·ATS"><div class="ch-meta"><span class="ch-cat">시장·ATS</span><span class="ch-num">제3장.</span></div><h2>거래소 · 대체거래소(ATS) 경쟁 구도 · 수수료 · 거래시간 비교</h2><p class="ch-lead">한국은 2025년 3월 넥스트레이드(NXT) 출범과 2026년 9월 KRX 애프터마켓 신설로 70년 독점을 깨고 복수시장 시대에 진입했지만, 여전히 16개+ 정규거래소와 40여 개 ATS가 각축하는 미국과는 규제 철학과 수익모델에서 큰 차이를 보입니다.</p><div class="pair-card"><h3 class="pair-title">3.1 정규거래소 vs. 대체거래소(ATS) 규제 철학 및 점유율</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>다층 초파편화 시장</strong>: 3대 그룹(ICE/NYSE·Nasdaq·Cboe) + 독립(IEX·MEMX·MIAX) <strong>16개+ 정규거래소</strong> + <strong>약 40여 개 ATS</strong>(상위 5~6개 과점) + Wholesaler가 경쟁.</li><li><strong>Form ATS-N 완전공시 철학</strong>: ATS는 Broker-Dealer 등록제이며 <strong>비공개 Dark Pool·주문 세그멘테이션(HFT 차단 등)을 전면 허용</strong>. 점유율 상한 없음(단, 5% 초과 + 호가 표시 시에만 Order Display / Fair Access 발동).</li><li><strong>점유율(2024~2025 누적)</strong>: OTC 내부화 ~35~38% + ATS ~11~14%(장외 합계 약 50%) vs. NYSE ~18~21% · Nasdaq ~16~18% · Cboe ~10~13% · 독립 ~5~7%.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>KRX–NXT 2원 Lit 체제</strong>: 금융위 인가제 ATS인 <strong>넥스트레이드(NXT)</strong>만 존재하며, 양 시장 모두 호가를 투명하게 공개하는 <strong>100% Lit 시장</strong> 의무(다크풀·참가자 차별 세그멘테이션 전면 불허).</li><li><strong>거래량 점유율 상한(15%·30% 룰)과 비조치 유예</strong>: 시행령상 KRX 대비 전체 거래량 15%·종목별 30% 상한 존재. 급성장에 따른 거래정지 혼란을 막기 위해 금융위 <strong>비조치의견서(2025.9 → 2026.8~9 1년 연장)</strong>로 종목별 KRX 100% 미만 유예 및 전체 15% 일시 초과 시 2개월 해소 유예 적용.</li><li><strong>점유율(2026년 연중)</strong>: 거래량(주식 수)은 15% 한도 내 관리하되, 고가 대형주(600~700여 개) 집중 효과로 <strong>합산 거래대금 기준 NXT 비중은 약 34~35%</strong>까지 확대(하반기 KRX 애프터마켓 개장 후 30% 안팎 경쟁).</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 &#x27;무제한 허용 + 투명한 공시(Form ATS-N)&#x27;를 통해 50%에 달하는 장외·다크풀 생태계를 키운 반면, 한국은 &#x27;인가제 + 100% Lit + 거래량 상한&#x27;으로 정규거래소 가격발견 중심성을 유지하면서 수수료·시간 경쟁을 유도합니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">3.2 거래소 수수료 모델 및 전사 수익구조</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>3대 요율 모델 분화</strong>: ① <strong>Maker-Taker</strong>(Taker 징수 상한 <code>$0.0030</code>[2027.11 <code>$0.001</code> 인하 예정] → Maker 현금 리베이트 <code>$0.0020~$0.0029</code> 환급), ② <strong>Inverted</strong>(Maker 징수 → Taker 환급, 짧은 대기열 선점), ③ <strong>Flat-Fee/Speed-Bump</strong>(IEX 단일 <code>$0.0009</code> + 350μs 코일).</li><li><strong>비거래 수익 중심(50~70%+)</strong>: ICE·Nasdaq·Cboe는 마켓데이터·코로케이션·포트 접속료·SaaS·지수 라이선싱이 주식 체결 순수익을 압도하는 안정적 구독형 수익구조 완성.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>양(+) 요율 내 차등 수수료 경쟁</strong>: 미국식 <strong>현금 리베이트(마이너스 요율)</strong> 및 Inverted 모델은 부재(매수·매도 양측 모두 수수료 납부). 대신 <strong>NXT</strong>가 <code>Maker 0.00134% · Taker 0.00182% · 단일가 0.00158%</code>를 도입했고, <strong>KRX</strong>(기본 <code>0.0023%</code>)도 2025.12~2026.2 2개월간 동일 수준 한시 차등수수료를 실험(상시 개편 논의 지속).</li><li><strong>거래대금 민감형 + 정보사업 고성장</strong>: KRX는 매매·청산 수수료 비중이 여전히 크나(2025~2026 불장 속 연결 영업수익 1.6조 원대·별도 약 8천억 원대), ETF 300조+·밸류업 지수·코스콤 자회사 IT 수익이 비거래 축을 빠르게 확대 중.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국 거래소는 리베이트 환급(마이너스 수수료)과 멀티 세그먼트(BX·BYX)로 유동성을 쪼개 흡수하는 반면, 한국은 양(+) 요율 범위 내 단순·저렴한 정률 경쟁을 펼치며 증권거래세(0.20%)가 거래소 수수료보다 약 100배 큰 비용 변수를 차지합니다.</p></div></div>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 23시간 vs 한국 12시간 주식 거래시간 비교">
+  <rect x="4" y="4" width="812" height="272" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">미국(23시간) vs. 한국(12시간) 주식시장 거래시간 및 연장세션 구조 비교 (각 현지 시각)</text>
+
+  <!-- US Block -->
+  <rect x="22" y="48" width="776" height="96" rx="10" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="36" y="70" font-size="12" font-weight="800" fill="#1e40af">미국 (US · ET 기준 · 하루 23시간 체제 — 2026.12.6 정규거래소 야간장 개시)</text>
+  <!-- Timeline bars: 04:00 to 04:00 next day = 24h -> 740px -> ~30.8px/h -->
+  <rect x="36" y="82" width="166" height="36" rx="5" fill="#60a5fa"/>
+  <text x="119" y="99" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">Pre-Market</text>
+  <text x="119" y="112" text-anchor="middle" font-size="8.6" fill="#eff6ff">04:00 ~ 09:30</text>
+
+  <rect x="204" y="82" width="204" height="36" rx="5" fill="#2459de"/>
+  <text x="306" y="99" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">Regular Market (정규장)</text>
+  <text x="306" y="112" text-anchor="middle" font-size="8.6" fill="#dbeafe">09:30 ~ 16:00 (Rule 611 · LULD)</text>
+
+  <rect x="410" y="82" width="124" height="36" rx="5" fill="#3b82f6"/>
+  <text x="472" y="99" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">After-Market</text>
+  <text x="472" y="112" text-anchor="middle" font-size="8.6" fill="#eff6ff">16:00 ~ 20:00</text>
+
+  <rect x="536" y="82" width="30" height="36" rx="4" fill="#cbd5e1"/>
+  <text x="551" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">휴장</text>
+
+  <rect x="568" y="82" width="216" height="36" rx="5" fill="#1e3a8a"/>
+  <text x="676" y="99" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">Overnight Session (21:00 ~ 04:00)</text>
+  <text x="676" y="112" text-anchor="middle" font-size="8.4" fill="#bfdbfe">일~목 · ±20% · 지정가 · Nasdaq/Arca/EDGX/ATS</text>
+  <text x="36" y="135" font-size="9.3" fill="#1e3a8a">※ 09:30 시가·16:00 종가 경매 중에도 접속체결 병행 (NYSE Tape A 시가 제외) | 프리·애프터·야간장은 Rule 611·LULD 미적용</text>
+
+  <!-- KR Block -->
+  <rect x="22" y="156" width="776" height="104" rx="10" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="36" y="178" font-size="12" font-weight="800" fill="#065f46">한국 (KR · KST 기준 · 하루 12시간 복수주식시장 — 2026.9.14 KRX 애프터마켓 신설)</text>
+
+  <rect x="36" y="190" width="96" height="36" rx="5" fill="#34d399"/>
+  <text x="84" y="206" text-anchor="middle" font-size="9.3" font-weight="800" fill="#064e3b">NXT 프리</text>
+  <text x="84" y="219" text-anchor="middle" font-size="8.3" fill="#064e3b">08:00~08:50</text>
+
+  <rect x="134" y="190" width="44" height="36" rx="4" fill="#f59e0b"/>
+  <text x="156" y="206" text-anchor="middle" font-size="8.6" font-weight="800" fill="#fff">시가</text>
+  <text x="156" y="219" text-anchor="middle" font-size="7.6" fill="#fef3c7">~09:00</text>
+
+  <rect x="180" y="190" width="262" height="36" rx="5" fill="#087b6b"/>
+  <text x="311" y="206" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">정규 접속매매 (KRX · NXT 메인 동시 경쟁)</text>
+  <text x="311" y="219" text-anchor="middle" font-size="8.5" fill="#d1fae5">09:00(09:00:30) ~ 15:20 (±30% · VI · CB)</text>
+
+  <rect x="444" y="190" width="38" height="36" rx="4" fill="#dc2626"/>
+  <text x="463" y="206" text-anchor="middle" font-size="8.6" font-weight="800" fill="#fff">종가</text>
+  <text x="463" y="219" text-anchor="middle" font-size="7.6" fill="#fee2e2">~15:30</text>
+
+  <rect x="484" y="190" width="54" height="36" rx="4" fill="#64748b"/>
+  <text x="511" y="206" text-anchor="middle" font-size="8.4" font-weight="800" fill="#fff">종가매매</text>
+  <text x="511" y="219" text-anchor="middle" font-size="7.6" fill="#e2e8f0">~16:00</text>
+
+  <rect x="540" y="190" width="244" height="36" rx="5" fill="#0f766e"/>
+  <text x="662" y="206" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">KRX(16~20시) · NXT(15:40~20시) 애프터</text>
+  <text x="662" y="219" text-anchor="middle" font-size="8.4" fill="#ccfbf1">실시간 접속 · ±30% · VI · 지정가 · ETF 제외</text>
+
+  <text x="36" y="246" font-size="9.3" fill="#064e3b">※ 시/종가 단일가 중 NXT 전면 중단 | KRX 프리마켓 2027년 말 목표 | KRX 파생상품은 자체 야간거래(18:00~06:00, 19시간) 별도 가동</text>
+</svg>
+<figcaption>그림 3-1 미국 23시간(정규거래소 야간장) vs. 한국 12시간(KRX 애프터마켓 · NXT) 거래시간 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">3.3 거래시간 및 야간시장(Overnight / After-Market) 확장</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>하루 23시간 체제 돌입</strong>: 정규장(<code>09:30~16:00</code>) + Pre(<code>04:00~09:30</code>) + After(<code>16:00~20:00</code>)에 더해, <strong>2026년 12월 6일</strong>부터 Nasdaq·NYSE Arca·Cboe EDGX·MEMX·24X 정규거래소까지 <strong><code>21:00~04:00</code> Overnight Session</strong> 개시(일~목, ±20%, 지정가만, Rule 611 미적용) — 기존 Blue Ocean ATS 야간 독점 종료.</li><li>NYSE 본장(XNYS)은 Tape A 프리/애프터를 운영하지 않고 자매 거래소(NYSE Arca) 및 타 시장으로 수요 분산.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>하루 12시간 복수주식시장 + 19시간 파생시장</strong>: NXT(<code>08:00~20:00</code>)에 대응해 <strong>2026년 9월 14일 KRX가 10분 단위 시간외단일가를 폐지하고 <code>16:00~20:00</code> KRX 애프터마켓 신설</strong>(실시간 접속, 전일 종가 ±30%, VI 적용, 일반주 ~2,800종목, ETF/ETN 제외; KRX 프리마켓은 2027년 말 목표).</li><li>파생상품은 <strong>2025년 6월 9일 KRX 자체 야간거래(<code>18:00~익일 06:00</code>, 10개 대표 상품)</strong>를 개장해 Eurex 연계를 대체 완료.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>2026년 하반기 한·미 양국 모두 정규거래소가 ATS의 시간외 독점에 정면 대응(미국: 정규거래소 23시간 야간장 / 한국: KRX 애프터마켓 16~20시)함으로써, 글로벌 자본시장이 &#x27;상시 실시간 거래&#x27; 패러다임으로 빠르게 이동했습니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch4" data-cat="시세·데이터"><div class="ch-meta"><span class="ch-cat">시세·데이터</span><span class="ch-num">제4장.</span></div><h2>시세(마켓데이터) · 통합시세(SIP) 및 정보이용사 체계 비교</h2><p class="ch-lead">복수 거래소 환경에서 &#x27;누가 전국 최선호가를 산출하고, 어떤 요금 체계로 데이터를 분배하는가&#x27;는 브로커 SOR, 퀀트 기관, 핀테크, 개인 투자자의 정보 비대칭을 가르는 핵심 인프라 문제입니다.</p><figure class="diagram-box">
+<svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 공적 SIP vs 한국 코스콤 통합시세 및 정보이용사 비교">
+  <rect x="4" y="4" width="812" height="257" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">시세(마켓데이터) 유통 체계 비교: 미국 법정 공적 SIP vs. 한국 코스콤 통합시세 · Non-Display</text>
+
+  <!-- US -->
+  <rect x="20" y="46" width="382" height="200" rx="11" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="34" y="68" font-size="12" font-weight="800" fill="#1e40af">미국 (US) · Reg NMS Rule 602/603 이원 구조</text>
+  <rect x="34" y="80" width="354" height="58" rx="7" fill="#ffffff" stroke="#2459de"/>
+  <text x="46" y="98" font-size="10.3" font-weight="800" fill="#1e3a8a">① 공적 단일 SIP (Tape A/B: SIAC · Tape C: Nasdaq)</text>
+  <text x="46" y="114" font-size="9" fill="#334155">• 16+ 거래소 BBO 집계 → 법정 공식 NBBO(1단계) · 통합 체결 배포</text>
+  <text x="46" y="129" font-size="9" fill="#2563eb">• MDI Rule: 민간 Competing Consolidator · 5단계 Depth · Round Lot 축소</text>
+
+  <rect x="34" y="146" width="354" height="52" rx="7" fill="#ffffff" stroke="#6366f1"/>
+  <text x="46" y="164" font-size="10.3" font-weight="800" fill="#4338ca">② 거래소 독자 Direct Feed (TotalView · Integrated Feed)</text>
+  <text x="46" y="180" font-size="9" fill="#334155">• 유료 고가 L2/L3 전체 호가 깊이 + 코로케이션(Mahwah/Carteret)</text>
+  <text x="46" y="193" font-size="8.8" font-weight="700" fill="#dc2626">• SIP vs Direct 지연차 → HFT Synthetic NBBO 지연차익거래 발생</text>
+
+  <text x="34" y="218" font-size="9.2" font-weight="700" fill="#1e40af">수익 비중: 대형 거래소 주식부문 매출의 ~28~38% + 접속료 ~17~27%</text>
+  <text x="34" y="234" font-size="9" fill="#475569">리테일 제공: 기본 1단계 NBBO 중심 (Level 2 전체 호가 유료)</text>
+
+  <!-- KR -->
+  <rect x="418" y="46" width="382" height="200" rx="11" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="432" y="68" font-size="12" font-weight="800" fill="#065f46">한국 (KR) · 공적 SIP 부재 → 거래소 규정 · 코스콤 통합시세</text>
+  <rect x="432" y="80" width="354" height="58" rx="7" fill="#ffffff" stroke="#087b6b"/>
+  <text x="444" y="98" font-size="10.3" font-weight="800" fill="#065f46">① KRX·NXT 원천 시세 &amp; 코스콤(Koscom) 통합시세</text>
+  <text x="444" y="114" font-size="9" fill="#334155">• 법정 단일 NBBO 없음 → 코스콤 통합시세 또는 증권사 자체 Ticker Plant 조립</text>
+  <text x="444" y="129" font-size="9" fill="#047857">• 기본 피드에 10단계 호가·예상체결·투자자/프로그램 수급까지 풍부 제공</text>
+
+  <rect x="432" y="146" width="354" height="52" rx="7" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="444" y="164" font-size="10.3" font-weight="800" fill="#9a3412">② 정보사업자(Vendor) · 정보이용사 · Non-Display 계약</text>
+  <text x="444" y="180" font-size="9" fill="#7c2d12">• Display(단말기 Pro/비전문가) vs Non-Display(SOR·알고·리스크·AI 별도 정액)</text>
+  <text x="444" y="193" font-size="8.8" font-weight="700" fill="#c2410c">• 20분 지연시세 개인 참고 무료 / Open API 상업 재배포 엄격 금지</text>
+
+  <text x="432" y="218" font-size="9.2" font-weight="700" fill="#065f46">정보사업: ETF 300조+ 밸류업 지수·Data Marketplace 고성장 축</text>
+  <text x="432" y="234" font-size="9" fill="#475569">리테일 제공: 증권사 HTS/MTS에서 10단계 호가·수급 무료 조회 일반화</text>
+</svg>
+<figcaption>그림 4-1 미국 법정 공적 SIP·Direct Feed 이원체계 vs. 한국 코스콤 통합시세·정보이용사(Non-Display) 체계 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">4.1 통합 시세 거버넌스: 법정 공적 SIP(미국) vs. 민간·자체 통합(한국)</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>법정 공적 SIP 의무화 (Reg NMS Rule 602·603)</strong>: 모든 정규거래소와 5%+ Display ATS가 최우선 호가(BBO)와 체결을 Tape A/B(SIAC)·Tape C(Nasdaq)로 의무 전송해 단일 <strong>공식 NBBO</strong>와 통합 체결 테이프를 공표.</li><li><strong>이중 속도 계층</strong>: SIP는 취합·연산에 수십 μs~수 ms가 걸리므로, HFT·기관은 거래소 유료 <strong>Direct Feed</strong>(Nasdaq TotalView, NYSE Integrated Feed)를 코로케이션 랙에서 직수신해 <strong>Synthetic NBBO</strong>를 자체 계산(SIP 지연 차익거래의 근원).</li><li><strong>MDI Rule 개혁</strong>: 단일 SIP 독점 완화를 위해 민간 Competing Consolidator 경쟁, Round Lot 축소(40/10/1주), 5단계 Depth 공개 추진.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>법정 단일 공적 SIP 부재</strong>: 미국처럼 법령으로 단일 공식 NBBO를 독점 산출하는 공적 SIP 기구가 없음.</li><li><strong>코스콤 통합시세 vs. 증권사 자체 조립</strong>: KRX 시세분배 대행사인 <strong>코스콤(Koscom)</strong>이 KRX(EXTURE 3.0)와 NXT 시세를 동시 수신·정규화한 통합시세를 제공하거나, 대형 증권사가 양 시장 피드를 전용선으로 직접 수신해 자체 Ticker Plant에서 10단계 통합호가창을 조립.</li><li><strong>풍부한 기본 데이터 투명성</strong>: 미국 SIP가 1단계(Top-of-Book)만 공표하는 것과 달리, 한국은 표준 실시간 피드 자체에 <strong>10단계 호가·예상체결·VI·투자자별/프로그램 매매동향</strong>이 포함되며 개인 HTS/MTS에서도 무료 조회가 일반화.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 공적 SIP로 법적 기준가(NBBO)를 통일했으나 속도와 깊이에서 프로(Direct Feed)와 일반(SIP) 간 정보 격차가 큰 반면, 한국은 공적 SIP가 없는 대신 기본 10단계 호가·수급의 대중적 접근성이 높고 코스콤이 실질적 통합 허브 역할을 합니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">4.2 시세 라이선스 과금 구조 (Display vs. Non-Display · 정보이용사)</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>거래소별 독자 피드 + SIP 분배금 이중 수익</strong>: SIP 판매 수익은 호가 표출(Quoting) 및 체결(Trading) 점유율 공식으로 거래소에 사후 배분되고, 각 거래소는 자체 Depth-of-Book 피드·코로케이션·포트 접속료(OUCH/ITCH/FIX 포트당 월 수천 달러)로 막대한 고정 수익 창출.</li><li>Professional vs. Non-Professional 단말기 차등 및 Non-Display(알고리즘·다크풀·프라이싱) 카테고리별 라이선스 엄격 부과.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>「KRX 정보이용규정」 · 코스콤 계약 체계</strong>: 원천 생산자(KRX·NXT) → 분배 대행(코스콤) → <strong>정보사업자(Vendor: 분배계약)</strong> / <strong>정보이용사(Subscriber: 최종이용계약)</strong>로 명확히 계층화.</li><li><strong>Display vs. Non-Display 엄격 분리</strong>: 20분 지연시세 및 증권사 고객 단순 조회는 무료이나, <strong>비표시(Non-Display)</strong> 용도(알고리즘 자동매매, <strong>K-SOR</strong>, 리스크/VaR·ETF iNAV 평가, AI/ML 학습, 파생데이터)는 단말기 수와 무관하게 <strong>목적별·시스템별 정액 라이선스</strong>를 별도 체결하고 정기 감사(Audit)를 받아야 함.</li><li>증권사 Open API를 우회해 외부 핀테크가 실시간 시세를 상업적 재배포·AI 신호 생성에 활용하는 행위는 무허가 재배포·Non-Display 위반으로 엄격 통제.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>한·미 모두 AI·알고리즘·SOR 시대가 도래하면서 시세 과금의 무게중심이 &#x27;화면 단말기 수(Display)&#x27;에서 &#x27;기계적 데이터 소비(Non-Display &amp; 파생데이터)&#x27;로 완전히 이동했으며, 복수시장 출범으로 한국에서도 다중 거래소 시세 라이선스 컴플라이언스가 핵심 실무 영역으로 부상했습니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch5" data-cat="청산·예탁·증금"><div class="ch-meta"><span class="ch-cat">청산·예탁·증금</span><span class="ch-num">제5장.</span></div><h2>청산(CCP) · 예탁(CSD) · 증권금융 및 결제주기(T+1) 비교</h2><p class="ch-lead">눈에 잘 띄지 않지만 자본시장의 안정성과 자금 효율을 결정짓는 심장부가 Post-Trade 인프라입니다. 미국은 민간 지주사 DTCC 아래 청산과 예탁을 통합했고, 한국은 거래소(청산)·예탁결제원(예탁)·증권금융(자금/예탁금 보호) 3개 전문 기관이 분업하며 강력한 공공 안전판을 구축했습니다.</p><figure class="diagram-box">
+<svg viewBox="0 0 820 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 DTCC 통합지배 vs 한국 KRX/KSD/KSFC 3축 분업 Post-Trade 비교">
+  <rect x="4" y="4" width="812" height="287" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">사후처리(Post-Trade) 아키텍처 대비: 미국 DTCC 통합 지배 vs. 한국 3축 전문화</text>
+
+  <!-- US Side -->
+  <rect x="20" y="46" width="382" height="230" rx="11" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="34" y="68" font-size="12" font-weight="800" fill="#1e40af">미국 (US) · 민간 지주회사 DTCC 산하 수직 통합</text>
+
+  <rect x="34" y="78" width="354" height="34" rx="7" fill="#1e3a8a"/>
+  <text x="211" y="99" text-anchor="middle" font-size="11.2" font-weight="800" fill="#fff">DTCC (User-Owned, User-Governed 민간 지주사)</text>
+
+  <rect x="34" y="120" width="112" height="72" rx="7" fill="#ffffff" stroke="#2459de"/>
+  <text x="90" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">NSCC (CCP)</text>
+  <text x="90" y="154" text-anchor="middle" font-size="8.8" fill="#334155">주식·ETF·회사채</text>
+  <text x="90" y="168" text-anchor="middle" font-size="8.8" fill="#334155">CNS 순상계 ~98%</text>
+  <text x="90" y="182" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2563eb">T+1 완료 (2024.5)</text>
+
+  <rect x="154" y="120" width="114" height="72" rx="7" fill="#ffffff" stroke="#2459de"/>
+  <text x="211" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">DTC (CSD)</text>
+  <text x="211" y="154" text-anchor="middle" font-size="8.8" fill="#334155">중앙예탁·장부대체</text>
+  <text x="211" y="168" text-anchor="middle" font-size="8.8" fill="#334155">DVP 최종결제</text>
+  <text x="211" y="182" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2563eb">Cede &amp; Co 명의</text>
+
+  <rect x="276" y="120" width="112" height="72" rx="7" fill="#ffffff" stroke="#2459de"/>
+  <text x="332" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">FICC (국채)</text>
+  <text x="332" y="154" text-anchor="middle" font-size="8.8" fill="#334155">미국 국채·MBS</text>
+  <text x="332" y="168" text-anchor="middle" font-size="8.8" fill="#334155">Repo 청산 전담</text>
+  <text x="332" y="182" text-anchor="middle" font-size="8.6" fill="#475569">단일 증금기관 없음</text>
+
+  <rect x="34" y="202" width="354" height="62" rx="7" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="48" y="220" font-size="9.8" font-weight="800" fill="#1e3a8a">• 청산회원 3계층 분업 발달: GCM(Apex·Pershing 대행) / DCM / NCM</text>
+  <text x="48" y="237" font-size="9.6" fill="#1e40af">• 증권금융: 단일 전담기관 부재 → 프라임브로커·은행·SIPC/Rule 15c3-3 분산</text>
+  <text x="48" y="253" font-size="9.6" font-weight="700" fill="#1d4ed8">• 결제주기: 2024년 5월 28일 T+1 전면 시행 완료</text>
+
+  <!-- KR Side -->
+  <rect x="418" y="46" width="382" height="230" rx="11" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="432" y="68" font-size="12" font-weight="800" fill="#065f46">한국 (KR) · KRX(청산) · KSD(예탁) · KSFC(증권금융) 3축 분업</text>
+
+  <rect x="432" y="82" width="114" height="110" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="489" y="102" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">KRX (CCP)</text>
+  <text x="489" y="120" text-anchor="middle" font-size="8.8" fill="#78350f">거래소+청산 통합</text>
+  <text x="489" y="135" text-anchor="middle" font-size="8.8" fill="#78350f">KRX+NXT 통합차감</text>
+  <text x="489" y="150" text-anchor="middle" font-size="8.8" fill="#78350f">장외 KRW IRS 청산</text>
+  <text x="489" y="166" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">공동기금+결제적립금</text>
+  <text x="489" y="182" text-anchor="middle" font-size="8.4" fill="#92400e">체결 즉시 Novation</text>
+
+  <rect x="553" y="82" width="114" height="110" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="610" y="102" text-anchor="middle" font-size="10.8" font-weight="800" fill="#166534">KSD (CSD)</text>
+  <text x="610" y="120" text-anchor="middle" font-size="8.8" fill="#14532d">유일 전자등록기관</text>
+  <text x="610" y="135" text-anchor="middle" font-size="8.8" fill="#14532d">전자증권법 2계층</text>
+  <text x="610" y="150" text-anchor="middle" font-size="8.8" fill="#14532d">한은망 연동 DVP1/3</text>
+  <text x="610" y="166" text-anchor="middle" font-size="8.6" font-weight="700" fill="#15803d">외화증권·대차·펀드넷</text>
+  <text x="610" y="182" text-anchor="middle" font-size="8.4" fill="#166534">2028 하반기 T+1</text>
+
+  <rect x="674" y="82" width="112" height="110" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.3"/>
+  <text x="730" y="102" text-anchor="middle" font-size="10.8" font-weight="800" fill="#9d174d">KSFC (증금)</text>
+  <text x="730" y="120" text-anchor="middle" font-size="8.8" fill="#831843">국내 유일 전담기관</text>
+  <text x="730" y="135" text-anchor="middle" font-size="8.8" fill="#831843">예탁금 100% 별도예치</text>
+  <text x="730" y="150" text-anchor="middle" font-size="8.8" fill="#831843">신용·개인 대주 풀</text>
+  <text x="730" y="166" text-anchor="middle" font-size="8.6" font-weight="700" fill="#be185d">위기시 RP 유동성</text>
+  <text x="730" y="182" text-anchor="middle" font-size="8.4" fill="#9d174d">우리사주·공모주</text>
+
+  <rect x="432" y="202" width="354" height="62" rx="7" fill="#d1fae5" stroke="#34d399"/>
+  <text x="446" y="220" font-size="9.8" font-weight="800" fill="#065f46">• 국내 증권사 대다수가 KRX 직접 결제회원 (GCM·SCM 중심)</text>
+  <text x="446" y="237" font-size="9.6" fill="#064e3b">• 자본시장법 제74조 예탁금 전액 파산격리 + 예금자보호 1억 원(2025.9)</text>
+  <text x="446" y="253" font-size="9.6" font-weight="700" fill="#047857">• 현행 T+2 → 2027.10 인프라·DTCC CTM 연계 → 2028 하반기 T+1 목표</text>
+</svg>
+<figcaption>그림 5-1 미국 DTCC 단일 지배(NSCC·DTC·FICC) vs. 한국 KRX(CCP)·KSD(CSD)·KSFC(증권금융) 3축 분업 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">5.1 Post-Trade 지배구조 및 청산·예탁 메커니즘</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>DTCC 통합 지주회사</strong>: 월가 금융기관이 공동 소유(User-Owned)하는 민간 지주사 산하에 <strong>NSCC</strong>(주식·ETF·회사채 CCP), <strong>FICC</strong>(미국 국채·MBS·Repo CCP), <strong>DTC</strong>(중앙예탁 CSD) 통합 운영.</li><li><strong>NSCC CNS (Continuous Net Settlement)</strong>: 복수 거래소·TRF 체결을 종목별·회원별 순액 차감(순상계율 <strong>약 98%</strong>), T일 수용 시점 채무인수(Novation), 결제실패(FTD) 시 익일 CNS 자동 이월, 모수적 VaR 마진 일 2회+ 징수.</li><li><strong>DTC 예탁</strong>: 법적 명의인(Cede &amp; Co.) 집중 보관 기반 장부상 계좌 대체(Book-Entry) 및 DVP 완료.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>KRX(CCP) · KSD(CSD) · KSFC(증권금융) 3축 분업</strong>: 거래소 내부에 청산결제본부(국내 유일 CCP)를 두어 <strong>KRX와 NXT 체결 물량 및 장외 원화 IRS까지 통합 청산·차감</strong>하고, 최종 소유권 이전은 유일 전자등록기관 <strong>KSD</strong>가 한국은행 <strong>한은금융망(BOK-Wire+)</strong>과 연동해 완결.</li><li><strong>전자증권법 2계층 장부 &amp; DVP Model 1/3</strong>: 2019.9 실물 전면 폐지(완전 비물질화). 장내주식 차감결제는 <strong>DVP Model 3</strong>, 기관결제(운용사–수탁은행–증권사)·장외채권은 <strong>DVP Model 1</strong>(건별 실시간 총액 동시결제).</li><li><strong>KRX 결제이행재원(Default Waterfall)</strong>: ① 불이행 회원 증거금 → ② 불이행 회원 공동기금 → ③ <strong>KRX 자체 결제적립금(Skin-in-the-Game)</strong> → ④ 정상 회원 손해배상공동기금(KRX·NXT 통합 리스크) → ⑤ 추가분담·신용공여.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 거래소(영리 경쟁)와 청산·예탁(DTCC 유틸리티)이 분리되어 멀티 거래소 경쟁의 중립성이 높고, 한국은 KRX가 거래소와 CCP를 겸영하되 NXT 청산을 개방·통합 차감하고 KSD가 전자증권·한은망 DVP를 독립 완결하는 하이브리드 효율을 구현합니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">5.2 증권금융 및 투자자 현금 예탁금 보호 체계</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>전담 단일 증권금융기관 부재</strong>: 신용공여·증권대차·단기 RP 자금조달은 골드만삭스·모건스탠리·JP모건 등 대형 <strong>프라임 브로커(PB)</strong>와 상업은행·FICC 시장이 분산 수행.</li><li><strong>투자자 보호</strong>: SEC Rule 15c3-3(고객 자산 분리보관) + 증권사 파산 시 <strong>SIPC</strong>(증권투자자보호공사)가 계좌당 최대 <strong><code>$500,000</code></strong>(현금 한도 <strong><code>$250,000</code></strong>)까지 보전.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>국내 유일 전담기관 &#x27;한국증권금융(KSFC)&#x27;</strong>: 자본시장법 제324조 기반 &#x27;증권업계의 중앙은행&#x27;. 평상시 신용융자·개인 공매도 통합 대주 풀(담보 105%)·우리사주 전담 수탁·공모주 청약증거금 관리·증권사 RP/담보대출을 수행하고, 위기 시 조 단위 유동성 공급.</li><li><strong>자본시장법 제74조 100% 별도예치</strong>: 증권사 고객 현금 예탁금 <strong>전액(금액 한도 무제한)</strong>을 KSFC에 강제 분리 예치 → 증권사 파산 시 파산재단 제외·KSFC 직접 반환 (2차로 <strong>2025.9 예금자보호한도 1억 원</strong> 이중 안전망).</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>한국증권금융(KSFC)의 100% 투자자예탁금 별도예치와 위기 시 RP 유동성 안전판은 미국에 1:1 대응 기관이 없는 한국 자본시장 특유의 초강력 시스템 안정 장치입니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">5.3 결제주기(T+1) 및 청산회원 계층 구조</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>T+1 결제 완료 (2024년 5월 28일)</strong>: 미결제 리스크·증거금 급감; 반면 한국 등 아시아 투자자(서학개미·기관)에게는 13~14시간 시차로 인한 환전·결제 압박 유발.</li><li><strong>청산회원 3계층 전문 분업</strong>: <strong>GCM</strong>(Apex Clearing, Pershing 등 제3자 전문 청산대행사) · <strong>DCM</strong>(Robinhood Sec, 대형 HFT 자기청산) · <strong>NCM</strong>(중소형 브로커, GCM에 청산 위탁)의 거대한 B2B 청산대행 산업 발달.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>현행 T+2 → 2028년 하반기 T+1 전면 전환 로드맵</strong>: KRX·KSD·KSFC·금투협 공동 추진 (<code>~2027.10</code> 인프라 개편 및 <strong>KSD–DTCC CTM 연계</strong> → 최소 6개월 통합 테스트 → <strong>2028년 하반기 시행</strong>; 원/달러 새벽 2시 외환시장 연장 및 매도대금담보대출 보완 병행).</li><li><strong>직접 결제회원 중심</strong>: 국내 대다수 증권사가 KRX 직접 결제회원(<strong>일반결제회원 GCM</strong> 또는 <strong>자기결제회원 SCM</strong>) 자격을 직접 보유하며, 제3자 청산전문 대행 시장은 미국 대비 소규모.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국이 먼저 T+1을 완료하고 한국이 2028년 하반기 T+1 합류를 준비하면서, 향후 2년간 한국 기관결제(DVP1) STP 자동화와 외국인 야간 환전 체계가 한·미 결제 정합성의 핵심 과제가 됩니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch6" data-cat="주문흐름·SOR"><div class="ch-meta"><span class="ch-cat">주문흐름·SOR</span><span class="ch-num">제6장.</span></div><h2>주문 흐름(Order Flow) · PFOF · 최선집행의무 및 SOR 비교</h2><p class="ch-lead">투자자가 매수 버튼을 누른 순간 주문이 어떤 경로를 거쳐 체결되는가는 한·미 자본시장의 경제적 이해관계와 거래비용 구조를 가장 극명하게 보여줍니다.</p><figure class="diagram-box">
+<svg viewBox="0 0 820 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 Wholesaler/Dark vs 한국 100% Lit Order Flow 비교">
+  <defs>
+    <marker id="cf-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#2459de"/></marker>
+    <marker id="cf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#087b6b"/></marker>
+  </defs>
+  <rect x="4" y="4" width="812" height="307" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">주문 흐름(Order Flow) 구조 대비: 미국 다층 장외/다크풀 vs. 한국 100% Lit 경합</text>
+
+  <!-- Left Panel: US -->
+  <rect x="20" y="46" width="382" height="250" rx="11" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="34" y="68" font-size="12" font-weight="800" fill="#1e40af">미국 (US) · Off-Exchange 약 50% (OTC 35~38% + ATS 11~14%)</text>
+
+  <rect x="34" y="80" width="110" height="44" rx="7" fill="#2459de"/>
+  <text x="89" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Retail 주문</text>
+  <text x="89" y="114" text-anchor="middle" font-size="8.8" fill="#dbeafe">수수료 0원 · PFOF</text>
+  <line x1="144" y1="102" x2="174" y2="102" stroke="#2459de" stroke-width="1.7" marker-end="url(#cf-b)"/>
+  <rect x="178" y="78" width="210" height="50" rx="7" fill="#ffffff" stroke="#2459de"/>
+  <text x="283" y="96" text-anchor="middle" font-size="10.3" font-weight="800" fill="#1e3a8a">Wholesaler (Citadel · Virtu)</text>
+  <text x="283" y="111" text-anchor="middle" font-size="8.8" fill="#334155">독성 평가 → Clean 장외 내부화(Sub-Penny)</text>
+  <text x="283" y="123" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">Toxic 주문만 Lit 거래소로 외부화</text>
+
+  <rect x="34" y="142" width="110" height="46" rx="7" fill="#1e3a8a"/>
+  <text x="89" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">기관 주문</text>
+  <text x="89" y="177" text-anchor="middle" font-size="8.8" fill="#bfdbfe">Slicing · Waterfall</text>
+  <line x1="144" y1="165" x2="174" y2="165" stroke="#2459de" stroke-width="1.7" marker-end="url(#cf-b)"/>
+  <rect x="178" y="138" width="210" height="54" rx="7" fill="#ffffff" stroke="#6366f1"/>
+  <text x="283" y="155" text-anchor="middle" font-size="10.3" font-weight="800" fill="#4338ca">① Dark-First (40+ ATS 다크풀)</text>
+  <text x="283" y="170" text-anchor="middle" font-size="8.8" fill="#334155">Midpoint Peg · MinQty · 주문 세그멘테이션</text>
+  <text x="283" y="184" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4f46e5">② 잔량 → 16+ Lit 거래소 ISO 동시 스윕</text>
+
+  <rect x="34" y="204" width="354" height="78" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="48" y="223" font-size="10.2" font-weight="800" fill="#1e40af">미국 Order Flow 핵심 미시구조 특성</text>
+  <text x="48" y="240" font-size="9.2" fill="#334155">• Rule 611 기계적 Trade-through 금지 (ISO · Price Display Sliding 필수)</text>
+  <text x="48" y="256" font-size="9.2" fill="#334155">• Maker-Taker 리베이트(마이너스 요율) / Inverted / Speed Bump(IEX) 분화</text>
+  <text x="48" y="272" font-size="9.2" font-weight="700" fill="#b45309">• 거래세 0% → HFT 초단타 회전·리베이트 채굴 극대화, Lit 독성 오염 딜레마</text>
+
+  <!-- Right Panel: KR -->
+  <rect x="418" y="46" width="382" height="250" rx="11" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="432" y="68" font-size="12" font-weight="800" fill="#065f46">한국 (KR) · 100% 공개 호가창(Lit Market) 양강 경합</text>
+
+  <rect x="432" y="80" width="110" height="44" rx="7" fill="#087b6b"/>
+  <text x="487" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">개인 주문</text>
+  <text x="487" y="114" text-anchor="middle" font-size="8.8" fill="#d1fae5">PFOF·내부화 금지</text>
+  <line x1="542" y1="102" x2="572" y2="102" stroke="#087b6b" stroke-width="1.7" marker-end="url(#cf-g)"/>
+  <rect x="576" y="78" width="210" height="50" rx="7" fill="#ffffff" stroke="#087b6b"/>
+  <text x="681" y="96" text-anchor="middle" font-size="10.3" font-weight="800" fill="#065f46">증권사 OMS · K-SOR (제68조)</text>
+  <text x="681" y="111" text-anchor="middle" font-size="8.8" fill="#334155">Taker(총비용) · Maker(체결가능성) 배분</text>
+  <text x="681" y="123" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">전량 KRX 또는 NXT 공개 오더북 직행</text>
+
+  <rect x="432" y="142" width="110" height="46" rx="7" fill="#064e3b"/>
+  <text x="487" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">기관·외국인</text>
+  <text x="487" y="177" text-anchor="middle" font-size="8.8" fill="#a7f3d0">다크풀 불허</text>
+  <line x1="542" y1="165" x2="572" y2="165" stroke="#087b6b" stroke-width="1.7" marker-end="url(#cf-g)"/>
+  <rect x="576" y="138" width="210" height="54" rx="7" fill="#ffffff" stroke="#0d9488"/>
+  <text x="681" y="155" text-anchor="middle" font-size="10.3" font-weight="800" fill="#0f766e">장중 분할 + 대량/바스켓 + 종가단일가</text>
+  <text x="681" y="170" text-anchor="middle" font-size="8.8" fill="#334155">VWAP/TWAP · 중간가 호가(0.5틱)</text>
+  <text x="681" y="184" text-anchor="middle" font-size="8.6" font-weight="700" fill="#087b6b">공매도: 기관 잔고시스템 + KRX NSDS 검증</text>
+
+  <rect x="432" y="204" width="354" height="78" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="446" y="223" font-size="10.2" font-weight="800" fill="#065f46">한국 Order Flow 핵심 미시구조 특성</text>
+  <text x="446" y="240" font-size="9.2" fill="#334155">• 기계적 Rule 611 없음 → 증권사 최선집행의무(제68조 · 3개월 점검)</text>
+  <text x="446" y="256" font-size="9.2" fill="#334155">• 양(+) 요율 내 NXT 차등수수료 경쟁 (리베이트 환급 없음)</text>
+  <text x="446" y="272" font-size="9.2" font-weight="700" fill="#b45309">• 매도 거래세 0.20%(2026) → 현물 HFT 억제, 파생·ETF LP·개인 유동성 중심</text>
+</svg>
+<figcaption>그림 6-1 미국 Wholesaler/PFOF·다크풀·ISO Order Flow vs. 한국 100% Lit·K-SOR Order Flow 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">6.1 리테일 주문 흐름 (Retail Flow)과 PFOF</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>Wholesaler 내부화 생태계</strong>: 리테일 브로커(Robinhood, Schwab 등)가 주문을 Citadel Securities·Virtu 등 도매상에게 전송 → 수 μs 내 <strong>독성 평가(Toxicity Scoring)</strong> 수행 → 비지향성 <strong>Clean Flow는 자체 장부 내부화</strong>하고, 정보성 <strong>Toxic Flow만 Lit 거래소로 외부화</strong>.</li><li><strong>비용/수익 분배</strong>: 개인은 표면 매매수수료 <strong>0원</strong> + NBBO 대비 서브페니 가격개선(Price Improvement)을 얻고, 브로커는 <strong>PFOF</strong>(전체의 70~80%가 옵션에서 발생) 수취 → Rule 605(월별 체결품질)·Rule 606(분기별 PFOF/라우팅) 투명 공시.</li><li><strong>구조적 딜레마</strong>: Clean 리테일 물량이 빠진 Lit 거래소 호가창은 역선택 위험이 커지는 &#x27;독성 오염&#x27; 압력에 직면.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>PFOF 및 장외 내부화 전면 불허</strong>: 개인 투자자 주문 100%가 증권사 OMS/K-SOR을 거쳐 KRX 또는 NXT의 <strong>공개 호가창(Lit Order Book)</strong>으로 직접 진입하여 기관·외국인과 동일 조건 경합.</li><li><strong>풍부한 공개 유동성 vs. 높은 개인 비중 변동성</strong>: 코스피 ~50%·코스닥 ~75%에 달하는 개인 유동성이 공개 호가창을 두텁게 채워 독성 오염은 적으나, 테마주 단기 쏠림과 신용융자·미수 반대매매(시가단일가 하한가 투매) 충격이 잦음.</li><li><strong>증권사 수익 다각화</strong>: 무료 수수료 프로모션 경쟁 속에 PFOF 대신 신용융자 이자·해외주식 위탁/환전·예탁금 이용료 스프레드·WM에서 수익 창출.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 리테일 주문을 장외에서 분리 가공해 &#x27;0원 수수료 + 가격개선&#x27;을 주되 이해상충과 공개 호가창 독성화를 감수하고, 한국은 공개 호가창의 완전한 투명성과 공정 경합을 지키는 대신 2025년 중간가 호가(0.5틱)로 스프레드 절감을 장내에서 구현합니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">6.2 기관 대량주문(Institutional) · HFT 및 시장조성(MM/LP)</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>Dark-First Waterfall → ISO 동시 스윕</strong>: 모주문(Parent)을 VWAP/TWAP/POV/IS로 분할한 뒤, 40+ 다크풀(Midpoint Peg + MinQty)을 먼저 탐색하고 잔량은 <strong>ISO(Intermarket Sweep Order)</strong> 플래그와 지연 동기화(Latency Pacing)로 16+ Lit 거래소를 동시 격파.</li><li><strong>초고속 HFT·차익거래 극대화</strong>: 거래세 0% + 리베이트 환경에서 코로케이션(NJ Mahwah/Carteret)·FPGA·시카고 CME↔뉴저지 마이크로웨이브(4.0ms) 현·선물 차익거래 발달. 반작용으로 IEX(350μs 코일)·IntelligentCross(AI 미세 랜덤 지연) 방어 모델 등장.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>다크풀 부재 → 장중 분할 + 대량/바스켓 + 종가 단일가</strong>: 장중 실행 알고리즘(K-VWAP 등)과 더불어 KRX·NXT의 <strong>시간외 대량매매·바스켓매매</strong> 및 장외 블록딜을 한국형 크로싱 수단으로 활용. MSCI·선물옵션 동시만기일 종가단일가(<code>15:20~15:30</code>) 집중도 극대화.</li><li><strong>증권거래세(0.20%)의 HFT 억제 효과</strong>: 매도 거래세 20bp 때문에 현물 리베이트 채굴 HFT는 제한되고, 거래세가 없는 <strong>KOSPI 200 파생(주간·야간)·ETF LP·KRX/NXT 복수시장 괴리 차익거래</strong> 중심으로 알고리즘 발전. 공식 <strong>MM·LP</strong>에 수수료 감면·요건별 거래세 면제 인센티브 부여.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>증권거래세 0%와 다크풀·리베이트 허용 여부가 미국(초단타·다크풀·마이크로웨이브)과 한국(파생·ETF LP·대량/바스켓·종가단일가)의 기관·HFT 생태계를 완전히 다른 방향으로 진화시켰습니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">6.3 복수시장 최선집행의무(Best Execution) 및 SOR 철학</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>기계적 가격보호(Rule 611) + 절차적 최선집행(FINRA Rule 5310) 병행</strong>: 매칭엔진 차원에서 타 시장 보호호가 침범(Trade-through)을 금지(ISO·Price Display Sliding 유발)하면서, 브로커는 분기별 체결품질 감사(6대 요소)를 수행.</li><li><strong>2025~2026년 대전환 동향</strong>: SEC Regulation Best Execution 제안은 <strong>2025.6.17 철회</strong>되었고, <strong>2026.6.11</strong> SEC가 아예 <strong>Rule 611과 Rule 610(e)를 전면 폐지</strong>하고 FINRA Rule 5310 중심으로 전환하는 개정안을 공식 제안(심의 중, 현행 유지).</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>자본시장법 제68조 최선집행의무 단일 축 (Rule 611 없음)</strong>: 거래소 매칭엔진 간 강제 재라우팅·ISO·Price Display Sliding 없이, <strong>증권사 SOR(K-SOR 등)</strong>이 통합호가창을 실시간 비교해 배분.</li><li><strong>이원 배분 기준 &amp; 3개월 점검</strong>: 투자자 별도 지시 최우선 → <strong>Taker</strong>는 총비용(매수)/총대가(매도) 유리 시장(필요 시 KRX·NXT 분할 Split) → <strong>Maker</strong>는 체결가능성(유동성·잔량) 우선 → <strong>3개월마다 점검·재공표</strong> 및 고객 증빙 제공.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국 SEC의 2026년 6월 Rule 611 폐지 제안이 향후 최종 확정된다면, 미국 역시 기계적 거래소 가격보호에서 벗어나 한국(자본시장법 제68조)과 동일한 &#x27;브로커 중심 최선집행의무&#x27; 철학으로 수렴하게 됩니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch7" data-cat="매매·가격안정"><div class="ch-meta"><span class="ch-cat">매매·가격안정</span><span class="ch-num">제7장.</span></div><h2>호가체계 · 매매규칙 및 가격안정화 장치 비교</h2><p class="ch-lead">급격한 가격 변동 앞에서 미국은 &#x27;상·하한가 없이 5분 전면 정지(LULD)로 냉각&#x27;하는 전략을, 한국은 &#x27;±30% 울타리 안에서 빈번한 2분 단일가(VI)로 과속을 제어&#x27;하는 전략을 택했습니다.</p><div class="pair-card"><h3 class="pair-title">7.1 최소 호가단위(Tick Size) 및 서브페니 / 중간가 호가</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>Rule 612 단일 1센트 체계</strong>: 주당 <code>$1.00</code> 이상은 주가 수준과 무관하게 일괄 <strong><code>$0.01</code></strong>(<code>$1</code> 미만 <code>$0.0001</code>). 저가주($2 → 상대 틱 0.50%)와 고가주($500 → 0.002%) 간 상대 틱 편차가 극심. (일부 종목 <code>$0.005</code> 호가단위 도입은 <strong>2027년 11월 첫 영업일로 연장</strong>.)</li><li><strong>비대칭 서브페니 논쟁</strong>: Lit 호가창에는 서브페니 게시가 금지되나, Wholesaler 내부화 및 거래소 Hidden Midpoint Peg 체결에서는 <code>$0.0001</code> 체결이 허용되어 거래소–도매상 간 형평성 논쟁 지속.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>7구간 계단식 호가단위 (통합 현행)</strong>: 2,000원 미만 1원 ~ 500,000원 이상 1,000원(코스피·코스닥·코넥스·NXT 통합; ETF/ETN 5원). 전 주가 구간에서 1틱당 상대 폭이 <strong>0.05%~0.25%</strong>로 균질하게 유지됨.</li><li><strong>중간가 호가(Midpoint, 2025.3.4 KRX·NXT 동시 도입)</strong>: 1틱 스프레드에서 <strong>0.5 호가단위 체결</strong>(예: 100원 구간 50원 단위, 2,000원 미만 1원 구간 원 미만 절사)을 <strong>장내 공개시장에서 대칭적·투명하게 구현</strong>.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>한국의 계단식 호가단위는 미국 단일 1센트 체계의 구조적 부작용(저가주 틱 과대·고가주 호가창 얇아짐)을 사전에 방지하며, 2025년 중간가 호가 도입으로 장외 내부화 없이도 0.5틱 가격개선 효과를 장내로 끌어들였습니다.</p></div></div>
+<figure class="diagram-box">
+<svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 MWCB/LULD vs 한국 ±30%/CB/사이드카/VI 가격안정화 비교">
+  <rect x="4" y="4" width="812" height="252" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">가격안정화 장치 비교: 미국 동적 냉각(무제한 + LULD 5분 정지) vs. 한국 5중 안전망(±30% + VI 2분 단일가)</text>
+
+  <!-- US -->
+  <rect x="20" y="46" width="382" height="196" rx="11" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="34" y="68" font-size="12" font-weight="800" fill="#1e40af">미국 (US) — 가격발견 자유 + 전면 정지 냉각</text>
+  <rect x="34" y="79" width="354" height="32" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="46" y="99" font-size="9.8" font-weight="700" fill="#1e3a8a">일일 가격제한폭: 없음 (하루 ±100% 이상 급등락 가능)</text>
+
+  <rect x="34" y="117" width="354" height="50" rx="6" fill="#ffffff" stroke="#2459de"/>
+  <text x="46" y="135" font-size="9.8" font-weight="800" fill="#1e40af">MWCB (S&amp;P 500 전 시장 서킷브레이커)</text>
+  <text x="46" y="150" font-size="9" fill="#334155">• -7% / -13%: 15분 정지 + 상장거래소 재개경매 (15:25 이후 미발동)</text>
+  <text x="46" y="162" font-size="9" fill="#334155">• -20%: 시각 무관 당일 전면 종료</text>
+
+  <rect x="34" y="173" width="354" height="58" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="46" y="191" font-size="9.8" font-weight="800" fill="#1e3a8a">LULD (개별 종목 동적 밴드 → 5분 전 시장 매매정지)</text>
+  <text x="46" y="206" font-size="9" fill="#1e3a8a">• 직전 5분 평균 기준 동적 밴드 15초 지속 → 5분 Trading Pause (+5분 연장)</text>
+  <text x="46" y="221" font-size="9" font-weight="700" fill="#dc2626">• 15:50~16:00 정지 시 재개 생략 → 16:00 종가경매 직행 (연장 없음)</text>
+
+  <!-- KR -->
+  <rect x="418" y="46" width="382" height="196" rx="11" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="432" y="68" font-size="12" font-weight="800" fill="#065f46">한국 (KR) — ±30% 고정 울타리 + 빈번한 2분 단일가</text>
+  <rect x="432" y="79" width="354" height="32" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="444" y="99" font-size="9.8" font-weight="700" fill="#065f46">일일 가격제한폭: 전일 종가 대비 ±30% (신규 IPO 당일 60~400%)</text>
+
+  <rect x="432" y="117" width="354" height="50" rx="6" fill="#ffffff" stroke="#087b6b"/>
+  <text x="444" y="135" font-size="9.8" font-weight="800" fill="#065f46">서킷브레이커(CB · NXT 연동) &amp; 사이드카</text>
+  <text x="444" y="150" font-size="9" fill="#334155">• CB -8% / -15%: 20분 정지 + 10분 단일가 (14:50 이후 미발동) | -20% 종료</text>
+  <text x="444" y="162" font-size="9" fill="#334155">• 사이드카: 코스피200 선물 ±5% → 5분 프로그램매매 정지 (14:50까지)</text>
+
+  <rect x="432" y="173" width="354" height="58" rx="6" fill="#d1fae5" stroke="#10b981"/>
+  <text x="444" y="191" font-size="9.8" font-weight="800" fill="#065f46">VI (변동성완화장치 — 2분 단일가 + 임의종료 30초)</text>
+  <text x="444" y="206" font-size="9" fill="#064e3b">• 동적(±3% / ±6%) + 정적(±10%) | KRX·NXT·애프터마켓 공통 적용</text>
+  <text x="444" y="221" font-size="9" font-weight="700" fill="#047857">• 일방 시장 VI 중 SOR이 정상 시장 우회 | 15:18 이후 VI → 종가단일가 흡수</text>
+</svg>
+<figcaption>그림 7-1 미국 MWCB · LULD(5분 매매정지) vs. 한국 ±30% · CB · 사이드카 · VI(2분 단일가) 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">7.2 일일 가격제한폭 · 서킷브레이커(MWCB vs CB) · 개별종목 제어(LULD vs VI)</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>일일 가격제한폭 없음</strong>: 호재·악재 발생 시 하루에 +200%·-80% 변동도 당일 가격발견으로 즉시 수용.</li><li><strong>MWCB (S&amp;P 500 기준)</strong>: <code>-7%</code> / <code>-13%</code> (15분 정지 + 상장거래소 재개경매, <strong><code>15:25 ET</code> 이후 미발동</strong>), <code>-20%</code> (당일 종료).</li><li><strong>LULD (개별 종목 동적 밴드)</strong>: 직전 5분 평균 기준 동적 상·하한 밴드 도달 <strong>15초 지속 → 5분 전 시장 전면 매매정지(Trading Pause)</strong> + 상장거래소 재개경매(5분 단위 연장 가능). <strong>15:50~16:00 정지 종목은 재개·연장 없이 <code>16:00</code> 종가 경매로 확정</strong>.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>전일 종가 대비 ±30% 일일 가격제한폭</strong> (신규 IPO 당일 60%~400%; KRX 정규·애프터·NXT 전 세션 동일 적용).</li><li><strong>CB (코스피·코스닥 각각, NXT 연동 중단)</strong>: <code>-8%</code> / <code>-15%</code> 1분 지속 (<strong>20분 정지 + 10분 단일가</strong>, <strong><code>14:50 KST</code> 이후 미발동</strong>), <code>-20%</code> (당일 종료) + <strong>사이드카</strong>(선물 급변 시 5분 프로그램 정지, <code>14:50</code>까지).</li><li><strong>VI (변동성완화장치, 횟수 무제한)</strong>: 동적(직전가 대비 코스피200 ±3% / 기타·코스닥 ±6%) + 정적(기준가 대비 ±10%) 도달 시 즉시 <strong>2분간 단일가매매(+임의종료 30초)</strong>. <strong>KRX·NXT·애프터마켓 공통 적용</strong>하되 개별 시장 독립 발동(타 시장 정상 거래 시 SOR 자동 우회).</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 LULD 발동 시 &#x27;전 시장 5분 완전 정지&#x27;로 교차시장 가격 분열을 원천 봉쇄하는 반면, 한국은 &#x27;개별 시장 2분 단일가 VI&#x27;로 거래 연속성을 유지하고 복수시장 중 한쪽만 VI일 때 SOR이 정상 시장으로 우회하는 유연한 구조를 취합니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch8" data-cat="경매·마감"><div class="ch-meta"><span class="ch-cat">경매·마감</span><span class="ch-num">제8장.</span></div><h2>시가 · 종가 경매 및 장 마감 직전 이벤트 처리 비교</h2><p class="ch-lead">하루 거래량의 상당 부분과 글로벌 지수(S&amp;P 500·KOSPI 200·MSCI)의 공식 종가가 결정되는 Closing Auction은 양국 시장 미시구조의 백미이자 가장 극적인 대조 지점입니다.</p><figure class="diagram-box">
+<svg viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미국 접속병행 Closing Cross/Auction vs 한국 접속중단 종가단일가 비교">
+  <rect x="4" y="4" width="812" height="267" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="14" font-weight="800" fill="#0e1e38">종가 경매(Closing Auction) 구조 대비: 미국 접속체결 병행 vs. 한국 접속체결 전면 중단</text>
+
+  <!-- US -->
+  <rect x="20" y="46" width="382" height="210" rx="11" fill="#f2f6fe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="34" y="68" font-size="12" font-weight="800" fill="#1e40af">미국 (US) · 15:50~16:00 접속체결 병행 + 다단계 락다운</text>
+
+  <rect x="34" y="79" width="354" height="32" rx="6" fill="#2459de"/>
+  <text x="211" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">16:00:00 정각까지 전 거래소·ATS 연속매매 중단 없이 병행 (NOII 차익 유동성 유도)</text>
+
+  <rect x="34" y="118" width="172" height="88" rx="7" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="120" y="136" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e40af">Nasdaq (100% 전자)</text>
+  <text x="44" y="152" font-size="8.8" fill="#334155">• 15:50 NOII 송출·취소잠금</text>
+  <text x="44" y="166" font-size="8.8" fill="#334155">• 15:55 MOC 차단·Late LOC 슬라이딩</text>
+  <text x="44" y="180" font-size="8.8" fill="#334155">• 15:58 불균형 상쇄 CIO만</text>
+  <text x="44" y="194" font-size="8.8" font-weight="700" fill="#dc2626">• 정각 16:00 체결 (연장 없음)</text>
+
+  <rect x="214" y="118" width="174" height="88" rx="7" fill="#ffffff" stroke="#6366f1"/>
+  <text x="301" y="136" text-anchor="middle" font-size="10.2" font-weight="800" fill="#4338ca">NYSE (DMM 하이브리드)</text>
+  <text x="224" y="152" font-size="8.8" fill="#334155">• 15:50 MOC/LOC 차단·OIB</text>
+  <text x="224" y="166" font-size="8.8" fill="#334155">• Closing D-Order(스텔스 재량)</text>
+  <text x="224" y="180" font-size="8.8" fill="#334155">• 체결가대 1/N Parity 배분</text>
+  <text x="224" y="194" font-size="8.8" font-weight="700" fill="#4f46e5">• DMM Manual Close 지연 가능</text>
+
+  <rect x="34" y="213" width="354" height="34" rx="6" fill="#fff7eb" stroke="#f59e0b"/>
+  <text x="46" y="229" font-size="8.8" font-weight="800" fill="#92400e">2026.12.23 개정: 15:50~16:00 LULD/Halt 시 재개 생략 → 16:00 종가경매</text>
+  <text x="46" y="241" font-size="8.5" fill="#78350f">(Nasdaq LULD/Hybrid Closing Cross · NYSE 16:00 직행, 16:02 연장 없음)</text>
+
+  <!-- KR -->
+  <rect x="418" y="46" width="382" height="210" rx="11" fill="#edf9f6" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="432" y="68" font-size="12" font-weight="800" fill="#065f46">한국 (KR) · 15:20~15:30 접속체결 전면 중단 + 순수 단일가</text>
+
+  <rect x="432" y="79" width="354" height="32" rx="6" fill="#087b6b"/>
+  <text x="609" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">15:20:00 정각 KRX 접속매매 &amp; NXT 메인마켓 전면 중단 → KRX 단독 집중</text>
+
+  <rect x="432" y="118" width="354" height="88" rx="7" fill="#ffffff" stroke="#087b6b"/>
+  <text x="446" y="136" font-size="10.2" font-weight="800" fill="#065f46">KRX 100% 전자 단일가 (DMM · D-Order · Parity 없음)</text>
+  <text x="446" y="152" font-size="9" fill="#334155">• 15:20~15:30 신규·정정·취소 허용 + 실시간 예상체결가·잔량 투명 공표</text>
+  <text x="446" y="167" font-size="9" fill="#334155">• 조건부지정가 미체결분 → 종가 단일가 시장가로 자동 전환 합산</text>
+  <text x="446" y="182" font-size="9" fill="#334155">• 원칙: 가격→시간우선 (단, 상·하한가 동시호가는 위탁자→수량 정량배분)</text>
+  <text x="446" y="197" font-size="9" font-weight="700" fill="#dc2626">• 허수호가 방어: 취소잠금 대신 마감 직전 괴리 시 임의종료(최대 +30초)</text>
+
+  <rect x="432" y="213" width="354" height="34" rx="6" fill="#d1fae5" stroke="#10b981"/>
+  <text x="444" y="229" font-size="8.8" font-weight="800" fill="#065f46">마감 후 연계: 15:30 공식 종가 확정 → 종가매매(~16:00) → 애프터마켓(~20:00)</text>
+  <text x="444" y="241" font-size="8.5" fill="#064e3b">(15:18 이후 VI는 종가단일가 흡수 · 애프터마켓 체결가는 익일 기준가 미반영)</text>
+</svg>
+<figcaption>그림 8-1 미국 접속체결 병행 종가경매(Nasdaq · NYSE) vs. 한국 접속체결 중단 KRX 종가 단일가 비교</figcaption></figure>
+<div class="pair-card"><h3 class="pair-title">8.1 경매 중 접속체결 동시성 및 시장참여자(DMM·D-Order) 구조</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>접속체결 병행 원칙</strong>: 주상장거래소(Nasdaq·NYSE)가 시·종가 경매를 독점 수행하되, 경매 호가 접수 중에도 <strong>상장거래소 본장과 타 15+ 정규거래소·ATS의 연속 접속매매가 중단 없이 병행</strong>됨(단, NYSE Tape A 시가 세션 제외). <code>15:50</code>부터 송출되는 불균형 정보(NOII/OIB)를 보고 차익거래자가 연속매매에서 선매집하며 경매에 IO/CO 유동성을 공급하도록 유도.</li><li><strong>Nasdaq (100% 전자) vs. NYSE (하이브리드)</strong>: Nasdaq은 <code>15:50</code> 취소잠금(Lock-in) → <code>15:55</code> MOC 차단·Late LOC Price Sliding → <code>15:58</code> CIO만 허용 → <code>16:00:00</code> 정각 무조건 체결(연장 없음). NYSE는 Floor Broker의 스텔스 재량 주문(<strong>Closing D-Order</strong>), 체결가대 <strong>1/N Parity 배분</strong>, <strong>DMM 재량 Manual Close 지연</strong> 허용.</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>접속체결 및 대체거래소(NXT) 전면 중단 원칙</strong>: KRX 시가(<code>08:30~09:00</code>) 및 종가(<code>15:20~15:30</code>) 단일가 경매 동안 KRX 연속매매는 물론 <strong>NXT 매매까지 완전히 중단</strong>하여, 모든 수급이 KRX 단일가 호가창 하나로 순수 수렴하도록 설계.</li><li><strong>100% 전자 단일가 + 임의종료(Random End)</strong>: DMM·D-Order·Parity 없이 완전 전산 처리. 미국식 <code>15:50</code> 취소잠금 대신 마감 직전까지 정정·취소를 허용하되, 예상체결가 급변 시 <strong>최대 30초 무작위 연장(임의종료)</strong>으로 허수호가 차단. 체결 우선순위는 가격→시간(단, 상·하한가 동시호가는 위탁자→매매수량단위 100배·500배 정량배분).</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>미국은 파편화된 23시간 시장에서 유동성 이탈을 막기 위해 &#x27;접속체결 병행 + 다단계 락다운(취소잠금)&#x27;을 택했고, 한국은 단일가 가격발견의 순수성을 지키기 위해 &#x27;전 시장 접속중단 + 유연한 정정취소 + 임의종료(Random End)&#x27;라는 대칭적 해법을 선택했습니다.</p></div></div>
+<div class="pair-card"><h3 class="pair-title">8.2 장 마감 직전 거래정지·VI 충돌 및 애프터마켓 종가 분리</h3><div class="pair-cols"><div class="col-us"><div class="col-head"><span class="pill-us">미국 · US</span><span>United States</span></div><ul><li><strong>2026.12.23 핵심 개정 (15:50~16:00 LULD/Halt 특수 트랙)</strong>: 마감 10분 전(<code>15:50~16:00</code>)에 LULD Pause나 규제 Halt 상태인 종목은 장중 Reopening Auction을 생략하고 정지 상태에서 주상장거래소의 <strong><code>16:00</code> 종가 경매로 종가 확정</strong>(<code>15:57</code> 발동 시에도 만료시각 <code>16:02</code>까지 연장하지 않음!).</li><li><strong>거래소별 특수 처리</strong>: Nasdaq은 <code>LULD Closing Cross (Rule 4754(b)(6))</code> · <code>Hybrid Closing Cross (Rule 4754(b)(7))</code>(MWCB 제외, Late LOC 시간대별 접수·BBO 미참조)로 <code>16:00</code> 정각 집행; NYSE는 <code>15:50</code> 이후 Reopening 중단·호가 취소, 평소 MOC/LOC/D-Order 유지, 넓혀진 Reopening Collar 적용(DMM Manual Close 지연 가능).</li></ul></div><div class="col-kr"><div class="col-head"><span class="pill-kr">한국 · KR</span><span>Republic of Korea</span></div><ul><li><strong>14:50 CB 컷오프 &amp; 15:18 VI 종가 흡수</strong>: CB 1·2단계(30분 소요)와 사이드카는 <strong><code>14:50</code> 이후 미발동</strong>하여 <code>15:20</code> 종가단일가를 보호하고, <code>15:18</code> 이후 발동해 2분 종료가 <code>15:20</code>을 넘기는 개별종목 VI는 재개 없이 <strong><code>15:20~15:30</code> 종가 단일가로 자연 흡수</strong>되어 <code>15:30</code> 공식 종가 확정.</li><li><strong>애프터마켓 종가 분리</strong>: <code>15:30</code> KRX 공식 종가 확정 후 종가매매(<code>~16:00</code>) 및 KRX·NXT 애프터마켓(<code>~20:00</code>)이 열리지만, 양국 모두 <strong>정규장 이후 시간외/애프터/야간장 체결가는 당일 공식 종가 및 익일 기준가격에 반영되지 않는 원칙</strong>을 공통 적용.</li></ul></div></div><div class="pair-takeaway"><span class="tk-badge">핵심 통찰</span><p>마감 직전 급변동 시 재개 경매를 생략하고 공식 종가 경매로 수렴시켜 패시브 펀드·파생상품 결제 기준가(Official Close)의 혼란을 차단한다는 대원칙은 미국(<code>15:50~16:00</code>)과 한국(<code>14:50 CB 컷오프 · 15:18 VI 흡수</code>) 모두 놀라울 정도로 일맥상통합니다.</p></div></div></section><section class="cmp-chapter" id="cmp-ch9" data-cat="로드맵·총정리"><div class="ch-meta"><span class="ch-cat">로드맵·총정리</span><span class="ch-num">제9장.</span></div><h2>2027~2028년 글로벌 제도 수렴 로드맵 · 전략적 시사점 및 마스터 비교표</h2><p class="ch-lead">2026년 말 시점에서 바라본 미국과 한국의 자본시장 개혁 일정은 서로 다른 출발점에서 시작해 점차 공통된 글로벌 표준(T+1 결제, 브로커 최선집행 중심, 장시간 실시간 거래, Non-Display 데이터 고도화)으로 수렴하고 있습니다.</p><div class="tbl-wrap"><div class="tbl-caption">표 9-1 2027~2028년 미국 vs. 한국 핵심 제도 변화 타임라인 및 수렴 방향</div><table><thead><tr><th>예정 시기</th><th>미국 (US) 주요 제도 변화</th><th>한국 (KR) 주요 제도 변화</th><th>구조적 수렴 시사점</th></tr></thead><tbody><tr><td>2027년 상~하반기</td><td>• <strong>2027년 11월 첫 영업일</strong>: SEC 접근 수수료 상한 인하(<code>$0.003 → $0.001</code>) 및 일정 <code>$1+</code> 주식 <strong><code>$0.005</code> 호가단위</strong> 시행 예정<br>• <strong>Rule 611 &amp; 610(e) 폐지 제안</strong>(2026.6) 최종 결론 여부 주목</td><td>• <strong>~2027년 10월</strong>: 주식 <strong>T+1 결제 인프라</strong> 구축 완료(KRX·KSD·KSFC·<strong>KSD–DTCC CTM 연계</strong>) 및 최소 6개월 통합 테스트 착수<br>• <strong>2027년 말 (목표)</strong>: <strong>KRX 아침 프리마켓</strong> 신설 추진 및 NXT 15%/30% 거래량 한도 법령 정비 논의</td><td>미국은 과도한 리베이트·기계적 611 복잡성을 덜어내는 방향, 한국은 거래시간·수수료 경쟁을 확대하고 글로벌 T+1 호환성을 확보하는 방향으로 상호 접근</td></tr><tr><td>2028년 이후</td><td>• MDI Rule(민간 Competing Consolidator · 5단계 Depth · Round Lot 축소) 전면 안착<br>• 정규거래소 <strong>23시간(향후 24/5)</strong> 야간 유동성 및 DTCC 야간 청산 고도화</td><td>• <strong>2028년 하반기 (목표)</strong>: 한국 장내 주식시장 <strong>T+1 결제주기 전면 시행</strong> (미·유럽·아시아 주요국과 글로벌 T+1 동기화 완료)<br>• KRX 상시 Maker-Taker 차등수수료 개편·밸류업·MSCI 선진화 과제 진전</td><td>한·미 간 결제 시차(T+1)와 거래시간 공백이 획기적으로 축소되면서 크로스보더(서학개미·외국인) 자본 이동의 마찰비용이 구조적으로 하락</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-head"><span class="callout-badge">전략 시사점</span><span class="callout-title">실무자·기관·정책 담당자를 위한 4대 핵심 전략 시사점</span></div><div class="callout-body"><p><strong>1. 증권사·브로커 (OMS/SOR &amp; 백오피스)</strong>: 한국에서도 복수시장(KRX·NXT)과 12시간 거래(애프터마켓, 2027년 KRX 프리마켓 예정)가 상시화되면서, 단순 위탁중개를 넘어 <strong>K-SOR 정교화(3개월 주기 최선집행 실증)</strong>, <strong>KRX·NXT 통합시세 및 Non-Display 라이선스 관리</strong>, <strong>2028 T+1 기관 STP·야간 환전 자동화</strong>가 핵심 경쟁력으로 부상했습니다.</p><p><strong>2. 기관투자자·자산운용사·퀀트</strong>: 미국 시장에서는 다크풀 탐색·ISO 지연 동기화·Closing Auction NOII/D-Order 전략이 알파와 슬리피지를 좌우하는 반면, 한국 시장에서는 <strong>100% Lit 분할 알고리즘 + 중간가 호가(0.5틱) + 대량/바스켓 + 종가단일가·임의종료 대응 + NSDS 잔고관리 무결성</strong>이 핵심 실행 역량입니다.</p><p><strong>3. 해외주식·크로스보더 투자자</strong>: 미국 주식 투자 시에는 T+1 결제, 상·하한가 없음(LULD 5분 정지), 야간장(21~04시 ET, ±20% 지정가), Wholesaler 내부화 구조를 이해해야 하며, 반대로 한국 주식 야간(KRX/NXT 애프터마켓 16~20시) 거래 시에는 <strong>정규장 미체결 소멸, ETF/ETN 제외, ±30%·VI 적용, 익일 기준가 미반영</strong> 원칙을 반드시 숙지해야 합니다.</p><p><strong>4. 정책·인프라 설계</strong>: 한국은 자본시장법 통합 규율, 100% Lit 투명성, KRX 교차감시·NSDS, 한국증권금융 예탁금 100% 별도예치라는 강력한 투자자 보호 자산을 유지하면서도, 향후 <strong>ATS 거래량 15%/30% 룰(거래량 vs 거래대금 괴리)의 합리적 정비</strong>, <strong>상시 수수료 경쟁 체계</strong>, <strong>T+1·외환 24시간 연계</strong>를 통해 글로벌 자본시장 경쟁력을 한 단계 더 도약시켜야 하는 전환점에 서 있습니다.</p></div></div>
+<div class="tbl-wrap"><div class="tbl-caption">표 9-2 전 영역 미국 vs. 한국 자본시장 제도 24대 축 마스터 대조표 (2026년 12월 31일 기준)</div><table><thead><tr><th>#</th><th>비교 영역</th><th>미국 (US)</th><th>한국 (KR)</th></tr></thead><tbody><tr><td>01</td><td>법률 구조</td><td>다수 연방법 분법화 (’33/’34/’40/CEA) + 17 CFR Part 242</td><td>단일 통합 자본시장법(포괄주의) + 시행령·고시·KRX 규정</td></tr><tr><td>02</td><td>감독기관</td><td>이원화: SEC(증권) vs. CFTC(파생)</td><td>통합: 금융위원회(FSC·증선위) + 금융감독원(FSS)</td></tr><tr><td>03</td><td>자율규제(SRO)</td><td>FINRA(장외·브로커) + 개별 거래소(SROs) + DTCC</td><td>KRX 시장감시위원회(KRX+NXT 교차감시) + 금투협(KOFIA)</td></tr><tr><td>04</td><td>발행공시</td><td>1933년 법 Section 5 등록(S-1) · Reg D/S 면제</td><td>자본시장법 50인 이상 공모 증권신고서(DART) · 사모 1년 전매제한</td></tr><tr><td>05</td><td>대량보유 공시</td><td>Exchange Act Section 13(d) (5% 보고)</td><td>자본시장법 제147조 5% 룰 (단순/일반/경영권 3단계 차등)</td></tr><tr><td>06</td><td>정규거래소</td><td>16개+ (NYSE·Nasdaq·Cboe 3대 그룹 + IEX·MEMX 등)</td><td>한국거래소(KRX) 단일 종합거래소 (코스피·코스닥·코넥스·파생)</td></tr><tr><td>07</td><td>대체거래소(ATS)</td><td>약 40+ 등록제 · Form ATS-N · 다크풀·세그멘테이션 허용</td><td>넥스트레이드(NXT) 인가제 · 100% Lit · 거래량 15%/30%(비조치 유예)</td></tr><tr><td>08</td><td>장외(OTC) 비중</td><td>OTC(Wholesaler) ~35~38% + ATS ~11~14% ≈ 약 50%</td><td>주식 장내(KRX+NXT) 중심(장외 내부화 금지); 채권은 장외 ~80~90%+</td></tr><tr><td>09</td><td>거래소 수수료</td><td>Maker-Taker 리베이트(마이너스) / Inverted / Flat-Fee</td><td>리베이트 없음; 양(+) 요율 내 NXT 차등(0.00134~0.00182%) vs KRX(0.0023%)</td></tr><tr><td>10</td><td>증권거래세</td><td>0% (극소액 SEC Section 31 Fee)</td><td>2026.1.1 인상 0.20% (코스피·코스닥·K-OTC; 코넥스 0.10%, ETF 0%)</td></tr><tr><td>11</td><td>통합시세(SIP)</td><td>법정 공적 SIP(Tape A/B/C → 1단계 NBBO) + 유료 Direct Feed</td><td>공적 SIP 부재 → 코스콤 통합시세 / 증권사 자체 조립 (10단계 기본)</td></tr><tr><td>12</td><td>시세 과금/이용사</td><td>Display + Non-Display + SIP 배분 + 코로케이션/포트료</td><td>KRX 정보이용규정·코스콤 대행: 정보사업자/정보이용사 · Non-Display 정액</td></tr><tr><td>13</td><td>청산(CCP)</td><td>DTCC 산하 NSCC(주식, CNS ~98%) · FICC(국채)</td><td>KRX 청산결제본부 (KRX·NXT 통합 차감 + 장외 KRW IRS)</td></tr><tr><td>14</td><td>예탁·결제(CSD)</td><td>DTCC 산하 DTC (Cede &amp; Co 장부대체 · DVP)</td><td>한국예탁결제원 KSD (전자증권법 2계층 · 한은망 연동 DVP1/3)</td></tr><tr><td>15</td><td>증권금융/예탁금</td><td>단일기관 없음 (PB·은행 분산) / SIPC $50만(현금 $25만)</td><td>한국증권금융 KSFC (예탁금 100% 별도예치·유통금융·RP·우리사주) + 1억 보호</td></tr><tr><td>16</td><td>결제주기</td><td>T+1 (2024.5.28 시행 완료)</td><td>현행 T+2 → 2028년 하반기 T+1 전면 전환 로드맵</td></tr><tr><td>17</td><td>청산회원</td><td>GCM(Apex·Pershing 대행 분업 발달) / DCM / NCM</td><td>일반결제회원(GCM) / 자기결제회원(SCM) — 국내사 대부분 직접 결제</td></tr><tr><td>18</td><td>리테일·PFOF</td><td>Wholesaler 장외 내부화 · PFOF 허용 · 수수료 0원</td><td>PFOF·내부화 전면 금지 · 100% Lit 경합 (코스피 ~50%·코스닥 ~75%)</td></tr><tr><td>19</td><td>최선집행·SOR</td><td>Rule 611(ISO/Sliding, 2026.6 폐지 제안) + FINRA 5310</td><td>자본시장법 제68조 최선집행(Taker 총비용/Maker 체결가능성) + K-SOR</td></tr><tr><td>20</td><td>공매도 규제</td><td>Reg SHO (Locate · FTD 청산 · 10% 하락 시 대체 업틱룰)</td><td>2025.3.31 재개: 기관 잔고시스템 + KRX NSDS · 90일/12개월 · 담보 105% · 상시 업틱</td></tr><tr><td>21</td><td>호가단위</td><td>$1 이상 일괄 $0.01 ($0.005는 2027.11 연장)</td><td>주가 7구간 계단식(1원~1,000원) + 중간가 호가(0.5틱, 2025.3~)</td></tr><tr><td>22</td><td>거래시간</td><td>하루 23시간 (2026.12 정규거래소 야간 21~04시 개시)</td><td>하루 12시간 (NXT 08~20시 · KRX 애프터 16~20시) + 파생 자체야간 19h</td></tr><tr><td>23</td><td>가격안정화</td><td>상하한가 없음 · MWCB(-7/-13/-20%) · LULD 5분 전면 정지</td><td>±30% 제한폭 · CB(-8/-15/-20%, 14:50 제한) · 사이드카 · VI 2분 단일가</td></tr><tr><td>24</td><td>시·종가 경매</td><td>상장거래소 독점 + 접속체결 병행 (Nasdaq 전자 / NYSE DMM·Parity) · 15:50~16:00 특수트랙</td><td>KRX 독점 + 접속·NXT 전면 중단 (100% 전자 · 임의종료 30초 · 상하한가 수량배분)</td></tr></tbody></table></div></section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="shell foot-row">
+      <div><strong>미국-한국 자본시장 제도 비교 (2026.12.31)</strong> · 공개 법령·규정 및 두 자본시장 구조 보고서 기반 종합 비교</div>
+      <div style="display:flex;gap:14px;">
+        <a href="미국-한국 자본시장 제도 비교_20261231.pdf" download>비교 리포트 PDF</a>
+        <a href="kr-capital-market.html">한국 자본시장 구조 →</a>
+        <a href="index.html">미국 Market Atlas →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem('uscm_theme_v2') === 'dark') root.setAttribute('data-theme', 'dark'); } catch (e) {}
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('uscm_theme_v2', next); } catch (e) {}
+      });
+
+      var sections = Array.from(document.querySelectorAll('.cmp-chapter'));
+      var tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      var pills = Array.from(document.querySelectorAll('.cat-pill'));
+      var searchInput = document.getElementById('cmp-search');
+      var meta = document.getElementById('cmp-meta');
+      var activeCat = '전체';
+
+      function applyFilter() {
+        var q = searchInput.value.trim().toLowerCase();
+        var shown = 0;
+        sections.forEach(function (sec) {
+          var catOk = activeCat === '전체' || sec.getAttribute('data-cat') === activeCat;
+          var qOk = !q || sec.textContent.toLowerCase().indexOf(q) !== -1;
+          var visible = catOk && qOk;
+          sec.style.display = visible ? '' : 'none';
+          if (visible) shown++;
+        });
+        tocLinks.forEach(function (a) {
+          var target = document.getElementById(a.getAttribute('data-target'));
+          a.style.display = target && target.style.display === 'none' ? 'none' : '';
+        });
+        meta.textContent = (activeCat === '전체' && !q)
+          ? ('전체 ' + sections.length + '개 장 표시 중')
+          : ('필터 결과: ' + shown + '개 장 표시 중');
+      }
+
+      pills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-cat');
+          pills.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyFilter();
+        });
+      });
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
